@@ -148,15 +148,15 @@ const englishMessages: Record<AssistantMessageKey, string> = {
   removePersonalData:
     "For privacy, please remove phone numbers, email addresses, or personal identifiers before asking your question.",
   insufficientEvidence:
-    "That information is not confirmed in the approved project material. Please contact the project representative for an update.",
+    "That information is not confirmed in this portfolio material. This is a fictional concept with no real property listing or sales contact.",
   serviceUnavailable:
-    "The property guide is temporarily unavailable. Please try again shortly or contact the project representative.",
+    "The property guide is temporarily unavailable. Please try again shortly.",
   unsupportedAnswer:
-    "A supported answer could not be produced from the approved project material. Please contact the project representative for confirmation.",
+    "A supported answer could not be produced from the portfolio material. This concept has no real sales contact.",
   policyBoundary:
     "I cannot help with that request. I can help with approved public information about Meadowlyn Grove.",
   humanConfirmation:
-    "That request requires confirmation from a qualified professional or project representative. I can provide only approved property facts.",
+    "That request requires review by an appropriately qualified professional. I can provide only supported portfolio information.",
 };
 
 export function assistantMessage(
