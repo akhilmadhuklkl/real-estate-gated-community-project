@@ -52,6 +52,8 @@ export type AssistantCitation = {
   sourceId: string;
   documentId: string;
   sourceTitle: string;
+  sourceType?: RetrievalMatch["citation"]["sourceType"];
+  approvalState?: RetrievalMatch["citation"]["approvalState"];
   locator: {
     label: string;
     pageStart: number | null;
@@ -59,7 +61,7 @@ export type AssistantCitation = {
     sectionPath: string[];
   };
   effectiveDate: string | null;
-  reviewedAt: string;
+  reviewedAt: string | null;
   validUntil: string | null;
   qualification: string;
   href: string | null;
@@ -168,7 +170,7 @@ export function buildGroundedPrompt(
   const sources = evidence
     .map(
       (item, index) =>
-        `[E${index + 1}] Source: ${item.citation.sourceTitle} (${item.sourceId}); Locator: ${item.locator.label}; Reviewed: ${item.citation.reviewedAt}; Qualification: ${item.qualification}\n${item.text}`,
+        `[E${index + 1}] Source: ${item.citation.sourceTitle} (${item.sourceId}); Source type: ${item.citation.sourceType ?? "unspecified"}; Status: ${item.citation.approvalState ?? "unspecified"}; Locator: ${item.locator.label}; Review date: ${item.citation.reviewedAt ?? "not supplied"}; Qualification: ${item.qualification}\n${item.text}`,
     )
     .join("\n\n");
 
@@ -415,6 +417,12 @@ export function createAssistantService(dependencies: {
         sourceId: item.sourceId,
         documentId: item.documentId,
         sourceTitle: item.citation.sourceTitle,
+        ...(item.citation.sourceType
+          ? { sourceType: item.citation.sourceType }
+          : {}),
+        ...(item.citation.approvalState
+          ? { approvalState: item.citation.approvalState }
+          : {}),
         locator: item.locator,
         effectiveDate: item.citation.effectiveDate,
         reviewedAt: item.citation.reviewedAt,

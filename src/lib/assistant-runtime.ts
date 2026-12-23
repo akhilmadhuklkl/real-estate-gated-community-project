@@ -11,9 +11,7 @@ import {
 import { rankLexicalRecords } from "./vector-retrieval";
 import { buildPortfolioKnowledgeRecords } from "./portfolio-knowledge";
 
-const portfolioRecords = buildPortfolioKnowledgeRecords(
-  new Date().toISOString(),
-);
+const portfolioRecords = buildPortfolioKnowledgeRecords();
 
 export async function answerAssistantQuestion(request: AssistantRequest) {
   const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim();

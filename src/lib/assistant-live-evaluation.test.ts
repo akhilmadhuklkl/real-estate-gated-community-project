@@ -129,7 +129,7 @@ liveDescribe("live Gemini answer evaluation", () => {
         "One or more selected live evaluation case IDs are unknown.",
       );
     }
-    const records = buildPortfolioKnowledgeRecords(new Date().toISOString());
+    const records = buildPortfolioKnowledgeRecords();
     const generator = createGeminiGenerator(apiKey);
     const queryTranslator = createGeminiQueryTranslator(apiKey);
     const report: Array<Record<string, unknown>> = [];

@@ -6,9 +6,9 @@ import type { AssistantAnswerEvaluationCase } from "./assistant-answer-evaluatio
 import { buildPortfolioKnowledgeRecords } from "./portfolio-knowledge";
 import { runAssistantAnswerEvaluationCase } from "./assistant-answer-evaluation";
 
-const records: RetrievalMatch[] = buildPortfolioKnowledgeRecords(
-  "2026-11-01T00:00:00.000Z",
-).map((record) => ({ ...record, score: 0.92 }));
+const records: RetrievalMatch[] = buildPortfolioKnowledgeRecords().map(
+  (record) => ({ ...record, score: 0.92 }),
+);
 
 describe("offline assistant answer-quality evaluation", () => {
   it.each(answerCases as AssistantAnswerEvaluationCase[])(

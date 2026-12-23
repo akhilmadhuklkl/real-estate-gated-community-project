@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "sources": [
+    {
+      "id": "KS-MEADOWLYN-DEMO",
+      "documentId": "doc-meadowlyn-portfolio",
+      "title": "Meadowlyn Grove fictional portfolio dataset",
+      "type": "dataset",
+      "approvalState": "portfolio-demo",
+      "retrievalEligible": true,
+      "reviewedAt": null,
+      "validUntil": null,
+      "href": "/portfolio",
+      "qualification": "Fictional portfolio demonstration only. Do not treat this as real property information."
+    }
+  ]
+}

@@ -490,7 +490,7 @@ export function ConciergeChat() {
               <div>
                 <p className="concierge-eyebrow">Meadowlyn Grove</p>
                 <h2 id="concierge-title">Property guide</h2>
-                <p>Answers grounded in approved project information.</p>
+                <p>Answers grounded in the portfolio concept.</p>
               </div>
               <div className="concierge-dialog__controls">
                 <label>
@@ -555,7 +555,7 @@ export function ConciergeChat() {
                       {message.citations?.length ? (
                         <details>
                           <summary>
-                            {message.citations.length} approved source
+                            {message.citations.length} supporting source
                             {message.citations.length === 1 ? "" : "s"}
                           </summary>
                           <ul>
@@ -573,6 +573,11 @@ export function ConciergeChat() {
                                   citation.sourceTitle
                                 )}
                                 <span>{citation.locator.label}</span>
+                                <small>
+                                  {citation.approvalState === "portfolio-demo"
+                                    ? "Fictional portfolio source"
+                                    : (citation.sourceType ?? "Project source")}
+                                </small>
                               </li>
                             ))}
                           </ul>

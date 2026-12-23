@@ -116,7 +116,7 @@ test("carries governed context from chat to citations and visual details", async
   ).toBeVisible();
   await page
     .locator("details")
-    .filter({ hasText: "1 approved source" })
+    .filter({ hasText: "1 supporting source" })
     .evaluate((element) => {
       if (element instanceof HTMLDetailsElement) element.open = true;
     });
@@ -372,7 +372,7 @@ test("shows a safe refusal without attaching visual details", async ({
   await expect(
     page.getByRole("complementary", { name: "Visual property details" }),
   ).toHaveCount(0);
-  await expect(page.getByText(/approved source/)).toHaveCount(0);
+  await expect(page.getByText(/supporting source/)).toHaveCount(0);
 });
 
 test("recovers safely when the assistant endpoint is unavailable", async ({

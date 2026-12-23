@@ -263,9 +263,9 @@ describe("assistant service", () => {
       evidence,
     ]);
     expect(prompt).toContain(
-      "[E1] Source: Meadowlyn Grove portfolio case study (KS-001); Locator: Page 4",
+      "[E1] Source: Meadowlyn Grove portfolio case study (KS-001); Source type: unspecified; Status: unspecified; Locator: Page 4",
     );
-    expect(prompt).toContain("Reviewed: 2026-10-10T00:00:00Z");
+    expect(prompt).toContain("Review date: 2026-10-10T00:00:00Z");
     expect(prompt).toContain("Qualification: Brochure-listed amenities only.");
   });
 

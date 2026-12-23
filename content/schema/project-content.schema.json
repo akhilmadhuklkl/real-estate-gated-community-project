@@ -33,7 +33,7 @@
   "$defs": {
     "approvalState": {
       "type": "string",
-      "enum": ["observed", "development-reference", "awaiting-approval", "approved", "rejected", "superseded"]
+      "enum": ["observed", "development-reference", "awaiting-approval", "approved", "rejected", "superseded", "portfolio-demo"]
     },
     "evidence": {
       "type": "object",
@@ -126,7 +126,7 @@
             "totalAreaSqFt": { "type": "number", "exclusiveMinimum": 0 },
             "bedrooms": { "type": ["integer", "null"], "minimum": 0 },
             "bathrooms": { "type": ["integer", "null"], "minimum": 0 },
-            "availability": { "type": "string", "enum": ["unknown", "available", "limited", "unavailable"] },
+            "availability": { "type": "string", "enum": ["unknown", "available", "limited", "unavailable", "portfolio-demo"] },
             "approvalState": { "$ref": "#/$defs/approvalState" },
             "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
             "lastReviewedOn": { "type": ["string", "null"], "format": "date" },
@@ -147,7 +147,7 @@
             "id": { "type": "string", "pattern": "^amenity-[a-z0-9-]+$" },
             "name": { "type": "string" },
             "description": { "type": "string" },
-            "deliveryState": { "type": "string", "enum": ["unknown", "proposed", "under-construction", "delivered"] },
+            "deliveryState": { "type": "string", "enum": ["unknown", "proposed", "under-construction", "delivered", "concept"] },
             "approvalState": { "$ref": "#/$defs/approvalState" },
             "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
             "lastReviewedOn": { "type": ["string", "null"], "format": "date" },

@@ -193,7 +193,7 @@ test("dynamic property preview stays within the conversation surface", async ({
       body: JSON.stringify({
         sessionId: "responsive-preview",
         status: "answered",
-        answer: "The approved source describes the available villa plan.",
+        answer: "The portfolio source describes the illustrative villa plan.",
         citations: [],
         model: "test-model",
         policy: {

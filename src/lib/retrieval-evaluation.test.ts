@@ -6,7 +6,7 @@ import { evaluateRetrieval } from "./retrieval-evaluation";
 
 describe("portfolio retrieval evaluation", () => {
   it("finds expected evidence and abstains when the portfolio has no answer", () => {
-    const records = buildPortfolioKnowledgeRecords("2026-11-01T00:00:00.000Z");
+    const records = buildPortfolioKnowledgeRecords();
     const results = evaluateRetrieval(records, evaluationCases);
     const failures = results.filter(({ passed }) => !passed);
 
@@ -15,7 +15,7 @@ describe("portfolio retrieval evaluation", () => {
   });
 
   it("fails the case when its expected evidence is below the retrieval threshold", () => {
-    const records = buildPortfolioKnowledgeRecords("2026-11-01T00:00:00.000Z");
+    const records = buildPortfolioKnowledgeRecords();
     const results = evaluateRetrieval(records, [evaluationCases[0]], {
       minimumScore: 1.01,
     });

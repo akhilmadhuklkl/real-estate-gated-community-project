@@ -38,8 +38,11 @@ export type VectorRecord = Omit<
   qualification: string;
   citation: {
     sourceTitle: string;
+    sourceType?:
+      "brochure" | "owner-confirmation" | "website" | "dataset" | "other";
+    approvalState?: string;
     effectiveDate: string | null;
-    reviewedAt: string;
+    reviewedAt: string | null;
     validUntil: string | null;
     href: string | null;
   };

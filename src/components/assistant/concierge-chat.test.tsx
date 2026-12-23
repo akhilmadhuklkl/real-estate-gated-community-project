@@ -40,14 +40,15 @@ describe("ConciergeChat", () => {
         JSON.stringify({
           sessionId: "session-test",
           status: "answered",
-          answer:
-            "The approved project information describes three-bedroom villas.",
+          answer: "The portfolio concept describes three-bedroom villas.",
           citations: [
             {
               evidenceId: "evidence-1",
               sourceId: "brochure",
               documentId: "brochure-1",
               sourceTitle: "Meadowlyn Grove brochure",
+              sourceType: "dataset",
+              approvalState: "portfolio-demo",
               locator: {
                 label: "Page 8",
                 pageStart: 8,
@@ -97,8 +98,9 @@ describe("ConciergeChat", () => {
     expect(
       await screen.findByText(/three-bedroom villas/i),
     ).toBeInTheDocument();
-    fireEvent.click(screen.getByText("1 approved source"));
+    fireEvent.click(screen.getByText("1 supporting source"));
     expect(screen.getByText("Meadowlyn Grove brochure")).toBeInTheDocument();
+    expect(screen.getByText("Fictional portfolio source")).toBeInTheDocument();
   });
 
   it("submits only categorical feedback without conversation content", async () => {
