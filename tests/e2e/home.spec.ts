@@ -16,7 +16,7 @@ test("publishes safe technical SEO signals", async ({ page, request }) => {
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    new URL("/media/thalivoryn-grove/villa.png", canonicalOrigin).toString(),
+    new URL("/media/meadowlyn-grove/villa.png", canonicalOrigin).toString(),
   );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
@@ -103,7 +103,7 @@ test("renders the production community story", async ({ page }) => {
   await expect(
     page
       .getByRole("banner")
-      .getByRole("link", { name: "Thalivoryn Grove home" }),
+      .getByRole("link", { name: "Meadowlyn Grove home" }),
   ).toBeVisible();
 });
 
@@ -303,7 +303,7 @@ test("emits a non-personal contact action event", async ({ page }) => {
     (
       window as Window & { capturedContactAction?: unknown }
     ).capturedContactAction = null;
-    window.addEventListener("thalivoryn:contact-action", (event) => {
+    window.addEventListener("meadowlyn:contact-action", (event) => {
       sessionStorage.setItem(
         "captured-contact-action",
         JSON.stringify((event as CustomEvent).detail),

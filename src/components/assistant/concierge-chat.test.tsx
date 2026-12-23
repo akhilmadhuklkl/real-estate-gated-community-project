@@ -20,7 +20,7 @@ describe("ConciergeChat", () => {
   it("opens with input focus and restores launcher focus after Escape", async () => {
     render(<ConciergeChat />);
     const launcher = screen.getByRole("button", {
-      name: "Open Thalivoryn Grove property guide",
+      name: "Open Meadowlyn Grove property guide",
     });
 
     fireEvent.click(launcher);
@@ -47,7 +47,7 @@ describe("ConciergeChat", () => {
               evidenceId: "evidence-1",
               sourceId: "brochure",
               documentId: "brochure-1",
-              sourceTitle: "Thalivoryn Grove brochure",
+              sourceTitle: "Meadowlyn Grove brochure",
               locator: {
                 label: "Page 8",
                 pageStart: 8,
@@ -85,7 +85,7 @@ describe("ConciergeChat", () => {
     render(<ConciergeChat />);
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Open Thalivoryn Grove property guide",
+        name: "Open Meadowlyn Grove property guide",
       }),
     );
     fireEvent.click(
@@ -98,7 +98,7 @@ describe("ConciergeChat", () => {
       await screen.findByText(/three-bedroom villas/i),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByText("1 approved source"));
-    expect(screen.getByText("Thalivoryn Grove brochure")).toBeInTheDocument();
+    expect(screen.getByText("Meadowlyn Grove brochure")).toBeInTheDocument();
   });
 
   it("submits only categorical feedback without conversation content", async () => {
@@ -138,7 +138,7 @@ describe("ConciergeChat", () => {
     render(<ConciergeChat />);
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Open Thalivoryn Grove property guide",
+        name: "Open Meadowlyn Grove property guide",
       }),
     );
     fireEvent.change(screen.getByLabelText("Ask a property question"), {
@@ -170,7 +170,7 @@ describe("ConciergeChat", () => {
     render(<ConciergeChat />);
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Open Thalivoryn Grove property guide",
+        name: "Open Meadowlyn Grove property guide",
       }),
     );
     fireEvent.change(screen.getByLabelText("Ask a property question"), {
@@ -212,7 +212,7 @@ describe("ConciergeChat", () => {
     render(<ConciergeChat />);
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Open Thalivoryn Grove property guide",
+        name: "Open Meadowlyn Grove property guide",
       }),
     );
     fireEvent.change(screen.getByLabelText("Language"), {
@@ -279,7 +279,7 @@ describe("ConciergeChat", () => {
     render(<ConciergeChat />);
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Open Thalivoryn Grove property guide",
+        name: "Open Meadowlyn Grove property guide",
       }),
     );
     fireEvent.click(screen.getByRole("button", { name: "Start voice input" }));
@@ -343,7 +343,7 @@ describe("ConciergeChat", () => {
     render(<ConciergeChat />);
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Open Thalivoryn Grove property guide",
+        name: "Open Meadowlyn Grove property guide",
       }),
     );
     fireEvent.change(screen.getByLabelText("Ask a property question"), {

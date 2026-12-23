@@ -33,7 +33,7 @@ describe("assistant language support", () => {
 
   it("uses translation only when the query text is actually non-English", () => {
     expect(
-      shouldTranslateAssistantQuery("Where is Thalivoryn Grove?", "ml"),
+      shouldTranslateAssistantQuery("Where is Meadowlyn Grove?", "ml"),
     ).toBe(false);
     expect(
       shouldTranslateAssistantQuery("ഗ്ലിറ്റ്സ് പ്രൈഡ് എവിടെയാണ്?", "ml"),

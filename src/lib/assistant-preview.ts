@@ -76,7 +76,7 @@ const documentSelection = z
   .object({
     kind: z.literal("document"),
     ...base,
-    documentId: z.literal("document-thalivoryn-concept"),
+    documentId: z.literal("document-meadowlyn-concept"),
     page: z.number().int().min(1).max(9).nullable(),
   })
   .strict();
@@ -417,7 +417,7 @@ export function selectAssistantPreview(
     selection = {
       kind: "document",
       evidenceIds,
-      documentId: "document-thalivoryn-concept",
+      documentId: "document-meadowlyn-concept",
       page: citations[0]?.locator.pageStart ?? null,
     };
   } else if (

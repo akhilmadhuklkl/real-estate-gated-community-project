@@ -75,7 +75,7 @@ test("villa visit details appear in the hero, outside the main header", async ({
     page.getByRole("navigation", { name: "Primary navigation" }),
   ).toHaveCount(0);
   await expect(
-    header.getByRole("link", { name: "Thalivoryn Grove home" }),
+    header.getByRole("link", { name: "Meadowlyn Grove home" }),
   ).toBeVisible();
   await expect(
     header.getByRole("group", { name: "Villa visit details" }),
@@ -151,7 +151,7 @@ test("property guide opens without clipping its conversation surface", async ({
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
+    .getByRole("button", { name: "Open Meadowlyn Grove property guide" })
     .click();
   const dialog = page.getByRole("dialog", { name: "Property guide" });
   await expect(dialog).toBeVisible();
@@ -227,8 +227,8 @@ test("dynamic property preview stays within the conversation surface", async ({
               approvalState: "illustrative",
               publicationNote:
                 "Illustrative information requiring confirmation.",
-              image: "/media/thalivoryn-grove/villa.png",
-              imageAlt: "Contemporary Thalivoryn Grove villa",
+              image: "/media/meadowlyn-grove/villa.png",
+              imageAlt: "Contemporary Meadowlyn Grove villa",
             },
             criteria: [
               {
@@ -259,7 +259,7 @@ test("dynamic property preview stays within the conversation surface", async ({
   });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
+    .getByRole("button", { name: "Open Meadowlyn Grove property guide" })
     .click();
   await page
     .getByLabel("Ask a property question")
@@ -331,7 +331,7 @@ test("approved contact card remains usable inside the conversation surface", asy
   });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
+    .getByRole("button", { name: "Open Meadowlyn Grove property guide" })
     .click();
   await page
     .getByLabel("Ask a property question")
@@ -424,7 +424,7 @@ test("lead qualification summary remains editable inside the viewport", async ({
   });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
+    .getByRole("button", { name: "Open Meadowlyn Grove property guide" })
     .click();
   await page
     .getByLabel("Ask a property question")

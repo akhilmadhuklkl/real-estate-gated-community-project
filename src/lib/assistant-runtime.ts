@@ -1,6 +1,6 @@
 import "server-only";
 
-import projectContent from "../../content/data/thalivoryn-grove.json";
+import projectContent from "../../content/data/meadowlyn-grove.json";
 import { shouldTranslateAssistantQuery } from "./assistant-language";
 import {
   createAssistantService,
@@ -13,7 +13,7 @@ import { rankLexicalRecords, type VectorRecord } from "./vector-retrieval";
 
 const reviewedAt = new Date().toISOString();
 const portfolioStatements = [
-  `Thalivoryn Grove is a fictional gated-villa community concept created for a software-engineering portfolio. It is not an active property listing. ${projectContent.project.summary}`,
+  `Meadowlyn Grove is a fictional gated-villa community concept created for a software-engineering portfolio. It is not an active property listing. ${projectContent.project.summary}`,
   ...projectContent.villaTypes.map(
     (villa) =>
       `Fictional portfolio villa ${villa.name} has a concept area of ${villa.totalAreaSqFt.toLocaleString("en-IN")} square feet across ${villa.floorAreasSqFt.length} levels, with ${villa.bedrooms} bedrooms and ${villa.bathrooms} bathrooms. This is demo data only, not a real property offer.`,
@@ -35,12 +35,12 @@ const portfolioStatements = [
 
 const portfolioRecords: VectorRecord[] = portfolioStatements.map(
   (text, index) => ({
-    id: `chk-thalivoryn-demo-${String(index + 1).padStart(3, "0")}`,
-    documentId: "doc-thalivoryn-portfolio",
-    sourceId: "KS-THALIVORYN-DEMO",
+    id: `chk-meadowlyn-demo-${String(index + 1).padStart(3, "0")}`,
+    documentId: "doc-meadowlyn-portfolio",
+    sourceId: "KS-MEADOWLYN-DEMO",
     text,
     contentHash: "portfolio-demo",
-    topics: ["fictional portfolio concept", "thalivoryn grove"],
+    topics: ["fictional portfolio concept", "meadowlyn grove"],
     language: { code: "en", translationState: "original" },
     locator: {
       label: "Fictional portfolio content",
@@ -51,7 +51,7 @@ const portfolioRecords: VectorRecord[] = portfolioStatements.map(
     qualification:
       "Fictional portfolio demonstration only. Do not treat this as real property information.",
     citation: {
-      sourceTitle: "Thalivoryn Grove fictional portfolio dataset",
+      sourceTitle: "Meadowlyn Grove fictional portfolio dataset",
       effectiveDate: null,
       reviewedAt,
       validUntil: null,

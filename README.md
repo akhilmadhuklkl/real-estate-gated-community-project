@@ -1,11 +1,11 @@
-# Thalivoryn Grove — AI Community Experience
+# Meadowlyn Grove — AI Community Experience
 
 A local portfolio application for a fictional gated villa community. The product demonstrates responsive property discovery, interactive villa and amenity content, a grounded multilingual AI concierge, visual answer previews, voice input, safety controls, and privacy-conscious enquiry flows.
 
 ## Portfolio mode
 
-- Thalivoryn Grove, its homes, amenities, distances, contacts, and availability are fictional demo content.
-- Original concept artwork in `public/media/thalivoryn-grove/` was created for this portfolio.
+- Meadowlyn Grove, its homes, amenities, distances, contacts, and availability are fictional demo content.
+- Original concept artwork in `public/media/meadowlyn-grove/` was created for this portfolio.
 - Enquiry forms are demonstrations. They do not deliver or persist submissions.
 - No sales, owner, WhatsApp, or production contact route is configured.
 - The app is intended to run locally. This branch does not configure a public deployment.
@@ -48,4 +48,4 @@ The home page introduces the concept. Use the navigation to explore villa detail
 - Local speech input and browser speech synthesis where supported
 - Vitest, Playwright, and accessibility checks
 
-See [`docs/portfolio/CASE_STUDY.md`](docs/portfolio/CASE_STUDY.md) for the portfolio narrative and [`content/data/thalivoryn-grove.json`](content/data/thalivoryn-grove.json) for fictional product data.
+See [`docs/portfolio/CASE_STUDY.md`](docs/portfolio/CASE_STUDY.md) for the portfolio narrative and [`content/data/meadowlyn-grove.json`](content/data/meadowlyn-grove.json) for fictional product data.

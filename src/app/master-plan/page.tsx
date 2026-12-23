@@ -11,7 +11,7 @@ import "./master-plan.css";
 export const metadata = createPageMetadata({
   title: "Master plan",
   description:
-    "Explore an accessible, portfolio-backed aerial reference for the Thalivoryn Grove villa community.",
+    "Explore an accessible, portfolio-backed aerial reference for the Meadowlyn Grove villa community.",
   path: "/master-plan",
 });
 
@@ -21,7 +21,7 @@ export default function MasterPlanPage() {
       <section className="master-plan-hero" aria-labelledby="master-plan-title">
         <div className="master-plan-hero__image">
           <Image
-            src="/media/thalivoryn-grove/hero.png"
+            src="/media/meadowlyn-grove/hero.png"
             alt="Original concept artwork showing the fictional villa community"
             fill
             priority

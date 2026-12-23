@@ -8,12 +8,12 @@ export const homeContent = {
     {
       label: "Ground floor",
       value: 1680,
-      image: "/media/thalivoryn-grove/floorplan.png",
+      image: "/media/meadowlyn-grove/floorplan.png",
     },
     {
       label: "First floor",
       value: 1120,
-      image: "/media/thalivoryn-grove/floorplan.png",
+      image: "/media/meadowlyn-grove/floorplan.png",
     },
   ],
   featuredAmenities: project.amenities.slice(0, 6),

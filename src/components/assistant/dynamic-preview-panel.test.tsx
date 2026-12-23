@@ -52,7 +52,7 @@ describe("DynamicPreviewPanel", () => {
       {
         kind: "document",
         evidenceIds,
-        documentId: "document-thalivoryn-concept",
+        documentId: "document-meadowlyn-concept",
         page: 7,
       },
       "Project document",

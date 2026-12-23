@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="site-footer__lead shell">
         <div>
           <p className="eyebrow">Explore the product</p>
-          <h2>A complete AI-enabled property experience.</h2>
+          <h2>A complete property experience.</h2>
         </div>
         <Link className="footer-visit" href="/contact#schedule-visit">
           View the case study <span aria-hidden="true">→</span>
@@ -35,7 +35,7 @@ export function SiteFooter() {
         <p>
           Fictional demonstration product · no properties are offered for sale.
         </p>
-        <p>© {new Date().getFullYear()} Thalivoryn Grove</p>
+        <p>© {new Date().getFullYear()} Meadowlyn Grove</p>
       </div>
     </footer>
   );

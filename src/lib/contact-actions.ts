@@ -1,4 +1,4 @@
-import projectContent from "../../content/data/thalivoryn-grove.json";
+import projectContent from "../../content/data/meadowlyn-grove.json";
 import { z } from "zod";
 
 const channelSchema = z.object({
@@ -39,7 +39,7 @@ const portfolioContact = requireContent(
 );
 const caseStudy = requireContent(
   content.documents.find(
-    (document) => document.id === "document-thalivoryn-concept",
+    (document) => document.id === "document-meadowlyn-concept",
   ),
 );
 

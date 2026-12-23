@@ -1,8 +1,8 @@
-# Thalivoryn Grove — portfolio case study
+# Meadowlyn Grove — portfolio case study
 
 ## Summary
 
-Thalivoryn Grove is a fictional gated-villa concept used to demonstrate an end-to-end property discovery product. The experience combines editorial storytelling and responsive browsing with an AI concierge that can answer grounded questions, show relevant visual content, and decline requests that require unavailable or current facts.
+Meadowlyn Grove is a fictional gated-villa concept used to demonstrate an end-to-end property discovery product. The experience combines editorial storytelling and responsive browsing with an AI concierge that can answer grounded questions, show relevant visual content, and decline requests that require unavailable or current facts.
 
 ## Product challenge
 
@@ -42,7 +42,7 @@ Follow the local setup in the [repository README](../../README.md). The structur
 
 ## Media and content provenance
 
-The current application uses original Thalivoryn Grove concept artwork and fictional content created for the portfolio. Historical Glitz Pride materials are preserved in the local `archive/glitz-pride/` folder for possible future reference and are not part of the active application or this case study.
+The current application uses original Meadowlyn Grove concept artwork and fictional content created for the portfolio. Historical Glitz Pride materials are preserved in the local `archive/glitz-pride/` folder for possible future reference and are not part of the active application or this case study.
 
 ## Limitations and next steps
 

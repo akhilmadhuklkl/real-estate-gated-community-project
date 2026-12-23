@@ -50,7 +50,7 @@ describe("assistant preview response schema", () => {
       {
         kind: "document",
         ...base,
-        documentId: "document-thalivoryn-concept",
+        documentId: "document-meadowlyn-concept",
         page: 7,
       },
       "document-link",
@@ -180,8 +180,8 @@ describe("assistant preview intent selection", () => {
   const citation = {
     evidenceId: "chk-source-one",
     sourceId: "KS-001",
-    documentId: "document-thalivoryn-concept",
-    sourceTitle: "Thalivoryn Grove brochure",
+    documentId: "document-meadowlyn-concept",
+    sourceTitle: "Meadowlyn Grove brochure",
     locator: {
       label: "Page 7",
       pageStart: 7,

@@ -8,9 +8,9 @@ import "./portfolio.css";
 export const metadata = createPageMetadata({
   title: "Portfolio case study",
   description:
-    "Explore the design, AI engineering, and safety decisions behind the fictional Thalivoryn Grove community experience.",
+    "Explore the design and product decisions behind the fictional Meadowlyn Grove community experience.",
   path: "/portfolio",
-  image: "/media/thalivoryn-grove/hero.png",
+  image: "/media/meadowlyn-grove/hero.png",
 });
 
 const highlights = [
@@ -37,8 +37,8 @@ export default function PortfolioPage() {
     <main className="portfolio-page">
       <section className="portfolio-hero">
         <Image
-          src="/media/thalivoryn-grove/hero.png"
-          alt="Original concept artwork of Thalivoryn Grove villas within a landscaped setting"
+          src="/media/meadowlyn-grove/hero.png"
+          alt="Original concept artwork of Meadowlyn Grove villas within a landscaped setting"
           fill
           priority
           sizes="100vw"
@@ -48,9 +48,9 @@ export default function PortfolioPage() {
           <p className="eyebrow">Independent product portfolio</p>
           <h1>A thoughtful way to explore community living.</h1>
           <p>
-            Thalivoryn Grove is a fictional concept showcasing responsive
-            product design and an AI property concierge built with grounded
-            answers and clear boundaries.
+            Meadowlyn Grove is a fictional concept showcasing responsive product
+            design and a helpful property guide with clear, relevant
+            information.
           </p>
           <Link className="portfolio-hero__link" href="/#assistant">
             Explore the live demo <span aria-hidden="true">→</span>

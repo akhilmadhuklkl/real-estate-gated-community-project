@@ -10,9 +10,9 @@ import "./contact.css";
 export const metadata = createPageMetadata({
   title: "Contact and visits",
   description:
-    "Explore the enquiry and handoff experience in the fictional Thalivoryn Grove portfolio product.",
+    "Explore the enquiry and handoff experience in the fictional Meadowlyn Grove portfolio product.",
   path: "/contact",
-  image: "/media/thalivoryn-grove/villa.png",
+  image: "/media/meadowlyn-grove/villa.png",
 });
 
 export default function ContactPage() {
@@ -23,7 +23,7 @@ export default function ContactPage() {
       <section className="contact-hero">
         <Image
           className="contact-hero__image"
-          src="/media/thalivoryn-grove/villa.png"
+          src="/media/meadowlyn-grove/villa.png"
           alt="Original concept of a landscaped courtyard villa"
           fill
           priority
@@ -82,8 +82,8 @@ export default function ContactPage() {
                 </p>
                 <h3>Understand the product decisions.</h3>
                 <p>
-                  Review the problem, product scope, AI architecture, safety
-                  controls, testing strategy and local setup.
+                  Review the product scope, privacy safeguards, testing
+                  approach, and local setup.
                 </p>
               </div>
               <TrackedContactAction

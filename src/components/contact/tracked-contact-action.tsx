@@ -40,7 +40,7 @@ export function TrackedContactAction({
     };
 
     window.dispatchEvent(
-      new CustomEvent("thalivoryn:contact-action", { detail }),
+      new CustomEvent("meadowlyn:contact-action", { detail }),
     );
     window.dataLayer?.push(detail);
   }

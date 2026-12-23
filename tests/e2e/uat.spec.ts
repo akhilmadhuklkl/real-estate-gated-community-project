@@ -68,7 +68,7 @@ test("passes the published-route UAT audit", async ({ page, request }) => {
       `${route} should have one page heading`,
     ).toHaveCount(1);
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page).toHaveTitle(/Thalivoryn Grove/);
+    await expect(page).toHaveTitle(/Meadowlyn Grove/);
 
     const images = page.locator("img");
     for (let index = 0; index < (await images.count()); index += 1) {

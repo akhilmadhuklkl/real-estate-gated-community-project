@@ -15,7 +15,7 @@ const residenceCards = [
     eyebrow: "Villa exterior",
     title: "A home shaped by light",
     copy: "An original architectural concept created for this portfolio experience.",
-    image: "/media/thalivoryn-grove/villa.png",
+    image: "/media/meadowlyn-grove/villa.png",
     alt: "Contemporary villa exterior rendering",
   },
   ...homeContent.floorAreas.map((floor) => ({
@@ -32,8 +32,8 @@ export default function HomePage() {
     <main className="home-page">
       <section className="home-hero" id="top" aria-labelledby="hero-title">
         <Image
-          src="/media/thalivoryn-grove/hero.png"
-          alt="Villa-led concept rendering for Thalivoryn Grove"
+          src="/media/meadowlyn-grove/hero.png"
+          alt="Villa-led concept rendering for Meadowlyn Grove"
           fill
           preload
           sizes="100vw"
@@ -173,7 +173,7 @@ export default function HomePage() {
       >
         <div className="lifestyle-image">
           <Image
-            src="/media/thalivoryn-grove/community.png"
+            src="/media/meadowlyn-grove/community.png"
             alt="Original landscaped community concept"
             fill
             sizes="(max-width: 800px) 100vw, 52vw"
@@ -229,7 +229,7 @@ export default function HomePage() {
           </div>
           <figure className="location-map">
             <Image
-              src="/media/thalivoryn-grove/community.png"
+              src="/media/meadowlyn-grove/community.png"
               alt="Original landscape visual representing the fictional location"
               fill
               sizes="(max-width: 800px) 100vw, 44vw"
@@ -249,14 +249,14 @@ export default function HomePage() {
       >
         <PageShell className="guide-grid">
           <div>
-            <p className="eyebrow">AI property experience</p>
+            <p className="eyebrow">Personal property guidance</p>
             <h2 id="guide-title">A property guide that knows the details.</h2>
           </div>
           <div>
             <p>
-              The assistant demonstrates grounded answers, contextual previews,
-              multilingual interaction, voice input and strict safety
-              guardrails.
+              Get clear guidance on the villas, amenities, and community. Ask a
+              question and explore the most relevant details as you plan a
+              visit.
             </p>
             <Link className="guide-preview" href="/contact">
               Explore the portfolio <span aria-hidden="true">→</span>

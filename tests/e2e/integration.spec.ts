@@ -12,7 +12,7 @@ test("reports a healthy non-cached release service", async ({ request }) => {
   expect(response.headers()["cache-control"]).toBe("no-store");
   await expect(response.json()).resolves.toEqual({
     status: "ok",
-    service: "thalivoryn-grove-web",
+    service: "meadowlyn-grove-web",
     phase: "phase-2-mvp",
   });
 });
@@ -54,7 +54,7 @@ test("keeps the portfolio case study local to the app", async ({ page }) => {
     }),
   ).toBeVisible();
   await expect(
-    page.getByText(/Thalivoryn Grove is a fictional concept/),
+    page.getByText(/Meadowlyn Grove is a fictional concept/),
   ).toBeVisible();
 });
 

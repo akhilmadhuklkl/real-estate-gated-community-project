@@ -139,26 +139,26 @@ export function recordAssistantObservation(observation: AssistantObservation) {
     model_used: observation.modelUsed ? "yes" : "no",
   };
 
-  emitMetric("thalivoryn.ai.requests", 1, tags);
-  emitMetric("thalivoryn.ai.duration_ms", durationMs, tags);
-  emitMetric("thalivoryn.ai.citation_count", observation.citationCount, tags);
-  emitMetric("thalivoryn.ai.input_tokens_estimated", inputTokens, tags);
-  emitMetric("thalivoryn.ai.output_tokens_estimated", outputTokens, tags);
+  emitMetric("meadowlyn.ai.requests", 1, tags);
+  emitMetric("meadowlyn.ai.duration_ms", durationMs, tags);
+  emitMetric("meadowlyn.ai.citation_count", observation.citationCount, tags);
+  emitMetric("meadowlyn.ai.input_tokens_estimated", inputTokens, tags);
+  emitMetric("meadowlyn.ai.output_tokens_estimated", outputTokens, tags);
   if (observation.status === "insufficient-evidence") {
-    emitMetric("thalivoryn.ai.unanswered", 1, {
+    emitMetric("meadowlyn.ai.unanswered", 1, {
       language: observation.language,
       topic: observation.topic,
     });
   }
   if (observation.humanHandoffRequired) {
-    emitMetric("thalivoryn.ai.handoffs", 1, {
+    emitMetric("meadowlyn.ai.handoffs", 1, {
       language: observation.language,
       topic: observation.topic,
       risk_tier: observation.riskTier,
     });
   }
   if (estimatedCostUsd !== null) {
-    emitMetric("thalivoryn.ai.estimated_cost_usd", estimatedCostUsd, {
+    emitMetric("meadowlyn.ai.estimated_cost_usd", estimatedCostUsd, {
       model_used: observation.modelUsed ? "yes" : "no",
     });
   }
@@ -180,9 +180,9 @@ export function recordVoiceObservation(observation: VoiceObservation) {
   };
   const durationMs = Math.max(0, Math.round(observation.durationMs));
   const audioBytes = Math.max(0, Math.round(observation.audioBytes));
-  emitMetric("thalivoryn.ai.voice_requests", 1, tags);
-  emitMetric("thalivoryn.ai.voice_duration_ms", durationMs, tags);
-  emitMetric("thalivoryn.ai.voice_audio_bytes", audioBytes, tags);
+  emitMetric("meadowlyn.ai.voice_requests", 1, tags);
+  emitMetric("meadowlyn.ai.voice_duration_ms", durationMs, tags);
+  emitMetric("meadowlyn.ai.voice_audio_bytes", audioBytes, tags);
   writeEvent("voice-request", { ...tags, durationMs, audioBytes });
 }
 
@@ -194,6 +194,6 @@ export function recordFeedbackObservation(observation: FeedbackObservation) {
     risk_tier: observation.riskTier,
     preview: observation.previewKind,
   };
-  emitMetric("thalivoryn.ai.feedback", 1, tags);
+  emitMetric("meadowlyn.ai.feedback", 1, tags);
   writeEvent("assistant-feedback", tags);
 }

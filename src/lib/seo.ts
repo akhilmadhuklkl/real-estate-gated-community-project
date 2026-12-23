@@ -5,8 +5,8 @@ import { project } from "./project-content";
 
 export const SITE_NAME = project.project.name;
 export const SITE_DESCRIPTION =
-  "A fictional AI-driven gated villa community experience built as an independent product and engineering portfolio case study.";
-export const SOCIAL_IMAGE = "/media/thalivoryn-grove/hero.png";
+  "Explore a fictional gated villa community, browse residence details, and plan a visit.";
+export const SOCIAL_IMAGE = "/media/meadowlyn-grove/hero.png";
 
 type PageMetadataInput = {
   title: string;

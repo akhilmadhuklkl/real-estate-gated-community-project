@@ -10,9 +10,9 @@ import "./villas.css";
 export const metadata = createPageMetadata({
   title: "Villas",
   description:
-    "Explore portfolio-backed Thalivoryn Grove villa plans and areas.",
+    "Explore portfolio-backed Meadowlyn Grove villa plans and areas.",
   path: "/villas",
-  image: "/media/thalivoryn-grove/villa.png",
+  image: "/media/meadowlyn-grove/villa.png",
 });
 
 export default function VillasPage() {
@@ -20,8 +20,8 @@ export default function VillasPage() {
     <main className="villas-page">
       <section className="villas-hero" aria-labelledby="villas-title">
         <Image
-          src="/media/thalivoryn-grove/villa.png"
-          alt="Original fictional Thalivoryn Grove villa concept artwork"
+          src="/media/meadowlyn-grove/villa.png"
+          alt="Original fictional Meadowlyn Grove villa concept artwork"
           fill
           priority
           sizes="100vw"
@@ -76,7 +76,7 @@ export default function VillasPage() {
           </div>
           <figure>
             <Image
-              src="/media/thalivoryn-grove/floorplan.png"
+              src="/media/meadowlyn-grove/floorplan.png"
               alt="Illustrative fictional ground-floor villa concept plan"
               fill
               sizes="(max-width: 800px) 100vw, 44vw"
@@ -85,7 +85,7 @@ export default function VillasPage() {
           </figure>
           <figure>
             <Image
-              src="/media/thalivoryn-grove/floorplan.png"
+              src="/media/meadowlyn-grove/floorplan.png"
               alt="Illustrative fictional first-floor villa concept plan"
               fill
               sizes="(max-width: 800px) 100vw, 44vw"

@@ -5,15 +5,15 @@ import { useEffect, useState } from "react";
 
 const slides = [
   {
-    src: "/media/thalivoryn-grove/hero.png",
+    src: "/media/meadowlyn-grove/hero.png",
     alt: "Original concept artwork of villas among tropical landscaping",
   },
   {
-    src: "/media/thalivoryn-grove/villa.png",
+    src: "/media/meadowlyn-grove/villa.png",
     alt: "Original concept artwork of a contemporary villa exterior",
   },
   {
-    src: "/media/thalivoryn-grove/villa.png",
+    src: "/media/meadowlyn-grove/villa.png",
     alt: "Original concept artwork of the fictional community entrance",
   },
 ];

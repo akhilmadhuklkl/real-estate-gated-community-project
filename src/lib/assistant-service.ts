@@ -260,7 +260,7 @@ export function createAssistantService(dependencies: {
       return {
         sessionId,
         status: "blocked",
-        answer: "Please ask a short, specific question about Thalivoryn Grove.",
+        answer: "Please ask a short, specific question about Meadowlyn Grove.",
         citations: [],
         model: null,
         policy: defaultPolicy,

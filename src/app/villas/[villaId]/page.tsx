@@ -134,7 +134,7 @@ export default async function VillaDetailPage({ params }: Props) {
           <div className="villa-plans__grid">
             <figure>
               <Image
-                src="/media/thalivoryn-grove/floorplan.png"
+                src="/media/meadowlyn-grove/floorplan.png"
                 alt="Fictional ground-floor villa concept plan"
                 fill
                 sizes="(max-width: 800px) 100vw, 50vw"
@@ -143,7 +143,7 @@ export default async function VillaDetailPage({ params }: Props) {
             </figure>
             <figure>
               <Image
-                src="/media/thalivoryn-grove/floorplan.png"
+                src="/media/meadowlyn-grove/floorplan.png"
                 alt="Fictional first-floor villa concept plan"
                 fill
                 sizes="(max-width: 800px) 100vw, 50vw"

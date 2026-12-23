@@ -16,7 +16,7 @@ export function MasterPlanViewer() {
     <div className="plan-viewer">
       <div className="plan-viewer__canvas">
         <Image
-          src="/media/thalivoryn-grove/hero.png"
+          src="/media/meadowlyn-grove/hero.png"
           alt="Original concept artwork showing the fictional villa community"
           fill
           sizes="(max-width: 900px) 100vw, 72vw"

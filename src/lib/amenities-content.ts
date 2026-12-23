@@ -46,17 +46,17 @@ export const amenities = project.amenities.map((amenity) => ({
 
 export const amenityImages = [
   {
-    src: "/media/thalivoryn-grove/community.png",
+    src: "/media/meadowlyn-grove/community.png",
     alt: "Original concept illustration of a planted shared garden",
     label: "Landscape reference",
   },
   {
-    src: "/media/thalivoryn-grove/hero.png",
+    src: "/media/meadowlyn-grove/hero.png",
     alt: "Original fictional artwork of a villa community",
     label: "Community reference",
   },
   {
-    src: "/media/thalivoryn-grove/villa.png",
+    src: "/media/meadowlyn-grove/villa.png",
     alt: "Original fictional artwork of a villa exterior",
     label: "Arrival reference",
   },

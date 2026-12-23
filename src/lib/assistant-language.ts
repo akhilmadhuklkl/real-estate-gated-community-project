@@ -144,7 +144,7 @@ export type AssistantMessageKey =
 
 const englishMessages: Record<AssistantMessageKey, string> = {
   invalidQuestion:
-    "Please ask a short, specific question about Thalivoryn Grove.",
+    "Please ask a short, specific question about Meadowlyn Grove.",
   removePersonalData:
     "For privacy, please remove phone numbers, email addresses, or personal identifiers before asking your question.",
   insufficientEvidence:
@@ -154,7 +154,7 @@ const englishMessages: Record<AssistantMessageKey, string> = {
   unsupportedAnswer:
     "A supported answer could not be produced from the approved project material. Please contact the project representative for confirmation.",
   policyBoundary:
-    "I cannot help with that request. I can help with approved public information about Thalivoryn Grove.",
+    "I cannot help with that request. I can help with approved public information about Meadowlyn Grove.",
   humanConfirmation:
     "That request requires confirmation from a qualified professional or project representative. I can provide only approved property facts.",
 };

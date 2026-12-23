@@ -11,9 +11,9 @@ import "./gallery.css";
 export const metadata = createPageMetadata({
   title: "Gallery",
   description:
-    "Browse original fictional Thalivoryn Grove concept artwork created for the portfolio application.",
+    "Browse original fictional Meadowlyn Grove concept artwork created for the portfolio application.",
   path: "/gallery",
-  image: "/media/thalivoryn-grove/hero.png",
+  image: "/media/meadowlyn-grove/hero.png",
 });
 
 export default function GalleryPage() {
@@ -21,8 +21,8 @@ export default function GalleryPage() {
     <main className="gallery-page">
       <section className="gallery-hero" aria-labelledby="gallery-title">
         <Image
-          src="/media/thalivoryn-grove/hero.png"
-          alt="Original fictional Thalivoryn Grove community concept artwork"
+          src="/media/meadowlyn-grove/hero.png"
+          alt="Original fictional Meadowlyn Grove community concept artwork"
           fill
           priority
           sizes="100vw"

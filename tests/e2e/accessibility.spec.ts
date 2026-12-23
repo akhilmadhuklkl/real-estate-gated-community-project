@@ -105,7 +105,7 @@ test("keeps dialogs free of detectable violations", async ({ page }) => {
 
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
+    .getByRole("button", { name: "Open Meadowlyn Grove property guide" })
     .click();
   expect(
     (

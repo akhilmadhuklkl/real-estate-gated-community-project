@@ -10,9 +10,9 @@ import "./amenities.css";
 export const metadata = createPageMetadata({
   title: "Amenities",
   description:
-    "Explore fictional shared-space concepts created for the Thalivoryn Grove portfolio application.",
+    "Explore fictional shared-space concepts created for the Meadowlyn Grove portfolio application.",
   path: "/amenities",
-  image: "/media/thalivoryn-grove/community.png",
+  image: "/media/meadowlyn-grove/community.png",
 });
 
 export default function AmenitiesPage() {
@@ -20,7 +20,7 @@ export default function AmenitiesPage() {
     <main className="amenities-page">
       <section className="amenities-hero" aria-labelledby="amenities-title">
         <Image
-          src="/media/thalivoryn-grove/community.png"
+          src="/media/meadowlyn-grove/community.png"
           alt="Original fictional community landscape concept artwork"
           fill
           priority

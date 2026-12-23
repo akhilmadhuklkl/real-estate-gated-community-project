@@ -2,7 +2,7 @@ import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
   title: "Privacy",
-  description: "Privacy information for the private Thalivoryn Grove preview.",
+  description: "Privacy information for the private Meadowlyn Grove preview.",
   path: "/privacy",
 });
 

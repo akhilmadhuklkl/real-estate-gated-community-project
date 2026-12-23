@@ -28,7 +28,7 @@ export type GalleryItem = {
 export const galleryItems: GalleryItem[] = [
   {
     id: "villa-elevation",
-    src: "/media/thalivoryn-grove/villa.png",
+    src: "/media/meadowlyn-grove/villa.png",
     alt: "Original concept artwork of a contemporary two-level villa with a sheltered driveway",
     title: "A contemporary villa expression",
     category: "architecture",
@@ -40,7 +40,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "community-aerial",
-    src: "/media/thalivoryn-grove/hero.png",
+    src: "/media/meadowlyn-grove/hero.png",
     alt: "Illustrative aerial rendering of villas, shared buildings and greenery",
     title: "The community from above",
     category: "community",
@@ -52,7 +52,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "landscape-setting",
-    src: "/media/thalivoryn-grove/community.png",
+    src: "/media/meadowlyn-grove/community.png",
     alt: "Dense tropical planting pictured as a landscape reference",
     title: "A landscape-led setting",
     category: "landscape",
@@ -64,7 +64,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "villa-street",
-    src: "/media/thalivoryn-grove/hero.png",
+    src: "/media/meadowlyn-grove/hero.png",
     alt: "Original concept artwork of a row of contemporary villas along a landscaped street",
     title: "A considered streetscape",
     category: "community",
@@ -76,7 +76,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "arrival-gate",
-    src: "/media/thalivoryn-grove/villa.png",
+    src: "/media/meadowlyn-grove/villa.png",
     alt: "Original concept artwork of the fictional entrance and arrival road",
     title: "A calm sense of arrival",
     category: "arrival",
@@ -88,7 +88,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "ground-floor-plan",
-    src: "/media/thalivoryn-grove/floorplan.png",
+    src: "/media/meadowlyn-grove/floorplan.png",
     alt: "Illustrative concept drawing of the villa ground-floor plan",
     title: "Ground-floor planning reference",
     category: "plans",
@@ -100,7 +100,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "first-floor-plan",
-    src: "/media/thalivoryn-grove/floorplan.png",
+    src: "/media/meadowlyn-grove/floorplan.png",
     alt: "Illustrative concept drawing of the villa first-floor plan",
     title: "First-floor planning reference",
     category: "plans",
@@ -112,7 +112,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "location-context",
-    src: "/media/thalivoryn-grove/community.png",
+    src: "/media/meadowlyn-grove/community.png",
     alt: "Illustrative concept map showing a fictional development location context",
     title: "The wider location context",
     category: "arrival",

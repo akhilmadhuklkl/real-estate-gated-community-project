@@ -67,13 +67,13 @@ export function classifyHandoffRoute(value: string): HandoffRoute {
 
 function routeMessage(route: HandoffRoute) {
   return {
-    sales: "Hello, I would like help with a Thalivoryn Grove sales enquiry.",
+    sales: "Hello, I would like help with a Meadowlyn Grove sales enquiry.",
     visit:
-      "Hello, I would like help coordinating a Thalivoryn Grove site visit.",
+      "Hello, I would like help coordinating a Meadowlyn Grove site visit.",
     architecture:
-      "Hello, I have an architecture question about Thalivoryn Grove for the appropriate project contact.",
+      "Hello, I have an architecture question about Meadowlyn Grove for the appropriate project contact.",
     support:
-      "Hello, I would like help with an existing Thalivoryn Grove request or support question.",
+      "Hello, I would like help with an existing Meadowlyn Grove request or support question.",
   }[route];
 }
 

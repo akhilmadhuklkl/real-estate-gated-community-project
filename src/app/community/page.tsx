@@ -11,9 +11,9 @@ import "./community.css";
 export const metadata = createPageMetadata({
   title: "Community",
   description:
-    "Explore the portfolio-backed architectural, landscape and shared-life vision for Thalivoryn Grove.",
+    "Explore the portfolio-backed architectural, landscape and shared-life vision for Meadowlyn Grove.",
   path: "/community",
-  image: "/media/thalivoryn-grove/hero.png",
+  image: "/media/meadowlyn-grove/hero.png",
 });
 
 export default function CommunityPage() {
@@ -22,8 +22,8 @@ export default function CommunityPage() {
       <section className="community-hero" aria-labelledby="community-title">
         <div className="community-hero__image">
           <Image
-            src="/media/thalivoryn-grove/hero.png"
-            alt="Original fictional Thalivoryn Grove community concept artwork"
+            src="/media/meadowlyn-grove/hero.png"
+            alt="Original fictional Meadowlyn Grove community concept artwork"
             fill
             priority
             sizes="(max-width: 800px) 100vw, 54vw"
@@ -74,7 +74,7 @@ export default function CommunityPage() {
       <section className="landscape-story" aria-labelledby="landscape-title">
         <div className="landscape-story__image">
           <Image
-            src="/media/thalivoryn-grove/community.png"
+            src="/media/meadowlyn-grove/community.png"
             alt="Original concept artwork of a landscaped community garden"
             fill
             sizes="(max-width: 800px) 100vw, 55vw"

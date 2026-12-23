@@ -10,7 +10,7 @@ describe("health endpoint", () => {
     expect(response.headers.get("cache-control")).toBe("no-store");
     await expect(response.json()).resolves.toEqual({
       status: "ok",
-      service: "thalivoryn-grove-web",
+      service: "meadowlyn-grove-web",
       phase: "phase-2-mvp",
     });
   });

@@ -7,7 +7,7 @@ import "./accessibility.css";
 export const metadata = createPageMetadata({
   title: "Accessibility",
   description:
-    "Accessibility goals, supported features, testing scope, and feedback information for the Thalivoryn Grove website.",
+    "Accessibility goals, supported features, testing scope, and feedback information for the Meadowlyn Grove website.",
   path: "/accessibility",
 });
 

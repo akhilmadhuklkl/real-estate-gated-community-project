@@ -49,15 +49,15 @@ describe("AI observability", () => {
       expect.objectContaining({
         type: "ai-observability",
         event: "metric",
-        name: "thalivoryn.ai.requests",
+        name: "meadowlyn.ai.requests",
         value: 1,
       }),
     );
     expect(entries).toContainEqual(
-      expect.objectContaining({ name: "thalivoryn.ai.unanswered", value: 1 }),
+      expect.objectContaining({ name: "meadowlyn.ai.unanswered", value: 1 }),
     );
     expect(entries).toContainEqual(
-      expect.objectContaining({ name: "thalivoryn.ai.handoffs", value: 1 }),
+      expect.objectContaining({ name: "meadowlyn.ai.handoffs", value: 1 }),
     );
     const output = info.mock.calls.map(([value]) => String(value)).join("\n");
     expect(output).toContain('"event":"assistant-request"');
@@ -89,7 +89,7 @@ describe("AI observability", () => {
     );
     expect(entries).toContainEqual(
       expect.objectContaining({
-        name: "thalivoryn.ai.estimated_cost_usd",
+        name: "meadowlyn.ai.estimated_cost_usd",
         value: 0.0005,
       }),
     );
@@ -105,7 +105,7 @@ describe("AI observability", () => {
       previewKind: "map",
     });
     const output = info.mock.calls.map(([value]) => String(value)).join("\n");
-    expect(output).toContain('"name":"thalivoryn.ai.feedback"');
+    expect(output).toContain('"name":"meadowlyn.ai.feedback"');
     expect(output).not.toContain("session");
     expect(output).not.toContain("message");
   });

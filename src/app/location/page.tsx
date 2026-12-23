@@ -11,9 +11,9 @@ import "./location.css";
 export const metadata = createPageMetadata({
   title: "Location",
   description:
-    "Explore fictional location examples created for the Thalivoryn Grove portfolio application.",
+    "Explore fictional location examples created for the Meadowlyn Grove portfolio application.",
   path: "/location",
-  image: "/media/thalivoryn-grove/community.png",
+  image: "/media/meadowlyn-grove/community.png",
 });
 
 export default function LocationPage() {
@@ -21,7 +21,7 @@ export default function LocationPage() {
     <main className="location-page">
       <section className="location-hero" aria-labelledby="location-title">
         <Image
-          src="/media/thalivoryn-grove/community.png"
+          src="/media/meadowlyn-grove/community.png"
           alt="Original fictional landscape concept artwork used to illustrate a location section"
           fill
           priority
@@ -52,7 +52,7 @@ export default function LocationPage() {
         <PageShell className="location-overview__grid">
           <div className="location-overview__map">
             <Image
-              src="/media/thalivoryn-grove/community.png"
+              src="/media/meadowlyn-grove/community.png"
               alt="Fictional location section concept artwork"
               fill
               sizes="(max-width: 800px) 100vw, 56vw"

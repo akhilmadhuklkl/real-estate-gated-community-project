@@ -3,8 +3,8 @@ import { expect, test, type Page, type Route } from "@playwright/test";
 const citation = {
   evidenceId: "chk-integration-source",
   sourceId: "portfolio-case-study",
-  documentId: "document-thalivoryn-concept",
-  sourceTitle: "Thalivoryn Grove portfolio case study",
+  documentId: "document-meadowlyn-concept",
+  sourceTitle: "Meadowlyn Grove portfolio case study",
   locator: {
     label: "Concept overview",
     pageStart: null,
@@ -44,7 +44,7 @@ const baseAnswer = {
 async function openGuide(page: Page) {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
+    .getByRole("button", { name: "Open Meadowlyn Grove property guide" })
     .click();
   await expect(
     page.getByRole("dialog", { name: "Property guide" }),
@@ -77,14 +77,14 @@ test("carries governed context from chat to citations and visual details", async
       ...baseAnswer,
       answer: followUp
         ? "The portfolio case study explains this fictional concept."
-        : "Thalivoryn Grove is a fictional portfolio concept with no real-world address.",
+        : "Meadowlyn Grove is a fictional portfolio concept with no real-world address.",
       preview: followUp
         ? {
             id: "preview-document-integration",
             evidenceIds: [citation.evidenceId],
             kind: "document",
             component: "document-link",
-            title: "Thalivoryn Grove portfolio case study",
+            title: "Meadowlyn Grove portfolio case study",
             href: "/portfolio",
             page: null,
           }
@@ -108,10 +108,10 @@ test("carries governed context from chat to citations and visual details", async
   });
 
   await openGuide(page);
-  await ask(page, "Where is Thalivoryn Grove located?");
+  await ask(page, "Where is Meadowlyn Grove located?");
   await expect(
     page.getByText(
-      "Thalivoryn Grove is a fictional portfolio concept with no real-world address.",
+      "Meadowlyn Grove is a fictional portfolio concept with no real-world address.",
     ),
   ).toBeVisible();
   await page
@@ -122,7 +122,7 @@ test("carries governed context from chat to citations and visual details", async
     });
   await expect(
     page.getByRole("link", {
-      name: "Thalivoryn Grove portfolio case study",
+      name: "Meadowlyn Grove portfolio case study",
     }),
   ).toBeVisible();
   await expect(page.getByText("Concept overview")).toBeVisible();
@@ -152,10 +152,10 @@ test("carries governed context from chat to citations and visual details", async
     sessionId: "integration-session",
     language: "en",
     history: [
-      { role: "user", text: "Where is Thalivoryn Grove located?" },
+      { role: "user", text: "Where is Meadowlyn Grove located?" },
       {
         role: "assistant",
-        text: "Thalivoryn Grove is a fictional portfolio concept with no real-world address.",
+        text: "Meadowlyn Grove is a fictional portfolio concept with no real-world address.",
       },
     ],
   });
@@ -189,8 +189,8 @@ test("shows an explainable recommendation without implying availability", async 
             approvalState: "illustrative",
             publicationNote:
               "Fictional portfolio information for interface demonstration.",
-            image: "/media/thalivoryn-grove/villa.png",
-            imageAlt: "Contemporary Thalivoryn Grove villa",
+            image: "/media/meadowlyn-grove/villa.png",
+            imageAlt: "Contemporary Meadowlyn Grove villa",
           },
           criteria: [
             {
@@ -324,14 +324,14 @@ test("sends the selected approved language and displays the localized answer", a
     await fulfill(route, {
       ...baseAnswer,
       answer:
-        "Thalivoryn Grove ഒരു സാങ്കൽപ്പിക പോർട്ട്ഫോളിയോ ആശയമാണ്. ഇവിടെ നൽകിയ സൗകര്യങ്ങൾ ഉദാഹരണ വിവരങ്ങളാണ്.",
+        "Meadowlyn Grove ഒരു സാങ്കൽപ്പിക പോർട്ട്ഫോളിയോ ആശയമാണ്. ഇവിടെ നൽകിയ സൗകര്യങ്ങൾ ഉദാഹരണ വിവരങ്ങളാണ്.",
       preview: null,
     });
   });
 
   await openGuide(page);
   await page.getByLabel("Language").selectOption("ml");
-  await ask(page, "Thalivoryn Grove-യിലെ സൗകര്യങ്ങൾ ഏതൊക്കെയാണ്?");
+  await ask(page, "Meadowlyn Grove-യിലെ സൗകര്യങ്ങൾ ഏതൊക്കെയാണ്?");
   await expect(
     page.getByText(/സാങ്കൽപ്പിക പോർട്ട്ഫോളിയോ ആശയമാണ്/),
   ).toBeVisible();

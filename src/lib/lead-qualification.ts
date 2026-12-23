@@ -6,7 +6,7 @@ import {
   type HumanHandoff,
 } from "./human-handoff";
 
-export const LEAD_DRAFT_STORAGE_KEY = "thalivoryn-grove-enquiry-draft:v2";
+export const LEAD_DRAFT_STORAGE_KEY = "meadowlyn-grove-enquiry-draft:v2";
 
 export const leadDraftSchema = z
   .object({

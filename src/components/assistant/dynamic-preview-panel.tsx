@@ -21,7 +21,7 @@ function PreviewImage({ src, alt }: { src: string; alt: string }) {
         role="img"
         aria-label={alt}
       >
-        <span aria-hidden="true">TG</span>
+        <span aria-hidden="true">MG</span>
         <p>Visual temporarily unavailable</p>
       </div>
     );
@@ -362,7 +362,7 @@ export function DynamicPreviewPanel({
             className="assistant-preview__map"
             aria-label="Illustrative landmark distance diagram"
           >
-            <span className="assistant-preview__map-home">TG</span>
+            <span className="assistant-preview__map-home">MG</span>
             {preview.landmarks.map((landmark, index) => (
               <span
                 key={landmark.id}
@@ -446,7 +446,7 @@ export function DynamicPreviewPanel({
                   className="assistant-preview__contact-avatar"
                   aria-hidden="true"
                 >
-                  TG
+                  MG
                 </div>
                 <div>
                   <span>Department contact</span>
@@ -512,7 +512,7 @@ export function DynamicPreviewPanel({
           <PanelHeader eyebrow="Portfolio reference" title={preview.title} />
           <div className="assistant-preview__document-mark" aria-hidden="true">
             <span>PDF</span>
-            <strong>TG</strong>
+            <strong>MG</strong>
           </div>
           <p>
             {preview.page

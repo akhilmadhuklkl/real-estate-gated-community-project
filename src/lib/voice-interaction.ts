@@ -29,8 +29,8 @@ export const supportedVoiceMimeTypes = [
 export const voiceMimeTypeSchema = z.enum(supportedVoiceMimeTypes);
 
 export const voiceVocabulary = [
-  "Thalivoryn Grove",
-  "Thalivoryn Living",
+  "Meadowlyn Grove",
+  "Meadowlyn Living",
   "The Grove",
   "The Courtyard",
   "villa",

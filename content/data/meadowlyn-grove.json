@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": {
+    "id": "meadowlyn-grove",
+    "name": "Meadowlyn Grove",
+    "developer": "Independent portfolio concept",
+    "category": "gated villa community",
+    "summary": "A fictional nature-led villa community created to demonstrate premium responsive design and a helpful, easy-to-use property discovery experience.",
+    "architect": "Original digital concept",
+    "approvalState": "portfolio-demo"
+  },
+  "branding": {
+    "publicName": "Meadowlyn Grove",
+    "tagline": "Designed around life.",
+    "approvalState": "portfolio-demo"
+  },
+  "villaTypes": [
+    {
+      "id": "villa-courtyard-01",
+      "name": "The Courtyard Villa",
+      "floorAreasSqFt": [
+        { "floor": "Ground floor", "area": 1680 },
+        { "floor": "First floor", "area": 1120 }
+      ],
+      "totalAreaSqFt": 2800,
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "availability": "portfolio-demo",
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Fictional demonstration data created for a software-engineering portfolio."
+    }
+  ],
+  "amenities": [
+    {
+      "id": "amenity-garden-pavilion",
+      "name": "Garden pavilion",
+      "description": "A shaded shared pavilion framed by tropical planting.",
+      "deliveryState": "concept",
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Fictional concept feature."
+    },
+    {
+      "id": "amenity-walking-loop",
+      "name": "Walking loop",
+      "description": "A landscaped pedestrian loop connecting homes and shared spaces.",
+      "deliveryState": "concept",
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Fictional concept feature."
+    },
+    {
+      "id": "amenity-wellness-lawn",
+      "name": "Wellness lawn",
+      "description": "A flexible garden room for yoga and quiet recreation.",
+      "deliveryState": "concept",
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Fictional concept feature."
+    },
+    {
+      "id": "amenity-play-grove",
+      "name": "Children's play grove",
+      "description": "A nature-inspired play area within the central landscape.",
+      "deliveryState": "concept",
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Fictional concept feature."
+    },
+    {
+      "id": "amenity-guest-parking",
+      "name": "Guest parking",
+      "description": "Discrete visitor bays located near the community entrance.",
+      "deliveryState": "concept",
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Fictional concept feature."
+    },
+    {
+      "id": "amenity-smart-security",
+      "name": "Smart security",
+      "description": "A conceptual layered access and community safety system.",
+      "deliveryState": "concept",
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Fictional concept feature."
+    }
+  ],
+  "specifications": [
+    {
+      "id": "spec-materials",
+      "category": "Natural material palette",
+      "details": [
+        "Warm timber screens",
+        "Locally inspired stone finishes",
+        "Low-VOC interior paints"
+      ],
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Illustrative portfolio specification."
+    },
+    {
+      "id": "spec-light",
+      "category": "Light and ventilation",
+      "details": [
+        "Courtyard-led planning",
+        "Deep shaded openings",
+        "Cross-ventilated living areas"
+      ],
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Illustrative portfolio specification."
+    },
+    {
+      "id": "spec-water",
+      "category": "Water-conscious landscape",
+      "details": [
+        "Native planting",
+        "Rainwater harvesting concept",
+        "Permeable landscape surfaces"
+      ],
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Illustrative portfolio specification."
+    }
+  ],
+  "location": {
+    "address": "Fictional portfolio location, South India",
+    "coordinates": { "latitude": 12.9716, "longitude": 77.5946 },
+    "landmarks": [
+      { "name": "City centre", "distanceKm": 8, "category": "city" },
+      {
+        "name": "Neighbourhood school",
+        "distanceKm": 2.5,
+        "category": "education"
+      },
+      {
+        "name": "Multi-speciality hospital",
+        "distanceKm": 5,
+        "category": "healthcare"
+      },
+      { "name": "Retail district", "distanceKm": 4, "category": "shopping" },
+      { "name": "Rail transit hub", "distanceKm": 7, "category": "transport" },
+      {
+        "name": "International airport",
+        "distanceKm": 32,
+        "category": "transport"
+      }
+    ],
+    "approvalState": "portfolio-demo",
+    "publicationNote": "All location names and distances are fictional demonstration data."
+  },
+  "contacts": [
+    {
+      "id": "contact-portfolio",
+      "region": "Portfolio demo",
+      "organization": "Meadowlyn Grove Concept Studio",
+      "address": "Local demonstration only — no sales office",
+      "channels": [
+        { "type": "email", "value": "hello@meadowlyngrove.example" }
+      ],
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Non-deliverable example contact used for interface demonstration."
+    }
+  ],
+  "media": [
+    {
+      "id": "media-hero",
+      "kind": "image",
+      "path": "public/media/meadowlyn-grove/hero.png",
+      "alt": "Original Meadowlyn Grove villa community concept",
+      "caption": "Original concept artwork.",
+      "approvalState": "portfolio-demo"
+    },
+    {
+      "id": "media-villa",
+      "kind": "image",
+      "path": "public/media/meadowlyn-grove/villa.png",
+      "alt": "Original courtyard villa concept",
+      "caption": "Original concept artwork.",
+      "approvalState": "portfolio-demo"
+    },
+    {
+      "id": "media-community",
+      "kind": "image",
+      "path": "public/media/meadowlyn-grove/community.png",
+      "alt": "Original garden pavilion concept",
+      "caption": "Original concept artwork.",
+      "approvalState": "portfolio-demo"
+    },
+    {
+      "id": "media-floorplan",
+      "kind": "floor-plan",
+      "path": "public/media/meadowlyn-grove/floorplan.png",
+      "alt": "Fictional courtyard villa floor plan",
+      "caption": "Illustrative portfolio floor plan.",
+      "approvalState": "portfolio-demo"
+    }
+  ],
+  "documents": [
+    {
+      "id": "document-meadowlyn-concept",
+      "title": "Meadowlyn Grove portfolio case study",
+      "path": "docs/portfolio/CASE_STUDY.md",
+      "documentDate": null,
+      "approvalState": "portfolio-demo",
+      "publicationNote": "Original portfolio documentation."
+    }
+  ],
+  "governance": {
+    "defaultApprovalState": "portfolio-demo",
+    "publicationRule": "The application must identify fictional data and must not present the concept as an active property sale.",
+    "unconfirmedValuePolicy": "Use explicit demo labels and never invent legal, commercial, pricing, or availability claims.",
+    "uiReference": "This branch is a local portfolio demonstration with original branding and concept assets."
+  }
+}

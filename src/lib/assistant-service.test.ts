@@ -25,7 +25,7 @@ const evidence: RetrievalMatch = {
   },
   qualification: "Brochure-listed amenities only.",
   citation: {
-    sourceTitle: "Thalivoryn Grove portfolio case study",
+    sourceTitle: "Meadowlyn Grove portfolio case study",
     effectiveDate: "2026-11-01",
     reviewedAt: "2026-10-10T00:00:00Z",
     validUntil: "2027-01-08T00:00:00Z",
@@ -57,7 +57,7 @@ describe("assistant service", () => {
         evidenceId: "chk-amenities",
         sourceId: "KS-001",
         documentId: "doc-brochure",
-        sourceTitle: "Thalivoryn Grove portfolio case study",
+        sourceTitle: "Meadowlyn Grove portfolio case study",
         locator: {
           label: "Page 4",
           pageStart: 4,
@@ -263,7 +263,7 @@ describe("assistant service", () => {
       evidence,
     ]);
     expect(prompt).toContain(
-      "[E1] Source: Thalivoryn Grove portfolio case study (KS-001); Locator: Page 4",
+      "[E1] Source: Meadowlyn Grove portfolio case study (KS-001); Locator: Page 4",
     );
     expect(prompt).toContain("Reviewed: 2026-10-10T00:00:00Z");
     expect(prompt).toContain("Qualification: Brochure-listed amenities only.");

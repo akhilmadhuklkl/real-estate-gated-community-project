@@ -25,7 +25,7 @@ describe("SEO metadata", () => {
     expect(structuredData["@graph"]).toHaveLength(2);
     expect(structuredData["@graph"][1]).toMatchObject({
       "@type": "Residence",
-      name: "Thalivoryn Grove",
+      name: "Meadowlyn Grove",
     });
   });
 

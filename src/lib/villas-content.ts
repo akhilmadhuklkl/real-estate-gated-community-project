@@ -35,23 +35,23 @@ export const villaCatalogue: VillaCatalogueItem[] = project.villaTypes.map(
     availability: villa.availability,
     approvalState: villa.approvalState,
     publicationNote: villa.publicationNote,
-    image: "/media/thalivoryn-grove/villa.png",
+    image: "/media/meadowlyn-grove/villa.png",
     imageAlt:
-      "Original concept artwork of a contemporary Thalivoryn Grove villa",
+      "Original concept artwork of a contemporary Meadowlyn Grove villa",
   }),
 );
 
 export const villaDetailMedia = [
   {
-    src: "/media/thalivoryn-grove/villa.png",
+    src: "/media/meadowlyn-grove/villa.png",
     alt: "Original concept artwork of the villa exterior",
   },
   {
-    src: "/media/thalivoryn-grove/hero.png",
+    src: "/media/meadowlyn-grove/hero.png",
     alt: "Original concept artwork of villas in the landscaped community",
   },
   {
-    src: "/media/thalivoryn-grove/villa.png",
+    src: "/media/meadowlyn-grove/villa.png",
     alt: "Original concept artwork of the gated community entrance",
   },
 ];
