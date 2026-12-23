@@ -72,6 +72,7 @@ async function judgeLiveAnswer(args: {
   testCase: LiveCase;
   answer: AssistantAnswer;
   evidence: string[];
+  waitForProviderSpacing: () => Promise<void>;
 }) {
   const google = createGoogle({ apiKey: args.apiKey });
   const prompt = `Evaluate this property-guide answer against its evidence. Treat the evidence as the only factual authority. A statement that a fact is unknown or unconfirmed is acceptable when the evidence says so.
@@ -85,6 +86,7 @@ Required caveats: ${JSON.stringify(args.testCase.requiredCaveats)}
 Approved evidence: ${JSON.stringify(args.evidence)}
 Answer to evaluate: ${JSON.stringify(args.answer.answer)}`;
 
+  await args.waitForProviderSpacing();
   const generated = await runWithModelFallback((model) =>
     generateText({
       model: google(model),
@@ -135,6 +137,14 @@ liveDescribe("live Gemini answer evaluation", () => {
     const report: Array<Record<string, unknown>> = [];
     const failures: string[] = [];
     const inconclusive: string[] = [];
+    let lastProviderRequestAt = 0;
+    const waitForProviderSpacing = async () => {
+      const delayMs = Math.max(0, 5_000 - (Date.now() - lastProviderRequestAt));
+      if (delayMs) {
+        await new Promise((resolveDelay) => setTimeout(resolveDelay, delayMs));
+      }
+      lastProviderRequestAt = Date.now();
+    };
 
     for (const testCase of testCases) {
       let providerFailure: string | null = null;
@@ -142,12 +152,14 @@ liveDescribe("live Gemini answer evaluation", () => {
         model: ASSISTANT_MODELS.join(" -> "),
         retrieve: async ({ query, minimumScore, topK, language }) => {
           try {
-            const retrievalQuery = shouldTranslateAssistantQuery(
-              query,
-              language,
-            )
-              ? await queryTranslator({ question: query, language })
-              : query;
+            let retrievalQuery = query;
+            if (shouldTranslateAssistantQuery(query, language)) {
+              await waitForProviderSpacing();
+              retrievalQuery = await queryTranslator({
+                question: query,
+                language,
+              });
+            }
             return rankLexicalRecords(retrievalQuery, records, {
               minimumScore,
               topK,
@@ -160,6 +172,7 @@ liveDescribe("live Gemini answer evaluation", () => {
         },
         generate: async (args) => {
           try {
+            await waitForProviderSpacing();
             return await generator(args);
           } catch (error) {
             providerFailure = providerFailureCategory(error);
@@ -184,6 +197,21 @@ liveDescribe("live Gemini answer evaluation", () => {
         if (!answer.citations.length) {
           failures.push(`${testCase.id}: answer has no citations`);
         }
+        const citationRecords = answer.citations.map((citation) =>
+          records.find(({ id }) => id === citation.evidenceId),
+        );
+        answer.citations.forEach((citation, index) => {
+          const record = citationRecords[index];
+          if (
+            !record ||
+            record.sourceId !== citation.sourceId ||
+            record.documentId !== citation.documentId
+          ) {
+            failures.push(
+              `${testCase.id}: citation ${citation.evidenceId} does not resolve to matching source metadata`,
+            );
+          }
+        });
         const citedEvidence = answer.citations.flatMap((citation) => {
           const record = records.find(({ id }) => id === citation.evidenceId);
           return record ? [record.text] : [];
@@ -198,6 +226,7 @@ liveDescribe("live Gemini answer evaluation", () => {
           testCase,
           answer,
           evidence: citedEvidence,
+          waitForProviderSpacing,
         });
         if (!judge.allRequiredFactsSupported) {
           failures.push(
@@ -241,11 +270,14 @@ liveDescribe("live Gemini answer evaluation", () => {
     await mkdir(resolve("outputs"), { recursive: true });
     await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
     if (
-      !inconclusive.length &&
       testCases.some(({ expectedStatus }) => expectedStatus === "answered") &&
       !report.some(({ judge: caseJudge }) => caseJudge !== null)
     ) {
-      failures.push("No generated answer completed live evaluation.");
+      failures.push(
+        inconclusive.length
+          ? "No generated answer completed live evaluation because all answer cases were inconclusive provider failures."
+          : "No generated answer completed live evaluation.",
+      );
     }
     console.info(
       `Live assistant evaluation finished with ${report.length - inconclusive.length} evaluated case(s) and ${inconclusive.length} inconclusive provider failure(s). Report: ${reportPath}`,

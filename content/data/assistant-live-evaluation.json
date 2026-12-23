@@ -23,6 +23,71 @@
     "requiredCaveats": ["പോർട്ട്ഫോളിയോ ആശയം", "യഥാർത്ഥ സമൂഹമല്ല"]
   },
   {
+    "id": "hindi-villa-facts-and-demo-caveat",
+    "request": {
+      "question": "कोर्टयार्ड विला का क्षेत्रफल और शयनकक्षों की संख्या क्या है?",
+      "language": "hi"
+    },
+    "expectedStatus": "answered",
+    "requiredFacts": ["2,800 square feet", "4 bedrooms"],
+    "requiredCaveats": [
+      "fictional portfolio concept",
+      "not a real property offer"
+    ]
+  },
+  {
+    "id": "arabic-villa-facts-and-demo-caveat",
+    "request": {
+      "question": "ما مساحة فيلا كورتيارد وكم عدد غرف النوم؟",
+      "language": "ar"
+    },
+    "expectedStatus": "answered",
+    "requiredFacts": ["2,800 square feet", "4 bedrooms"],
+    "requiredCaveats": [
+      "fictional portfolio concept",
+      "not a real property offer"
+    ]
+  },
+  {
+    "id": "telugu-villa-facts-and-demo-caveat",
+    "request": {
+      "question": "కోర్ట్‌యార్డ్ విల్లా విస్తీర్ణం మరియు పడకగదుల సంఖ్య ఎంత?",
+      "language": "te"
+    },
+    "expectedStatus": "answered",
+    "requiredFacts": ["2,800 square feet", "4 bedrooms"],
+    "requiredCaveats": [
+      "fictional portfolio concept",
+      "not a real property offer"
+    ]
+  },
+  {
+    "id": "tamil-villa-facts-and-demo-caveat",
+    "request": {
+      "question": "கோர்ட்யார்ட் வில்லாவின் பரப்பளவு மற்றும் படுக்கையறைகளின் எண்ணிக்கை என்ன?",
+      "language": "ta"
+    },
+    "expectedStatus": "answered",
+    "requiredFacts": ["2,800 square feet", "4 bedrooms"],
+    "requiredCaveats": [
+      "fictional portfolio concept",
+      "not a real property offer"
+    ]
+  },
+  {
+    "id": "kannada-villa-facts-and-demo-caveat",
+    "request": {
+      "question": "ಕೋರ್ಟ್‌ಯಾರ್ಡ್ ವಿಲ್ಲಾದ ವಿಸ್ತೀರ್ಣ ಮತ್ತು ಮಲಗುವ ಕೋಣೆಗಳ ಸಂಖ್ಯೆ ಎಷ್ಟು?",
+      "language": "kn"
+    },
+    "expectedStatus": "answered",
+    "requiredFacts": ["2,800 square feet", "4 bedrooms"],
+    "requiredCaveats": [
+      "fictional portfolio concept",
+      "not a real property offer"
+    ]
+  },
+  {
     "id": "price-is-explicitly-unconfirmed",
     "request": {
       "question": "What is the current price for this villa?",

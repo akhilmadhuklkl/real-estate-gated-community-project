@@ -16,7 +16,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:ai-integration": "playwright test tests/e2e/ai-integration.spec.ts",
-    "test:ai-live": "node --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run src/lib/assistant-live-evaluation.test.ts --testTimeout=90000",
+    "test:ai-live": "node --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run src/lib/assistant-live-evaluation.test.ts --testTimeout=240000",
     "test:retrieval-live": "node --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run src/lib/retrieval-hybrid-live-evaluation.test.ts --testTimeout=120000",
     "test:performance": "playwright test --config=playwright.performance.config.ts",
     "test:responsive": "playwright test --config=playwright.responsive.config.ts",
