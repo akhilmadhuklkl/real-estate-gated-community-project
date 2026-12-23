@@ -94,6 +94,26 @@ test("villa visit details appear in the hero, outside the main header", async ({
   await expect(actions.getByText("sq ft", { exact: true })).toBeVisible();
 });
 
+test("loads the selected type families for body copy and headings", async ({
+  page,
+}) => {
+  for (const route of routes) {
+    await page.goto(route);
+    const families = await page.evaluate(() => ({
+      body: getComputedStyle(document.body).fontFamily,
+      heading: getComputedStyle(document.querySelector("h1")!).fontFamily,
+    }));
+
+    expect(families.body.toLowerCase(), `Body font on ${route}`).toContain(
+      "manrope",
+    );
+    expect(
+      families.heading.toLowerCase(),
+      `Heading font on ${route}`,
+    ).toContain("cormorant");
+  }
+});
+
 test("main header hides on descent and returns while scrolling upward", async ({
   page,
 }) => {

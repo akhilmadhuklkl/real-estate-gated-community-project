@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import localFont from "next/font/local";
 
 import { ConciergeChat } from "@/components/assistant/concierge-chat";
 import { SiteFooter } from "@/components/shared/site-footer";
@@ -14,6 +15,29 @@ import {
 
 import "./globals.css";
 import "../components/assistant/concierge-chat.css";
+
+const manrope = localFont({
+  src: "../../public/fonts/manrope-latin.woff2",
+  display: "swap",
+  weight: "400 800",
+});
+
+const cormorantGaramond = localFont({
+  src: [
+    {
+      path: "../../public/fonts/cormorant-garamond-latin.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/cormorant-garamond-latin-italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
+  display: "swap",
+  variable: "--font-cormorant-garamond",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnvironment.NEXT_PUBLIC_SITE_URL),
@@ -48,7 +72,7 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>
+      <body className={`${manrope.className} ${cormorantGaramond.variable}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

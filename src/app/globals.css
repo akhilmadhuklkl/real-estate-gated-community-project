@@ -14,8 +14,10 @@
   --stone-300: #c4c8bf;
   --stone-600: #666c63;
   --white: #ffffff;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: Manrope, Arial, sans-serif;
+  --font-display:
+    "cormorantGaramond", "cormorantGaramond Fallback", Georgia, serif;
+  --font-body:
+    "manrope", "manrope Fallback", "Avenir Next", "Segoe UI", sans-serif;
   --header-height: 5rem;
   --notice-height: 0rem;
 }
@@ -32,6 +34,10 @@ body {
   background: var(--ivory-50);
   color: var(--forest-950);
   font-family: var(--font-body);
+  font-size: 1rem;
+  font-optical-sizing: auto;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
 }
 a {
   color: inherit;
@@ -41,6 +47,11 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 button {
+  font: inherit;
+}
+input,
+select,
+textarea {
   font: inherit;
 }
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
@@ -149,7 +160,7 @@ em {
 .eyebrow {
   margin: 0 0 1rem;
   color: var(--terracotta-700);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -160,7 +171,7 @@ h2 {
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.035em;
-  line-height: 0.96;
+  line-height: 1.02;
 }
 h1 {
   font-size: clamp(3.5rem, 9vw, 7rem);
