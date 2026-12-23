@@ -15,7 +15,6 @@ export function BrandMark({ inverse = false }: BrandMarkProps) {
       </span>
       <span className="brand-mark__name">
         <strong>Thalivoryn Grove</strong>
-        <small>Portfolio concept</small>
       </span>
     </Link>
   );

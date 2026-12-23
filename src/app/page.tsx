@@ -47,15 +47,6 @@ export default function HomePage() {
             Life, with room <em>to breathe.</em>
           </h1>
           <p>{project.project.summary}</p>
-          <div className="home-hero__actions">
-            <ActionLink href="/villas" inverse>
-              Explore the villas
-            </ActionLink>
-            <div className="home-hero__stat">
-              <strong>{homeContent.villaArea.toLocaleString("en-IN")}</strong>
-              <span>sq ft concept plan</span>
-            </div>
-          </div>
         </PageShell>
         <SectionNextLink href="#vision" inverse>
           Discover the story

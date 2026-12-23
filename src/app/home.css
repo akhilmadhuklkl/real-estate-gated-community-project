@@ -46,28 +46,6 @@
   font-size: clamp(1rem, 1.6vw, 1.15rem);
   line-height: 1.7;
 }
-.home-hero__actions {
-  display: flex;
-  align-items: stretch;
-  gap: 1.4rem;
-}
-.home-hero__stat {
-  display: grid;
-  align-content: center;
-  padding-left: 1.4rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.55);
-}
-.home-hero__stat strong {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  line-height: 1;
-}
-.home-hero__stat span {
-  margin-top: 0.25rem;
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
 .section-next {
   position: absolute;
   left: max(1.5rem, calc((100% - 90rem) / 2));
@@ -484,18 +462,6 @@
 @media (max-width: 34rem) {
   .home-hero h1 {
     font-size: clamp(3.5rem, 17vw, 5rem);
-  }
-  .home-hero__actions {
-    gap: 0.8rem;
-  }
-  .home-hero__stat {
-    padding-left: 0.8rem;
-  }
-  .home-hero__stat strong {
-    font-size: 1.5rem;
-  }
-  .home-hero__stat span {
-    font-size: 0.5rem;
   }
   .vision-visual h2 {
     font-size: clamp(2.8rem, 13vw, 4rem);

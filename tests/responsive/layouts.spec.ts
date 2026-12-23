@@ -59,6 +59,45 @@ for (const route of routes) {
   });
 }
 
+test("main header shows only the villa actions and area", async ({ page }) => {
+  await page.goto("/");
+
+  const header = page.locator(".site-header");
+  const actions = page.getByRole("group", { name: "Villa visit details" });
+
+  await expect(header).toBeVisible();
+  await expect(
+    page.getByText("Independent portfolio concept", { exact: false }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("navigation", { name: "Primary navigation" }),
+  ).toHaveCount(0);
+  await expect(
+    actions.getByRole("link", { name: "Explore the villas" }),
+  ).toBeVisible();
+  await expect(
+    actions.getByRole("link", { name: "Schedule a visit" }),
+  ).toBeVisible();
+  await expect(actions.getByText("2,800", { exact: true })).toBeVisible();
+  await expect(actions.getByText("sq ft", { exact: true })).toBeVisible();
+});
+
+test("main header hides on descent and returns while scrolling upward", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const header = page.locator(".site-header");
+
+  await page.evaluate(() => window.scrollTo(0, 650));
+  await expect(header).toHaveAttribute("data-hidden", "true");
+
+  await page.evaluate(() => window.scrollBy(0, -250));
+  await expect(header).not.toHaveAttribute("data-hidden", "true");
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(header).not.toHaveAttribute("data-hidden", "true");
+});
+
 test("compact navigation opens without clipping its actions", async ({
   page,
 }) => {
@@ -74,7 +113,7 @@ test("compact navigation opens without clipping its actions", async ({
   await menuButton.click();
   await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible();
   await expect(
-    page.locator("#mobile-navigation").getByRole("link", {
+    page.getByRole("group", { name: "Villa visit details" }).getByRole("link", {
       name: "Schedule a visit",
     }),
   ).toBeVisible();

@@ -5,12 +5,35 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { primaryNavigation } from "@/config/navigation";
+import { homeContent } from "@/lib/home-content";
 import { BrandMark } from "./brand-mark";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let previousScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const movement = currentScrollY - previousScrollY;
+
+      setIsHidden((hidden) => {
+        if (isOpen || currentScrollY <= 48) return false;
+        if (movement > 5 && currentScrollY > 120) return true;
+        if (movement < -5) return false;
+        return hidden;
+      });
+
+      previousScrollY = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isOpen]);
 
   useEffect(() => {
     document.body.dataset.menuOpen = isOpen ? "true" : "false";
@@ -32,23 +55,38 @@ export function SiteHeader() {
   }, [isOpen]);
 
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      data-hidden={isHidden && !isOpen ? "true" : undefined}
+      inert={isHidden && !isOpen}
+    >
       <div className="site-header__inner shell">
         <BrandMark inverse />
-        <nav className="desktop-navigation" aria-label="Primary navigation">
-          {primaryNavigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <Link className="visit-link" href="/contact#schedule-visit">
-          Schedule a visit
-        </Link>
+        <div
+          className="site-header__actions"
+          role="group"
+          aria-label="Villa visit details"
+        >
+          <Link className="site-header__action" href="/villas">
+            Explore the villas
+          </Link>
+          <span className="site-header__separator" aria-hidden="true">
+            |
+          </span>
+          <Link className="site-header__action" href="/contact#schedule-visit">
+            Schedule a visit
+          </Link>
+          <span className="site-header__separator" aria-hidden="true">
+            |
+          </span>
+          <span
+            className="site-header__stat"
+            aria-label={`${homeContent.villaArea.toLocaleString("en-IN")} square feet`}
+          >
+            <strong>{homeContent.villaArea.toLocaleString("en-IN")}</strong>
+            <span>sq ft</span>
+          </span>
+        </div>
         <button
           ref={menuButtonRef}
           className="menu-button"
@@ -82,13 +120,6 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link
-          className="mobile-navigation__visit"
-          href="/contact#schedule-visit"
-          onClick={() => setIsOpen(false)}
-        >
-          Schedule a visit <span aria-hidden="true">→</span>
-        </Link>
       </div>
     </header>
   );

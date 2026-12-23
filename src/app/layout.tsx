@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { ConciergeChat } from "@/components/assistant/concierge-chat";
-import { PreviewNotice } from "@/components/shared/preview-notice";
 import { SiteFooter } from "@/components/shared/site-footer";
 import { SiteHeader } from "@/components/shared/site-header";
 import { publicEnvironment } from "@/lib/env";
@@ -59,7 +58,6 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <PreviewNotice />
         <SiteHeader />
         <div id="main-content" tabIndex={-1}>
           {children}
