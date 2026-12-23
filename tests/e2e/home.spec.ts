@@ -3,7 +3,10 @@ import { expect, test } from "@playwright/test";
 test("publishes safe technical SEO signals", async ({ page, request }) => {
   const deploymentOrigin = process.env.BASE_URL ?? "http://localhost:3000";
   const canonicalOrigin = process.env.EXPECTED_SITE_URL ?? deploymentOrigin;
-  const isPublicDeployment = Boolean(process.env.BASE_URL);
+  const deploymentHostname = new URL(deploymentOrigin).hostname;
+  const isPublicDeployment = !["localhost", "127.0.0.1", "::1"].includes(
+    deploymentHostname,
+  );
 
   await page.goto("/villas");
 
@@ -13,7 +16,7 @@ test("publishes safe technical SEO signals", async ({ page, request }) => {
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    new URL("/media/glitz-pride/villa.jpg", canonicalOrigin).toString(),
+    new URL("/media/thalivoryn-grove/villa.png", canonicalOrigin).toString(),
   );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
@@ -35,7 +38,7 @@ test("publishes safe technical SEO signals", async ({ page, request }) => {
 
   const sitemapResponse = await request.get("/sitemap.xml");
   const sitemapXml = await sitemapResponse.text();
-  expect(sitemapXml).toContain("/villas/villa-brochure-plan-01");
+  expect(sitemapXml).toContain("/villas/villa-courtyard-01");
   expect(sitemapXml).not.toContain("/api/");
 });
 
@@ -94,16 +97,20 @@ test("renders the production community story", async ({ page }) => {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: /Nature's pet/,
+      name: /A quieter kind of community living/,
     }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: /Thoughtful from ground to garden/ }),
   ).toBeVisible();
-  await expect(page.getByText("Lijo. Reny. Architects").first()).toBeVisible();
-  await expect(page.getByText(/Installed systems/)).toBeVisible();
   await expect(
-    page.getByRole("banner").getByRole("link", { name: "Glitz Pride home" }),
+    page.getByText("Original digital concept").first(),
+  ).toBeVisible();
+  await expect(page.getByText(/illustrative feature concept/)).toBeVisible();
+  await expect(
+    page
+      .getByRole("banner")
+      .getByRole("link", { name: "Thalivoryn Grove home" }),
   ).toBeVisible();
 });
 
@@ -112,8 +119,8 @@ test("filters and selects the governed villa catalogue", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 1, name: /Made for the way/ }),
   ).toBeVisible();
-  await expect(page.getByText("2,220").first()).toBeVisible();
-  await page.getByLabel("Area").selectOption("2500-plus");
+  await expect(page.getByText("2,800").first()).toBeVisible();
+  await page.getByLabel("Area").selectOption("under-2500");
   await expect(
     page.getByRole("heading", { name: "Try another area or search term." }),
   ).toBeVisible();
@@ -123,8 +130,7 @@ test("filters and selects the governed villa catalogue", async ({ page }) => {
   await page.getByRole("button", { name: "Review comparison" }).click();
   const comparison = page.getByRole("dialog", { name: "Villa comparison" });
   await expect(comparison).toBeVisible();
-  await expect(comparison.getByText("2,220 sq ft")).toBeVisible();
-  await expect(comparison.getByText("To confirm").first()).toBeVisible();
+  await expect(comparison.getByText("2,800 sq ft")).toBeVisible();
   await expect(comparison.getByText("Open comparison slot")).toHaveCount(2);
   await comparison
     .getByRole("button", { name: "Close villa comparison" })
@@ -132,15 +138,15 @@ test("filters and selects the governed villa catalogue", async ({ page }) => {
   await expect(comparison).not.toBeVisible();
 });
 
-test("renders the brochure-backed villa detail", async ({ page }) => {
-  await page.goto("/villas/villa-brochure-plan-01");
+test("renders the fictional portfolio villa detail", async ({ page }) => {
+  await page.goto("/villas/villa-courtyard-01");
   await expect(
-    page.getByRole("heading", { level: 1, name: "Brochure villa plan" }),
+    page.getByRole("heading", { level: 1, name: "The Courtyard Villa" }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Two considered levels." }),
   ).toBeVisible();
-  await expect(page.getByText("Ground floor · 1,410 sq ft")).toBeVisible();
+  await expect(page.getByText("Ground floor · 1,680 sq ft")).toBeVisible();
   await expect(
     page.getByRole("heading", {
       name: "Material choices, clearly referenced.",
@@ -148,21 +154,23 @@ test("renders the brochure-backed villa detail", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("renders the brochure-backed amenities experience", async ({ page }) => {
+test("renders the fictional portfolio amenities experience", async ({
+  page,
+}) => {
   await page.goto("/amenities");
   await expect(
     page.getByRole("heading", { level: 1, name: /Room for the rituals/ }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Vegetable garden" }),
+    page.getByRole("heading", { name: "Garden pavilion" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Security and surveillance" }),
+    page.getByRole("heading", { name: "Smart security" }),
   ).toBeVisible();
   await expect(
     page.getByText("Delivery state: confirmation pending").first(),
   ).toBeVisible();
-  await expect(page.getByText("brochure-listed amenities")).toBeVisible();
+  await expect(page.getByText(/Six shared amenities are named/)).toBeVisible();
 });
 
 test("operates the accessible master plan viewer", async ({ page }) => {
@@ -175,7 +183,7 @@ test("operates the accessible master plan viewer", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "Shuttle court" }),
   ).toBeVisible();
-  await expect(page.getByText(/intended sport/)).toBeVisible();
+  await expect(page.getByText(/No sport, dimensions/)).toBeVisible();
   await expect(
     page.getByRole("link", { name: /View amenity details/ }),
   ).toHaveAttribute("href", "/amenities#amenity-list");
@@ -206,42 +214,55 @@ test("filters the source-backed location directory", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 1, name: /Everything within/ }),
   ).toBeVisible();
-  await expect(page.getByText("Owner verification pending")).toBeVisible();
+  await expect(page.getByText("Fictional portfolio example")).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /Open directions/ }),
-  ).toHaveAttribute("href", /google\.com\/maps\/dir/);
+    page.getByText(/no real destination|no external directions/i).first(),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Healthcare" }).click();
-  await expect(page.getByText("Showing 3 of 18")).toBeVisible();
+  await expect(page.locator(".location-results")).toContainText(
+    /Showing 1 of 6/,
+  );
   const landmarkList = page.getByRole("list");
   await expect(
-    landmarkList.getByRole("heading", { name: "Amala Medical College" }),
+    landmarkList.getByRole("heading", { name: "Multi-speciality hospital" }),
   ).toBeVisible();
   await expect(
     landmarkList.getByRole("heading", { name: "IES Education City" }),
   ).toHaveCount(0);
 });
 
-test("validates and completes the preview enquiry flow", async ({ page }) => {
+test("validates and completes the preview enquiry flow", async ({
+  page,
+}, testInfo) => {
+  const addressSuffix = Math.floor(Math.random() * 200) + 20;
+  await page.setExtraHTTPHeaders({
+    "x-real-ip": testInfo.project.name.includes("mobile")
+      ? `198.51.100.${addressSuffix}`
+      : `203.0.113.${addressSuffix}`,
+  });
   await page.goto("/contact");
   await expect(
-    page.getByRole("heading", { level: 1, name: /Visit at your own pace/ }),
+    page.getByRole("heading", {
+      level: 1,
+      name: /See how enquiry journeys work/,
+    }),
   ).toBeVisible();
 
   await page.getByRole("button", { name: "Prepare enquiry" }).click();
   await expect(page.locator(".form-alert--error")).toContainText(
-    "Please correct the highlighted fields",
+    "Complete the required fields",
   );
 
   await page.getByLabel("Full name").fill("Akhil");
   await page.getByLabel("Email address").fill("akhil@example.com");
   await page.getByLabel(/I agree to prepare/).check();
-  await page.waitForTimeout(3_000);
+  await page.waitForTimeout(5_000);
   await page.getByRole("button", { name: "Prepare enquiry" }).click();
 
   await expect(page.getByRole("status")).toContainText(
     "This private preview validates the flow",
   );
-  await expect(page.getByRole("status")).toContainText(/GP-\d{8}-[A-Z0-9]{8}/);
+  await expect(page.getByRole("status")).toContainText(/AG-\d{8}-[A-Z0-9]{8}/);
 });
 
 test("reveals visit-specific fields", async ({ page }) => {
@@ -254,7 +275,7 @@ test("reveals visit-specific fields", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("offers brochure-backed contact actions and the approved WhatsApp route", async ({
+test("keeps contact actions safe for the fictional portfolio", async ({
   page,
 }) => {
   await page.goto("/contact#contact-actions-title");
@@ -269,27 +290,18 @@ test("offers brochure-backed contact actions and the approved WhatsApp route", a
     .evaluate((heading) => heading.getBoundingClientRect().top);
   expect(headingTop).toBeGreaterThanOrEqual(75);
 
-  const brochure = page.getByRole("link", { name: /Download brochure/ });
-  await expect(brochure).toHaveAttribute(
-    "href",
-    "/reference/glitz-pride/brochure.pdf",
-  );
-  await expect(brochure).toHaveAttribute(
-    "download",
-    "Glitz-Pride-Brochure.pdf",
+  await expect(
+    page.getByRole("link", { name: /View case study/ }).first(),
+  ).toHaveAttribute("href", "/portfolio");
+  await expect(
+    page.getByText("Disabled in portfolio mode").first(),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open WhatsApp/ })).toHaveCount(
+    0,
   );
   await expect(
-    page.getByRole("link", { name: "+91 954 451 9000" }),
-  ).toHaveAttribute("href", "tel:+919544519000");
-  await expect(
-    page.getByRole("link", { name: "info@glitzhomes.co.in" }),
-  ).toHaveAttribute("href", /mailto:info@glitzhomes\.co\.in/);
-  const whatsapp = page.getByRole("link", { name: /Open WhatsApp/ });
-  await expect(whatsapp).toHaveAttribute(
-    "href",
-    "https://wa.me/919895468235?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Glitz%20Pride.",
-  );
-  await expect(whatsapp).toHaveAttribute("target", "_blank");
+    page.getByRole("link", { name: /954|98954|info@/i }),
+  ).toHaveCount(0);
 });
 
 test("emits a non-personal contact action event", async ({ page }) => {
@@ -298,24 +310,26 @@ test("emits a non-personal contact action event", async ({ page }) => {
     (
       window as Window & { capturedContactAction?: unknown }
     ).capturedContactAction = null;
-    window.addEventListener("glitz:contact-action", (event) => {
-      (
-        window as Window & { capturedContactAction?: unknown }
-      ).capturedContactAction = (event as CustomEvent).detail;
+    window.addEventListener("thalivoryn:contact-action", (event) => {
+      sessionStorage.setItem(
+        "captured-contact-action",
+        JSON.stringify((event as CustomEvent).detail),
+      );
     });
   });
 
-  await page.getByRole("link", { name: /Download brochure/ }).click();
+  await page
+    .getByRole("link", { name: /View case study/ })
+    .first()
+    .click();
 
-  const event = await page.evaluate(
-    () =>
-      (window as Window & { capturedContactAction?: unknown })
-        .capturedContactAction,
+  const event = await page.evaluate(() =>
+    JSON.parse(sessionStorage.getItem("captured-contact-action") ?? "null"),
   );
   expect(event).toEqual({
     event: "contact_action",
     action: "brochure",
-    label: "official_brochure",
+    label: "portfolio_case_study",
     location: "contact_action_panel",
   });
 });

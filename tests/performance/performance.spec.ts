@@ -80,7 +80,7 @@ test("prioritizes only critical imagery and caches governed assets", async ({
   page,
   request,
 }) => {
-  const asset = await request.get("/media/glitz-pride/villa.jpg");
+  const asset = await request.get("/media/thalivoryn-grove/villa.png");
   expect(asset.headers()["cache-control"]).toBe(
     "public, max-age=31536000, immutable",
   );

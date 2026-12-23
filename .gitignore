@@ -3,6 +3,7 @@ node_modules/
 
 # Next.js
 .next/
+.next-*/
 out/
 
 # Tests
@@ -30,5 +31,8 @@ outputs/
 .cache/
 
 .vercel/
+
+# Local historical project archive; contains owner-provided reference material.
+/archive/
 
 .env*

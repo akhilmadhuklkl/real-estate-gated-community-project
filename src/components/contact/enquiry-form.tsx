@@ -72,6 +72,15 @@ export function EnquiryForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!event.currentTarget.checkValidity()) {
+      event.currentTarget.reportValidity();
+      setSubmission({
+        status: "error",
+        message: "Complete the required fields before preparing your preview.",
+        fieldErrors: {},
+      });
+      return;
+    }
     setSubmission({ status: "submitting" });
 
     const form = new FormData(event.currentTarget);
@@ -230,6 +239,7 @@ export function EnquiryForm() {
             <input
               id="fullName"
               name="fullName"
+              required
               autoComplete="name"
               aria-invalid={Boolean(fieldErrors.fullName)}
               aria-describedby={
@@ -280,6 +290,7 @@ export function EnquiryForm() {
                   id="preferredDate"
                   name="preferredDate"
                   type="date"
+                  required
                   defaultValue={assistantDraft?.preferredDate}
                   aria-invalid={Boolean(fieldErrors.preferredDate)}
                   aria-describedby={
@@ -314,7 +325,7 @@ export function EnquiryForm() {
               defaultValue={assistantDraft?.villaInterest ?? ""}
             >
               <option value="">No specific villa selected</option>
-              <option value="Brochure villa plan">Brochure villa plan</option>
+              <option value="The Courtyard Villa">The Courtyard Villa</option>
             </select>
           </Field>
           <Field
@@ -348,6 +359,7 @@ export function EnquiryForm() {
             id="consent"
             name="consent"
             type="checkbox"
+            required
             aria-invalid={Boolean(fieldErrors.consent)}
             aria-describedby={fieldErrors.consent ? "consent-error" : undefined}
           />

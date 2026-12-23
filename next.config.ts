@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
+const developmentScriptDirective =
+  process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
 const nextConfig: NextConfig = {
   agentRules: false,
   allowedDevOrigins: ["127.0.0.1"],
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31_536_000,
@@ -17,8 +21,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            value: `default-src 'self'; script-src 'self' 'unsafe-inline'${developmentScriptDirective}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`,
           },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
@@ -37,25 +40,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/reference/glitz-pride/brochure.pdf",
-        headers: [
-          {
-            key: "Content-Disposition",
-            value: 'attachment; filename="Glitz-Pride-Brochure.pdf"',
-          },
-        ],
-      },
-      {
         source: "/media/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      {
-        source: "/reference/:path*",
         headers: [
           {
             key: "Cache-Control",

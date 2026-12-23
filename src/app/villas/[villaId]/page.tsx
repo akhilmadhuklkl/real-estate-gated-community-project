@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return villa
     ? createPageMetadata({
         title: villa.name,
-        description: `${villa.totalAreaSqFt.toLocaleString("en-IN")} sq ft brochure reference villa.`,
+        description: `${villa.totalAreaSqFt.toLocaleString("en-IN")} sq ft fictional portfolio villa concept.`,
         path: `/villas/${villa.id}`,
         image: villa.image,
       })
@@ -52,7 +52,7 @@ export default async function VillaDetailPage({ params }: Props) {
           <Link href="/villas" className="villa-detail__back">
             ← All villas
           </Link>
-          <p className="eyebrow">Official brochure reference</p>
+          <p className="eyebrow">Original portfolio concept reference</p>
           <h1 id="villa-title">{villa.name}</h1>
           <div className="villa-detail__hero-meta">
             <strong>{villa.totalAreaSqFt.toLocaleString("en-IN")}</strong>
@@ -74,9 +74,8 @@ export default async function VillaDetailPage({ params }: Props) {
           </div>
           <div>
             <p>
-              This page presents the villa plan currently documented in the
-              official brochure. It is a reference record, not a statement of
-              current sale inventory.
+              This fictional villa concept demonstrates a detailed residence
+              page. It is not a real property listing.
             </p>
             <dl>
               {villa.floorAreas.map((floor) => (
@@ -87,17 +86,23 @@ export default async function VillaDetailPage({ params }: Props) {
               ))}
             </dl>
             <p className="villa-detail__notice">
-              Bedrooms, bathrooms, price, availability, plan scale and final
-              dimensions require owner and design-team confirmation.
+              All villa data is illustrative. Pricing and real-world
+              availability are not represented.
             </p>
           </div>
         </PageShell>
       </section>
 
-      <section className="villa-gallery" aria-label="Villa brochure gallery">
+      <section
+        className="villa-gallery"
+        aria-label="Original villa concept artwork"
+      >
         <PageShell className="villa-gallery__grid">
           {villaDetailMedia.map((media, index) => (
-            <figure key={media.src} data-large={index === 0 || undefined}>
+            <figure
+              key={`${media.src}-${index}`}
+              data-large={index === 0 || undefined}
+            >
               <Image
                 src={media.src}
                 alt={media.alt}
@@ -109,7 +114,7 @@ export default async function VillaDetailPage({ params }: Props) {
                 }
               />
               <figcaption>
-                {String(index + 1).padStart(2, "0")} · Brochure visual
+                {String(index + 1).padStart(2, "0")} · Portfolio concept visual
               </figcaption>
             </figure>
           ))}
@@ -122,28 +127,28 @@ export default async function VillaDetailPage({ params }: Props) {
             <p className="eyebrow">Floor plans</p>
             <h2 id="plans-title">Two considered levels.</h2>
             <p>
-              Illustrative brochure plans. Confirm identity, scale, dimensions,
-              room labels and legal disclaimers before relying on them.
+              Original illustrative plans created for the fictional portfolio
+              concept. They are not construction drawings.
             </p>
           </header>
           <div className="villa-plans__grid">
             <figure>
               <Image
-                src="/media/glitz-pride/ground-floor.jpg"
-                alt="Ground-floor brochure plan"
+                src="/media/thalivoryn-grove/floorplan.png"
+                alt="Fictional ground-floor villa concept plan"
                 fill
                 sizes="(max-width: 800px) 100vw, 50vw"
               />
-              <figcaption>Ground floor · 1,410 sq ft</figcaption>
+              <figcaption>Ground floor · 1,680 sq ft</figcaption>
             </figure>
             <figure>
               <Image
-                src="/media/glitz-pride/first-floor.jpg"
-                alt="First-floor brochure plan"
+                src="/media/thalivoryn-grove/floorplan.png"
+                alt="Fictional first-floor villa concept plan"
                 fill
                 sizes="(max-width: 800px) 100vw, 50vw"
               />
-              <figcaption>First floor · 810 sq ft</figcaption>
+              <figcaption>First floor · 1,120 sq ft</figcaption>
             </figure>
           </div>
         </PageShell>
@@ -152,11 +157,11 @@ export default async function VillaDetailPage({ params }: Props) {
       <section className="villa-materials" aria-labelledby="materials-title">
         <PageShell>
           <header>
-            <p className="eyebrow">Brochure specifications</p>
+            <p className="eyebrow">Illustrative design notes</p>
             <h2 id="materials-title">Material choices, clearly referenced.</h2>
             <p>
-              Brands, models, substitutions and contractual specifications
-              require current confirmation.
+              These sample materials and design notes are not contractual
+              specifications.
             </p>
           </header>
           <div className="villa-materials__grid">
@@ -178,11 +183,11 @@ export default async function VillaDetailPage({ params }: Props) {
       <section className="villa-detail__enquiry">
         <PageShell>
           <div>
-            <p className="eyebrow">Discuss the reference plan</p>
-            <h2>Explore how this plan could fit your needs.</h2>
+            <p className="eyebrow">Explore the product</p>
+            <h2>See how villa discovery works.</h2>
           </div>
-          <ActionLink href="/contact#schedule-visit" inverse>
-            Request a private discussion
+          <ActionLink href="/portfolio" inverse>
+            View the portfolio case study
           </ActionLink>
         </PageShell>
       </section>

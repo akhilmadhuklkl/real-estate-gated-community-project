@@ -20,7 +20,7 @@ describe("ConciergeChat", () => {
   it("opens with input focus and restores launcher focus after Escape", async () => {
     render(<ConciergeChat />);
     const launcher = screen.getByRole("button", {
-      name: "Open Glitz Pride property guide",
+      name: "Open Thalivoryn Grove property guide",
     });
 
     fireEvent.click(launcher);
@@ -47,7 +47,7 @@ describe("ConciergeChat", () => {
               evidenceId: "evidence-1",
               sourceId: "brochure",
               documentId: "brochure-1",
-              sourceTitle: "Glitz Pride brochure",
+              sourceTitle: "Thalivoryn Grove brochure",
               locator: {
                 label: "Page 8",
                 pageStart: 8,
@@ -84,7 +84,9 @@ describe("ConciergeChat", () => {
     );
     render(<ConciergeChat />);
     fireEvent.click(
-      screen.getByRole("button", { name: "Open Glitz Pride property guide" }),
+      screen.getByRole("button", {
+        name: "Open Thalivoryn Grove property guide",
+      }),
     );
     fireEvent.click(
       screen.getByRole("button", {
@@ -96,7 +98,7 @@ describe("ConciergeChat", () => {
       await screen.findByText(/three-bedroom villas/i),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByText("1 approved source"));
-    expect(screen.getByText("Glitz Pride brochure")).toBeInTheDocument();
+    expect(screen.getByText("Thalivoryn Grove brochure")).toBeInTheDocument();
   });
 
   it("submits only categorical feedback without conversation content", async () => {
@@ -135,7 +137,9 @@ describe("ConciergeChat", () => {
 
     render(<ConciergeChat />);
     fireEvent.click(
-      screen.getByRole("button", { name: "Open Glitz Pride property guide" }),
+      screen.getByRole("button", {
+        name: "Open Thalivoryn Grove property guide",
+      }),
     );
     fireEvent.change(screen.getByLabelText("Ask a property question"), {
       target: { value: "What is the villa area?" },
@@ -165,7 +169,9 @@ describe("ConciergeChat", () => {
     vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("offline"));
     render(<ConciergeChat />);
     fireEvent.click(
-      screen.getByRole("button", { name: "Open Glitz Pride property guide" }),
+      screen.getByRole("button", {
+        name: "Open Thalivoryn Grove property guide",
+      }),
     );
     fireEvent.change(screen.getByLabelText("Ask a property question"), {
       target: { value: "Tell me about amenities" },
@@ -205,7 +211,9 @@ describe("ConciergeChat", () => {
     );
     render(<ConciergeChat />);
     fireEvent.click(
-      screen.getByRole("button", { name: "Open Glitz Pride property guide" }),
+      screen.getByRole("button", {
+        name: "Open Thalivoryn Grove property guide",
+      }),
     );
     fireEvent.change(screen.getByLabelText("Language"), {
       target: { value: "ml" },
@@ -270,7 +278,9 @@ describe("ConciergeChat", () => {
 
     render(<ConciergeChat />);
     fireEvent.click(
-      screen.getByRole("button", { name: "Open Glitz Pride property guide" }),
+      screen.getByRole("button", {
+        name: "Open Thalivoryn Grove property guide",
+      }),
     );
     fireEvent.click(screen.getByRole("button", { name: "Start voice input" }));
     expect(await screen.findByText(/listening 0s/i)).toBeInTheDocument();
@@ -332,7 +342,9 @@ describe("ConciergeChat", () => {
 
     render(<ConciergeChat />);
     fireEvent.click(
-      screen.getByRole("button", { name: "Open Glitz Pride property guide" }),
+      screen.getByRole("button", {
+        name: "Open Thalivoryn Grove property guide",
+      }),
     );
     fireEvent.change(screen.getByLabelText("Ask a property question"), {
       target: { value: "What is the villa area?" },

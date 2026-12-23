@@ -11,9 +11,9 @@ import "./location.css";
 export const metadata = createPageMetadata({
   title: "Location",
   description:
-    "Explore brochure-backed distances, a location illustration and clear directions context for Glitz Pride near Thrissur.",
+    "Explore fictional location examples created for the Thalivoryn Grove portfolio application.",
   path: "/location",
-  image: "/media/glitz-pride/location-map.jpg",
+  image: "/media/thalivoryn-grove/community.png",
 });
 
 export default function LocationPage() {
@@ -21,8 +21,8 @@ export default function LocationPage() {
     <main className="location-page">
       <section className="location-hero" aria-labelledby="location-title">
         <Image
-          src="/media/glitz-pride/location-map.jpg"
-          alt="Illustrative brochure map showing Glitz Pride near Amala Nagar and Peramangalam"
+          src="/media/thalivoryn-grove/community.png"
+          alt="Original fictional landscape concept artwork used to illustrate a location section"
           fill
           priority
           loading="eager"
@@ -35,8 +35,8 @@ export default function LocationPage() {
             Everything within <em>easy reach.</em>
           </h1>
           <p>
-            A brochure-backed view of the neighbourhood around Amala Nagar, with
-            distances kept separate from live journey times.
+            A fictional location scenario demonstrating how neighbourhood
+            context can be presented without claiming a real address.
           </p>
           <ActionLink href="#location-overview" inverse>
             Explore the location
@@ -52,45 +52,26 @@ export default function LocationPage() {
         <PageShell className="location-overview__grid">
           <div className="location-overview__map">
             <Image
-              src="/media/glitz-pride/location-map.jpg"
-              alt="Brochure location illustration with roads and nearby place labels"
+              src="/media/thalivoryn-grove/community.png"
+              alt="Fictional location section concept artwork"
               fill
               sizes="(max-width: 800px) 100vw, 56vw"
             />
-            <span>Illustrative brochure map · not a live navigation map</span>
+            <span>Portfolio concept artwork · not a location map</span>
           </div>
           <div className="location-overview__copy">
-            <p className="eyebrow">The address reference</p>
-            <h2 id="location-overview-title">
-              Arrive with the context in hand.
-            </h2>
+            <p className="eyebrow">Fictional location</p>
+            <h2 id="location-overview-title">Location data is illustrative.</h2>
             <address>{locationContent.address}</address>
             <dl>
               <div>
-                <dt>Latitude</dt>
-                <dd>{locationContent.coordinates.latitude.toFixed(6)}</dd>
-              </div>
-              <div>
-                <dt>Longitude</dt>
-                <dd>{locationContent.coordinates.longitude.toFixed(6)}</dd>
-              </div>
-              <div>
-                <dt>Coordinate status</dt>
-                <dd>Owner verification pending</dd>
+                <dt>Data status</dt>
+                <dd>Fictional portfolio example</dd>
               </div>
             </dl>
-            <a
-              className="location-directions-link"
-              href={locationContent.directionsUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open directions <span aria-hidden="true">↗</span>
-            </a>
             <p className="location-overview__note">
-              Confirm the destination pin and current road access before
-              travelling. The external provider calculates live routes and
-              journey times.
+              The example does not point to a real destination. There are no
+              external directions or live journey-time links.
             </p>
           </div>
         </PageShell>
@@ -100,12 +81,12 @@ export default function LocationPage() {
         <PageShell>
           <header className="nearest__header">
             <div>
-              <p className="eyebrow">Closest brochure references</p>
+              <p className="eyebrow">Concept examples</p>
               <h2 id="nearest-title">Three places close to home.</h2>
             </div>
             <p>
-              These are printed distances, not route measurements or travel
-              times. Verify each journey with a current mapping service.
+              Names and distances below are fictional sample values. They do not
+              describe a real neighbourhood.
             </p>
           </header>
           <div className="nearest__grid">
@@ -129,12 +110,11 @@ export default function LocationPage() {
           <header className="landmarks__header">
             <div>
               <p className="eyebrow">Around the neighbourhood</p>
-              <h2 id="landmarks-title">Filter all brochure distances.</h2>
+              <h2 id="landmarks-title">Explore sample distance data.</h2>
             </div>
             <p>
-              Distances are reproduced from the official brochure. The route,
-              starting point, measurement method and current accuracy were not
-              supplied.
+              These values exist only to demonstrate filtering and do not
+              connect to a real place.
             </p>
           </header>
           <LandmarkDirectory />
@@ -148,12 +128,12 @@ export default function LocationPage() {
         <PageShell className="location-confirmation__grid">
           <div>
             <p className="eyebrow">Plan the visit</p>
-            <h2 id="location-confirmation-title">Verify the final stretch.</h2>
+            <h2 id="location-confirmation-title">A clear demo boundary.</h2>
           </div>
           <div>
             <p>{locationContent.publicationNote}</p>
-            <ActionLink href="/contact#schedule-visit">
-              Arrange a guided visit
+            <ActionLink href="/portfolio">
+              Read the portfolio case study
             </ActionLink>
           </div>
         </PageShell>

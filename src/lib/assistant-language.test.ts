@@ -32,9 +32,9 @@ describe("assistant language support", () => {
   });
 
   it("uses translation only when the query text is actually non-English", () => {
-    expect(shouldTranslateAssistantQuery("Where is Glitz Pride?", "ml")).toBe(
-      false,
-    );
+    expect(
+      shouldTranslateAssistantQuery("Where is Thalivoryn Grove?", "ml"),
+    ).toBe(false);
     expect(
       shouldTranslateAssistantQuery("ഗ്ലിറ്റ്സ് പ്രൈഡ് എവിടെയാണ്?", "ml"),
     ).toBe(true);

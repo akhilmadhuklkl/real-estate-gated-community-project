@@ -14,7 +14,7 @@ describe("EnquiryForm assistant draft", () => {
       LEAD_DRAFT_STORAGE_KEY,
       JSON.stringify({
         intent: "site-visit",
-        villaInterest: "Brochure villa plan",
+        villaInterest: "The Courtyard Villa",
         message: "Interested in a morning visit.",
         preferredDate: "2026-11-12",
         timeWindow: "morning",
@@ -31,7 +31,7 @@ describe("EnquiryForm assistant draft", () => {
     );
     expect(screen.getByLabelText("Preferred time")).toHaveValue("morning");
     expect(screen.getByLabelText("Villa interest Optional")).toHaveValue(
-      "Brochure villa plan",
+      "The Courtyard Villa",
     );
     expect(screen.getByLabelText("Visit notes Optional")).toHaveValue(
       "Interested in a morning visit.",

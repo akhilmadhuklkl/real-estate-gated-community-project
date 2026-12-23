@@ -5,8 +5,8 @@ import { project } from "./project-content";
 
 export const SITE_NAME = project.project.name;
 export const SITE_DESCRIPTION =
-  "A brochure-backed digital experience for the Glitz Pride gated villa community near Thrissur.";
-export const SOCIAL_IMAGE = "/media/glitz-pride/hero-villa.png";
+  "A fictional AI-driven gated villa community experience built as an independent product and engineering portfolio case study.";
+export const SOCIAL_IMAGE = "/media/thalivoryn-grove/hero.png";
 
 type PageMetadataInput = {
   title: string;
@@ -66,7 +66,7 @@ export function getProjectStructuredData() {
         address: {
           "@type": "PostalAddress",
           streetAddress: project.location.address,
-          addressRegion: "Kerala",
+          addressRegion: "South India",
           addressCountry: "IN",
         },
         geo: {

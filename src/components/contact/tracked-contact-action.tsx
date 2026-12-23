@@ -39,7 +39,9 @@ export function TrackedContactAction({
       location: "contact_action_panel",
     };
 
-    window.dispatchEvent(new CustomEvent("glitz:contact-action", { detail }));
+    window.dispatchEvent(
+      new CustomEvent("thalivoryn:contact-action", { detail }),
+    );
     window.dataLayer?.push(detail);
   }
 

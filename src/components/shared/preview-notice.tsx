@@ -1,8 +1,8 @@
 export function PreviewNotice() {
   return (
     <div className="preview-notice" role="note">
-      <span>Qualified project presentation</span>
-      <p>Brochure-backed content is published with confirmation notes.</p>
+      <span>Independent portfolio concept</span>
+      <p>Fictional property data · not an active sales listing</p>
     </div>
   );
 }

@@ -14,28 +14,29 @@ import {
 } from "@/lib/seo";
 
 import "./globals.css";
+import "./design-refresh.css";
 import "../components/assistant/concierge-chat.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnvironment.NEXT_PUBLIC_SITE_URL),
   title: {
-    default: "Glitz Pride",
-    template: "%s | Glitz Pride",
+    default: "Thalivoryn Grove",
+    template: "%s | Thalivoryn Grove",
   },
   description: SITE_DESCRIPTION,
-  applicationName: "Glitz Pride",
+  applicationName: "Thalivoryn Grove",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "Glitz Pride",
-    title: "Glitz Pride",
+    siteName: "Thalivoryn Grove",
+    title: "Thalivoryn Grove",
     description: SITE_DESCRIPTION,
     url: "/",
-    images: [{ url: SOCIAL_IMAGE, alt: "Glitz Pride villa community" }],
+    images: [{ url: SOCIAL_IMAGE, alt: "Thalivoryn Grove villa community" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Glitz Pride",
+    title: "Thalivoryn Grove",
     description: SITE_DESCRIPTION,
     images: [SOCIAL_IMAGE],
   },
@@ -49,7 +50,7 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>
+      <body className="design-refresh">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -7,6 +7,7 @@ export const primaryNavigation = [
   { label: "Gallery", href: "/gallery" },
   { label: "Location", href: "/location" },
   { label: "Contact", href: "/contact" },
+  { label: "Portfolio", href: "/portfolio" },
 ] as const;
 
 export const footerNavigation = [

@@ -11,9 +11,9 @@ import "./community.css";
 export const metadata = createPageMetadata({
   title: "Community",
   description:
-    "Explore the brochure-backed architectural, landscape and shared-life vision for Glitz Pride.",
+    "Explore the portfolio-backed architectural, landscape and shared-life vision for Thalivoryn Grove.",
   path: "/community",
-  image: "/media/glitz-pride/villas.jpg",
+  image: "/media/thalivoryn-grove/hero.png",
 });
 
 export default function CommunityPage() {
@@ -22,8 +22,8 @@ export default function CommunityPage() {
       <section className="community-hero" aria-labelledby="community-title">
         <div className="community-hero__image">
           <Image
-            src="/media/glitz-pride/villas.jpg"
-            alt="Brochure rendering of a landscaped villa community"
+            src="/media/thalivoryn-grove/hero.png"
+            alt="Original fictional Thalivoryn Grove community concept artwork"
             fill
             priority
             sizes="(max-width: 800px) 100vw, 54vw"
@@ -32,7 +32,7 @@ export default function CommunityPage() {
         <div className="community-hero__copy">
           <p className="eyebrow">The complete vision</p>
           <h1 id="community-title">
-            Nature&apos;s pet. <em>Owner&apos;s pride.</em>
+            A quieter kind of <em>community living.</em>
           </h1>
           <p>{project.project.summary}</p>
           <ActionLink href="#principles">Explore the vision</ActionLink>
@@ -53,10 +53,8 @@ export default function CommunityPage() {
               </h2>
             </div>
             <p>
-              The brochure describes a green setting shaped around natural air,
-              daylight and a quieter relationship between each villa and its
-              surroundings. These details remain subject to current owner and
-              design-team confirmation.
+              This fictional concept explores planted shared spaces, natural
+              light, and a calmer relationship between homes and landscape.
             </p>
           </div>
           <div className="principle-grid">
@@ -76,12 +74,12 @@ export default function CommunityPage() {
       <section className="landscape-story" aria-labelledby="landscape-title">
         <div className="landscape-story__image">
           <Image
-            src="/media/glitz-pride/greenery.jpg"
-            alt="Green landscaping shown in the official development brochure"
+            src="/media/thalivoryn-grove/community.png"
+            alt="Original concept artwork of a landscaped community garden"
             fill
             sizes="(max-width: 800px) 100vw, 55vw"
           />
-          <span>Official brochure reference</span>
+          <span>Original portfolio concept reference</span>
         </div>
         <div className="landscape-story__copy">
           <p className="eyebrow">The landscape story</p>
@@ -89,9 +87,9 @@ export default function CommunityPage() {
             Thoughtful from <em>ground to garden.</em>
           </h2>
           <p>
-            Picturesque landscaping, shared growing space and indoor planting
-            express a continuous connection with greenery. They describe the
-            design direction, not a verified environmental certification.
+            The original concept artwork explores greenery and shared outdoor
+            places. It does not represent a built site or an environmental
+            certification.
           </p>
           <dl>
             <div>
@@ -113,13 +111,13 @@ export default function CommunityPage() {
       <section className="shared-life" aria-labelledby="shared-life-title">
         <PageShell className="shared-life__grid">
           <div className="shared-life__heading">
-            <p className="eyebrow">Beyond the front door</p>
+            <p className="eyebrow">Portfolio concept</p>
             <h2 id="shared-life-title">
               Shared spaces for <em>everyday rituals.</em>
             </h2>
             <p>
-              The following amenities are listed in the brochure. Their final
-              scope, location and delivery status still require confirmation.
+              These fictional amenities demonstrate how shared-space content can
+              be explored in the application.
             </p>
           </div>
           <ol className="shared-life__list">
@@ -150,8 +148,8 @@ export default function CommunityPage() {
                 "Security information is awaiting confirmation."}
             </p>
             <p className="community-security__note">
-              Brochure statement only. Installed systems, operating procedures
-              and delivery status have not yet been verified.
+              This is an illustrative feature concept, not a claim about an
+              installed security system.
             </p>
             <ActionLink href="/amenities" inverse>
               Explore amenities

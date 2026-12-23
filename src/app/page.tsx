@@ -14,14 +14,14 @@ const residenceCards = [
   {
     eyebrow: "Villa exterior",
     title: "A home shaped by light",
-    copy: "A contemporary villa rendering from the official development brochure.",
-    image: "/media/glitz-pride/villa.jpg",
+    copy: "An original architectural concept created for this portfolio experience.",
+    image: "/media/thalivoryn-grove/villa.png",
     alt: "Contemporary villa exterior rendering",
   },
   ...homeContent.floorAreas.map((floor) => ({
-    eyebrow: "Brochure plan",
+    eyebrow: "Concept plan",
     title: floor.label,
-    copy: `${floor.value.toLocaleString("en-IN")} sq ft as shown in the brochure.`,
+    copy: `${floor.value.toLocaleString("en-IN")} sq ft in the fictional portfolio brief.`,
     image: floor.image,
     alt: `${floor.label} three-dimensional floor plan`,
   })),
@@ -32,8 +32,8 @@ export default function HomePage() {
     <main className="home-page">
       <section className="home-hero" id="top" aria-labelledby="hero-title">
         <Image
-          src="/media/glitz-pride/hero-villa.png"
-          alt="Villa-led concept rendering for Glitz Pride"
+          src="/media/thalivoryn-grove/hero.png"
+          alt="Villa-led concept rendering for Thalivoryn Grove"
           fill
           preload
           sizes="100vw"
@@ -53,7 +53,7 @@ export default function HomePage() {
             </ActionLink>
             <div className="home-hero__stat">
               <strong>{homeContent.villaArea.toLocaleString("en-IN")}</strong>
-              <span>sq ft brochure plan</span>
+              <span>sq ft concept plan</span>
             </div>
           </div>
         </PageShell>
@@ -71,17 +71,17 @@ export default function HomePage() {
           <VisionSlideshow />
           <div className="vision-copy">
             <p className="vision-copy__lead">
-              A private digital presentation of a nature-led gated villa
-              community—calm, clear and personal from the first visit.
+              An independent digital product concept for a nature-led gated
+              villa community—calm, clear and personal from the first visit.
             </p>
             <p>
-              Every detail shown here is brochure-backed reference content
-              published with clear notes where current confirmation is needed.
+              Every property detail is fictional demo data designed to show how
+              a responsible, source-aware experience can work.
             </p>
             <dl className="home-metrics">
               <div>
                 <dt>{project.amenities.length}</dt>
-                <dd>brochure amenities</dd>
+                <dd>concept amenities</dd>
               </div>
               <div>
                 <dt>{homeContent.villaArea.toLocaleString("en-IN")}</dt>
@@ -160,8 +160,8 @@ export default function HomePage() {
       >
         <div className="lifestyle-image">
           <Image
-            src="/media/glitz-pride/greenery.jpg"
-            alt="Landscaped community setting shown in the brochure"
+            src="/media/thalivoryn-grove/community.png"
+            alt="Original landscaped community concept"
             fill
             sizes="(max-width: 800px) 100vw, 52vw"
           />
@@ -172,8 +172,8 @@ export default function HomePage() {
             Space to move. <em>Room to belong.</em>
           </h2>
           <p>
-            Shared spaces are drawn from the brochure and presented as
-            possibilities pending current confirmation.
+            Shared spaces demonstrate a landscape-first community experience
+            using original portfolio artwork and fictional data.
           </p>
           <ul>
             {homeContent.featuredAmenities.map((amenity) => (
@@ -201,8 +201,8 @@ export default function HomePage() {
               Everything within <em>easy reach.</em>
             </h2>
             <p>
-              The brochure places the community at Amala Nagar in Thrissur.
-              Distances remain subject to route and source verification.
+              This fictional location model demonstrates nearby-place discovery
+              without representing an active development or sales listing.
             </p>
             <div className="landmark-grid">
               {homeContent.nearbyLandmarks.map((landmark) => (
@@ -216,13 +216,13 @@ export default function HomePage() {
           </div>
           <figure className="location-map">
             <Image
-              src="/media/glitz-pride/location-map.jpg"
-              alt="Illustrative brochure map of the Glitz Pride area"
+              src="/media/thalivoryn-grove/community.png"
+              alt="Original landscape visual representing the fictional location"
               fill
               sizes="(max-width: 800px) 100vw, 44vw"
             />
             <figcaption>
-              Illustrative brochure map · verify routes before travel
+              Fictional portfolio location · not intended for travel
             </figcaption>
           </figure>
         </PageShell>
@@ -236,17 +236,17 @@ export default function HomePage() {
       >
         <PageShell className="guide-grid">
           <div>
-            <p className="eyebrow">Coming in the AI phase</p>
+            <p className="eyebrow">AI property experience</p>
             <h2 id="guide-title">A property guide that knows the details.</h2>
           </div>
           <div>
             <p>
-              The future assistant will answer source-backed questions, surface
-              relevant plans and contacts, and clearly distinguish confirmed
-              information from details still awaiting approval.
+              The assistant demonstrates grounded answers, contextual previews,
+              multilingual interaction, voice input and strict safety
+              guardrails.
             </p>
             <Link className="guide-preview" href="/contact">
-              Ask a question later <span aria-hidden="true">→</span>
+              Explore the portfolio <span aria-hidden="true">→</span>
             </Link>
           </div>
         </PageShell>

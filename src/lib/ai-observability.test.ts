@@ -1,8 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const { metric } = vi.hoisted(() => ({ metric: vi.fn() }));
-vi.mock("@vercel/functions", () => ({ metric }));
-
 import {
   classifyAssistantTopic,
   recordAssistantObservation,
@@ -10,7 +7,6 @@ import {
 } from "./ai-observability";
 
 afterEach(() => {
-  metric.mockReset();
   vi.restoreAllMocks();
   delete process.env.AI_INPUT_COST_USD_PER_MILLION_TOKENS;
   delete process.env.AI_OUTPUT_COST_USD_PER_MILLION_TOKENS;
@@ -29,7 +25,7 @@ describe("AI observability", () => {
     );
   });
 
-  it("emits bounded metrics and a privacy-safe structured event", () => {
+  it("writes bounded privacy-safe metrics without question or answer text", () => {
     const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
     recordAssistantObservation({
       durationMs: 124.6,
@@ -46,32 +42,34 @@ describe("AI observability", () => {
       modelUsed: false,
     });
 
-    expect(metric).toHaveBeenCalledWith(
-      "glitz.ai.requests",
-      1,
-      expect.objectContaining({ status: "insufficient-evidence" }),
+    const entries = info.mock.calls.map(
+      (call) => JSON.parse(String(call[0])) as Record<string, unknown>,
     );
-    expect(metric).toHaveBeenCalledWith(
-      "glitz.ai.unanswered",
-      1,
-      expect.objectContaining({ topic: "villa" }),
+    expect(entries).toContainEqual(
+      expect.objectContaining({
+        type: "ai-observability",
+        event: "metric",
+        name: "thalivoryn.ai.requests",
+        value: 1,
+      }),
     );
-    expect(metric).toHaveBeenCalledWith(
-      "glitz.ai.handoffs",
-      1,
-      expect.any(Object),
+    expect(entries).toContainEqual(
+      expect.objectContaining({ name: "thalivoryn.ai.unanswered", value: 1 }),
     );
-    const output = String(info.mock.calls[0]?.[0]);
+    expect(entries).toContainEqual(
+      expect.objectContaining({ name: "thalivoryn.ai.handoffs", value: 1 }),
+    );
+    const output = info.mock.calls.map(([value]) => String(value)).join("\n");
     expect(output).toContain('"event":"assistant-request"');
     expect(output).not.toContain("question");
-    expect(output).not.toContain("answer");
+    expect(output).not.toMatch(/"answer"\s*:/);
     expect(output).not.toContain("requestId");
   });
 
-  it("emits a cost sample only when owner-approved rates are configured", () => {
+  it("emits a cost sample only when local rates are configured", () => {
     process.env.AI_INPUT_COST_USD_PER_MILLION_TOKENS = "1";
     process.env.AI_OUTPUT_COST_USD_PER_MILLION_TOKENS = "2";
-    vi.spyOn(console, "info").mockImplementation(() => undefined);
+    const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
     recordAssistantObservation({
       durationMs: 10,
       status: "answered",
@@ -86,9 +84,15 @@ describe("AI observability", () => {
       outputCharacters: 800,
       modelUsed: true,
     });
-    expect(metric).toHaveBeenCalledWith("glitz.ai.estimated_cost_usd", 0.0005, {
-      model_used: "yes",
-    });
+    const entries = info.mock.calls.map(
+      (call) => JSON.parse(String(call[0])) as Record<string, unknown>,
+    );
+    expect(entries).toContainEqual(
+      expect.objectContaining({
+        name: "thalivoryn.ai.estimated_cost_usd",
+        value: 0.0005,
+      }),
+    );
   });
 
   it("records feedback without conversation content or identifiers", () => {
@@ -100,12 +104,8 @@ describe("AI observability", () => {
       riskTier: "R0",
       previewKind: "map",
     });
-    expect(metric).toHaveBeenCalledWith(
-      "glitz.ai.feedback",
-      1,
-      expect.objectContaining({ rating: "helpful", language: "ml" }),
-    );
-    const output = String(info.mock.calls[0]?.[0]);
+    const output = info.mock.calls.map(([value]) => String(value)).join("\n");
+    expect(output).toContain('"name":"thalivoryn.ai.feedback"');
     expect(output).not.toContain("session");
     expect(output).not.toContain("message");
   });

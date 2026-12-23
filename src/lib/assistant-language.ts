@@ -143,7 +143,8 @@ export type AssistantMessageKey =
   keyof (typeof approvedTranslations.languages)["ml"]["messages"];
 
 const englishMessages: Record<AssistantMessageKey, string> = {
-  invalidQuestion: "Please ask a short, specific question about Glitz Pride.",
+  invalidQuestion:
+    "Please ask a short, specific question about Thalivoryn Grove.",
   removePersonalData:
     "For privacy, please remove phone numbers, email addresses, or personal identifiers before asking your question.",
   insufficientEvidence:
@@ -153,7 +154,7 @@ const englishMessages: Record<AssistantMessageKey, string> = {
   unsupportedAnswer:
     "A supported answer could not be produced from the approved project material. Please contact the project representative for confirmation.",
   policyBoundary:
-    "I cannot help with that request. I can help with approved public information about Glitz Pride.",
+    "I cannot help with that request. I can help with approved public information about Thalivoryn Grove.",
   humanConfirmation:
     "That request requires confirmation from a qualified professional or project representative. I can provide only approved property facts.",
 };

@@ -40,11 +40,11 @@ const records: VectorRecord[] = [
     locator: baseChunk.locator,
     qualification: "qualified",
     citation: {
-      sourceTitle: "Official brochure",
-      effectiveDate: "2018-12-27",
+      sourceTitle: "Original portfolio concept",
+      effectiveDate: "2026-11-01",
       reviewedAt: "2026-10-10T00:00:00Z",
       validUntil: "2027-01-08T00:00:00Z",
-      href: "/reference/glitz-pride/brochure.pdf",
+      href: "/portfolio",
     },
     vector: [1, 0],
   },
@@ -163,8 +163,8 @@ describe("vector retrieval governance", () => {
     const [match] = rankVectorRecords([1, 0], records);
     expect(match.locator.label).toBe("Page 1");
     expect(match.qualification).toBe("qualified");
-    expect(match.citation.sourceTitle).toBe("Official brochure");
-    expect(match.citation.href).toBe("/reference/glitz-pride/brochure.pdf");
+    expect(match.citation.sourceTitle).toBe("Original portfolio concept");
+    expect(match.citation.href).toBe("/portfolio");
     expect(match).not.toHaveProperty("vector");
   });
 

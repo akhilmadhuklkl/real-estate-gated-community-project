@@ -7,13 +7,13 @@ export const homeContent = {
   floorAreas: [
     {
       label: "Ground floor",
-      value: 1410,
-      image: "/media/glitz-pride/ground-floor.jpg",
+      value: 1680,
+      image: "/media/thalivoryn-grove/floorplan.png",
     },
     {
       label: "First floor",
-      value: 810,
-      image: "/media/glitz-pride/first-floor.jpg",
+      value: 1120,
+      image: "/media/thalivoryn-grove/floorplan.png",
     },
   ],
   featuredAmenities: project.amenities.slice(0, 6),

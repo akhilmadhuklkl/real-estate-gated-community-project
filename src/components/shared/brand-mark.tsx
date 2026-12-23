@@ -8,14 +8,14 @@ export function BrandMark({ inverse = false }: BrandMarkProps) {
       className="brand-mark"
       data-inverse={inverse || undefined}
       href="/"
-      aria-label="Glitz Pride home"
+      aria-label="Thalivoryn Grove home"
     >
       <span className="brand-mark__seal" aria-hidden="true">
-        GP
+        TG
       </span>
       <span className="brand-mark__name">
-        <strong>Glitz Pride</strong>
-        <small>Villa community</small>
+        <strong>Thalivoryn Grove</strong>
+        <small>Portfolio concept</small>
       </span>
     </Link>
   );

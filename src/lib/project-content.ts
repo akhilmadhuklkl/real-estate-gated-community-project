@@ -1,4 +1,4 @@
-import projectContent from "../../content/data/glitz-pride.json";
+import projectContent from "../../content/data/thalivoryn-grove.json";
 import { z } from "zod";
 
 const projectSummarySchema = z.object({

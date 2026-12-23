@@ -4,7 +4,7 @@ const publicRoutes = [
   "/",
   "/community",
   "/villas",
-  "/villas/villa-brochure-plan-01",
+  "/villas/villa-courtyard-01",
   "/amenities",
   "/master-plan",
   "/gallery",
@@ -44,6 +44,7 @@ async function collectInternalLinks(page: Page) {
 }
 
 test("passes the published-route UAT audit", async ({ page, request }) => {
+  test.setTimeout(120_000);
   const failures: string[] = [];
   const internalLinks = new Set<string>();
 
@@ -67,31 +68,33 @@ test("passes the published-route UAT audit", async ({ page, request }) => {
       `${route} should have one page heading`,
     ).toHaveCount(1);
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page).toHaveTitle(/Glitz Pride/);
+    await expect(page).toHaveTitle(/Thalivoryn Grove/);
 
-    await page.locator("img").evaluateAll(async (images) => {
-      for (const image of images as HTMLImageElement[]) {
-        image.scrollIntoView({ block: "center" });
-        if (!image.complete) {
-          await new Promise<void>((resolve) => {
-            image.addEventListener("load", () => resolve(), { once: true });
-            image.addEventListener("error", () => resolve(), { once: true });
-          });
-        }
+    const images = page.locator("img");
+    for (let index = 0; index < (await images.count()); index += 1) {
+      const image = images.nth(index);
+      await image.scrollIntoViewIfNeeded();
+      try {
+        await expect
+          .poll(
+            () =>
+              image.evaluate(
+                (element) =>
+                  (element as HTMLImageElement).complete &&
+                  (element as HTMLImageElement).naturalWidth > 0,
+              ),
+            { timeout: 15_000 },
+          )
+          .toBe(true);
+      } catch {
+        failures.push(
+          `${route} failed to load ${
+            (await image.getAttribute("src")) ?? "unknown image"
+          }`,
+        );
       }
-      window.scrollTo({ top: 0 });
-    });
-
-    const failedImages = await page
-      .locator("img")
-      .evaluateAll((images) =>
-        (images as HTMLImageElement[])
-          .filter((image) => !image.complete || image.naturalWidth === 0)
-          .map((image) => image.getAttribute("src") ?? "unknown image"),
-      );
-    for (const image of failedImages) {
-      failures.push(`${route} failed to load ${image}`);
     }
+    await page.evaluate(() => window.scrollTo({ top: 0 }));
 
     for (const href of await collectInternalLinks(page)) {
       internalLinks.add(href);

@@ -29,11 +29,10 @@ export const supportedVoiceMimeTypes = [
 export const voiceMimeTypeSchema = z.enum(supportedVoiceMimeTypes);
 
 export const voiceVocabulary = [
-  "Glitz Pride",
-  "Glitz Homes",
+  "Thalivoryn Grove",
+  "Thalivoryn Living",
   "The Grove",
   "The Courtyard",
-  "Thrissur",
   "villa",
   "villas",
   "gated community",

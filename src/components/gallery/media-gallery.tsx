@@ -48,8 +48,8 @@ export function MediaGallery() {
       </div>
 
       <p className="gallery-results" aria-live="polite">
-        Showing {filteredItems.length} of {galleryItems.length} brochure media
-        references
+        Showing {filteredItems.length} of {galleryItems.length} original concept
+        visuals
       </p>
 
       <div className="gallery-grid">

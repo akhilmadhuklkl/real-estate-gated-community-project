@@ -9,9 +9,10 @@ import "./villas.css";
 
 export const metadata = createPageMetadata({
   title: "Villas",
-  description: "Explore brochure-backed Glitz Pride villa plans and areas.",
+  description:
+    "Explore portfolio-backed Thalivoryn Grove villa plans and areas.",
   path: "/villas",
-  image: "/media/glitz-pride/villa.jpg",
+  image: "/media/thalivoryn-grove/villa.png",
 });
 
 export default function VillasPage() {
@@ -19,8 +20,8 @@ export default function VillasPage() {
     <main className="villas-page">
       <section className="villas-hero" aria-labelledby="villas-title">
         <Image
-          src="/media/glitz-pride/villa.jpg"
-          alt="Contemporary villa rendering from the development brochure"
+          src="/media/thalivoryn-grove/villa.png"
+          alt="Original fictional Thalivoryn Grove villa concept artwork"
           fill
           priority
           sizes="100vw"
@@ -32,9 +33,8 @@ export default function VillasPage() {
             Made for the way <em>you want to live.</em>
           </h1>
           <p>
-            Explore the currently modelled brochure plan. Additional villa types
-            will appear only after their names, dimensions, configuration and
-            availability are approved.
+            Explore a fictional villa concept created for this portfolio. Areas
+            and features are sample data, not a real property offer.
           </p>
           <a href="#catalogue">
             Browse the catalogue <span aria-hidden="true">↓</span>
@@ -50,12 +50,12 @@ export default function VillasPage() {
         <PageShell>
           <header className="villas-catalogue__heading">
             <div>
-              <p className="eyebrow">Brochure-backed plans</p>
+              <p className="eyebrow">Portfolio concept plans</p>
               <h2 id="catalogue-title">Find the right starting point.</h2>
             </div>
             <p>
-              Search and filter the governed catalogue. Unknown room counts,
-              commercial details and availability remain explicitly unconfirmed.
+              Search and filter the fictional catalogue. Pricing and real-world
+              availability are not part of this demonstration.
             </p>
           </header>
           <VillaCatalogue villas={villaCatalogue} />
@@ -70,28 +70,27 @@ export default function VillasPage() {
               A plan that separates shared life from quieter moments.
             </h2>
             <p>
-              The brochure presents 1,410 sq ft on the ground floor and 810 sq
-              ft on the first floor. Plan identity, scale, dimensions and
-              current project status remain subject to confirmation.
+              The fictional concept shows 1,680 sq ft on the ground floor and
+              1,120 sq ft on the first floor. These figures are illustrative.
             </p>
           </div>
           <figure>
             <Image
-              src="/media/glitz-pride/ground-floor.jpg"
-              alt="Ground-floor brochure plan labelled 1,410 square feet"
+              src="/media/thalivoryn-grove/floorplan.png"
+              alt="Illustrative fictional ground-floor villa concept plan"
               fill
               sizes="(max-width: 800px) 100vw, 44vw"
             />
-            <figcaption>Ground floor · 1,410 sq ft</figcaption>
+            <figcaption>Ground floor · 1,680 sq ft</figcaption>
           </figure>
           <figure>
             <Image
-              src="/media/glitz-pride/first-floor.jpg"
-              alt="First-floor brochure plan labelled 810 square feet"
+              src="/media/thalivoryn-grove/floorplan.png"
+              alt="Illustrative fictional first-floor villa concept plan"
               fill
               sizes="(max-width: 800px) 100vw, 44vw"
             />
-            <figcaption>First floor · 810 sq ft</figcaption>
+            <figcaption>First floor · 1,120 sq ft</figcaption>
           </figure>
         </PageShell>
       </section>

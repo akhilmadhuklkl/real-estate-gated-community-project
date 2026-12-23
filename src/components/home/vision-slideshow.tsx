@@ -5,16 +5,16 @@ import { useEffect, useState } from "react";
 
 const slides = [
   {
-    src: "/media/glitz-pride/villas.jpg",
-    alt: "Brochure rendering of villas among tropical landscaping",
+    src: "/media/thalivoryn-grove/hero.png",
+    alt: "Original concept artwork of villas among tropical landscaping",
   },
   {
-    src: "/media/glitz-pride/villa.jpg",
-    alt: "Brochure rendering of a contemporary villa exterior",
+    src: "/media/thalivoryn-grove/villa.png",
+    alt: "Original concept artwork of a contemporary villa exterior",
   },
   {
-    src: "/media/glitz-pride/entry.jpg",
-    alt: "Brochure rendering of the gated community entrance",
+    src: "/media/thalivoryn-grove/villa.png",
+    alt: "Original concept artwork of the fictional community entrance",
   },
 ];
 

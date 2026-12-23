@@ -1,4 +1,4 @@
-import projectContent from "../../content/data/glitz-pride.json";
+import projectContent from "../../content/data/thalivoryn-grove.json";
 import { z } from "zod";
 
 const channelSchema = z.object({
@@ -30,74 +30,48 @@ const contentSchema = z.object({
 
 const content = contentSchema.parse(projectContent);
 function requireContent<T>(value: T | undefined): T {
-  if (!value) throw new Error("Brochure contact content is incomplete.");
+  if (!value) throw new Error("Portfolio contact content is incomplete.");
   return value;
 }
 
-const keralaOffice = requireContent(
-  content.contacts.find((contact) => contact.id === "contact-kerala-office"),
+const portfolioContact = requireContent(
+  content.contacts.find((contact) => contact.id === "contact-portfolio"),
 );
-const brochure = requireContent(
+const caseStudy = requireContent(
   content.documents.find(
-    (document) => document.id === "document-glitz-brochure",
+    (document) => document.id === "document-thalivoryn-concept",
   ),
 );
 
-function telephoneHref(value: string) {
-  return `tel:${value.replace(/[^+\d]/g, "")}`;
-}
+export type ContactActions = {
+  brochure: { title: string; href: string; downloadName: string | undefined };
+  office: {
+    organization: string;
+    region: string;
+    address: string | null;
+    email: { label: string; href: string } | null;
+    phones: { label: string; href: string }[];
+  };
+  whatsapp: { enabled: boolean; href: string | null };
+  verificationNote: string;
+};
 
-function normalizeWhatsAppNumber(value?: string) {
-  if (!value) return null;
-  const digits = value.replace(/\D/g, "");
-  return digits.length >= 10 ? digits : null;
-}
-
-export function getContactActions() {
-  const email = keralaOffice.channels.find(
-    (channel) => channel.type === "email",
-  )?.value;
-  const phones = keralaOffice.channels
-    .filter((channel) => channel.type === "mobile")
-    .map((channel) => ({
-      label: channel.value,
-      href: telephoneHref(channel.value),
-    }));
-  const whatsappNumber = normalizeWhatsAppNumber(
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
-  );
-  const whatsappMessage =
-    process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE?.trim() ||
-    "Hello, I would like to know more about Glitz Pride.";
-
+export function getContactActions(): ContactActions {
   return {
     brochure: {
-      title: brochure.title,
-      href: "/reference/glitz-pride/brochure.pdf",
-      downloadName: "Glitz-Pride-Brochure.pdf",
+      title: caseStudy.title,
+      href: "/portfolio",
+      downloadName: undefined,
     },
     office: {
-      organization: keralaOffice.organization,
-      region: keralaOffice.region,
-      address: keralaOffice.address,
-      email: email
-        ? {
-            label: email,
-            href: `mailto:${email}?subject=${encodeURIComponent("Glitz Pride enquiry")}`,
-          }
-        : null,
-      phones,
+      organization: portfolioContact.organization,
+      region: portfolioContact.region,
+      address: portfolioContact.address,
+      email: null,
+      phones: [],
     },
-    whatsapp: whatsappNumber
-      ? {
-          enabled: true as const,
-          href: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
-        }
-      : {
-          enabled: false as const,
-          href: null,
-        },
+    whatsapp: { enabled: false as const, href: null },
     verificationNote:
-      "The call and email details are reproduced from the official brochure. The WhatsApp destination was separately confirmed by AKHIL on 11 October 2026.",
+      "This is a fictional portfolio demonstration. Contact actions are disabled or use non-deliverable example details.",
   };
 }

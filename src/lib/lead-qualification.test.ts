@@ -29,9 +29,9 @@ describe("lead qualification", () => {
     );
     expect(result.draft).toEqual({
       intent: "site-visit",
-      villaInterest: "Brochure villa plan",
+      villaInterest: "The Courtyard Villa",
       message:
-        "Site-visit request. Villa interest: Brochure villa plan. Preferred date: 2026-11-12. Preferred time: morning. Requested route: Visit coordination.",
+        "Site-visit request. Villa interest: The Courtyard Villa. Preferred date: 2026-11-12. Preferred time: morning. Requested route: Visit coordination.",
       preferredDate: "2026-11-12",
       timeWindow: "morning",
       handoffRoute: "visit",

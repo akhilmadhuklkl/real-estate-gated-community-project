@@ -13,7 +13,7 @@ describe("assistant preview response schema", () => {
   it.each([
     [
       "villa",
-      { kind: "villa", ...base, villaId: "villa-brochure-plan-01" },
+      { kind: "villa", ...base, villaId: "villa-courtyard-01" },
       "villa-summary",
     ],
     [
@@ -21,7 +21,7 @@ describe("assistant preview response schema", () => {
       {
         kind: "floor-plan",
         ...base,
-        villaId: "villa-brochure-plan-01",
+        villaId: "villa-courtyard-01",
         mediaIds: ["ground-floor-plan", "first-floor-plan"],
       },
       "floor-plan-gallery",
@@ -36,7 +36,7 @@ describe("assistant preview response schema", () => {
       {
         kind: "map",
         ...base,
-        landmarkIds: ["landmark-amala-medical-college"],
+        landmarkIds: ["landmark-multi-speciality-hospital"],
       },
       "landmark-map",
     ],
@@ -50,7 +50,7 @@ describe("assistant preview response schema", () => {
       {
         kind: "document",
         ...base,
-        documentId: "document-glitz-brochure",
+        documentId: "document-thalivoryn-concept",
         page: 7,
       },
       "document-link",
@@ -60,7 +60,7 @@ describe("assistant preview response schema", () => {
       {
         kind: "recommendation",
         ...base,
-        villaIds: ["villa-brochure-plan-01"],
+        villaIds: ["villa-courtyard-01"],
         preferences: {
           householdSize: null,
           minBedrooms: 3,
@@ -139,7 +139,7 @@ describe("assistant preview response schema", () => {
         {
           kind: "floor-plan",
           ...base,
-          villaId: "villa-brochure-plan-01",
+          villaId: "villa-courtyard-01",
           mediaIds: ["villa-elevation"],
         },
         evidence,
@@ -158,8 +158,8 @@ describe("assistant preview response schema", () => {
     expect(preview.directory.unavailableChannels).toEqual(["email"]);
   });
 
-  it("returns the approved contact card with source provenance", () => {
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = "+91 98954 68235";
+  it("withholds contact cards in fictional portfolio mode", () => {
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = "+1 555 0100";
     try {
       const preview = resolveAssistantPreview(
         { kind: "contact", ...base, channels: ["whatsapp"] },
@@ -168,10 +168,8 @@ describe("assistant preview response schema", () => {
       expect(preview.kind).toBe("contact");
       if (preview.kind !== "contact")
         throw new Error("Unexpected preview kind");
-      expect(preview.directory.cards[0]?.source).toMatchObject({
-        id: "KS-004",
-        approvalId: "APR-004",
-      });
+      expect(preview.directory.cards).toEqual([]);
+      expect(preview.directory.unavailableChannels).toContain("whatsapp");
     } finally {
       delete process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
     }
@@ -182,8 +180,8 @@ describe("assistant preview intent selection", () => {
   const citation = {
     evidenceId: "chk-source-one",
     sourceId: "KS-001",
-    documentId: "document-glitz-brochure",
-    sourceTitle: "Glitz Pride brochure",
+    documentId: "document-thalivoryn-concept",
+    sourceTitle: "Thalivoryn Grove brochure",
     locator: {
       label: "Page 7",
       pageStart: 7,
@@ -194,7 +192,7 @@ describe("assistant preview intent selection", () => {
     reviewedAt: "2026-10-17",
     validUntil: null,
     qualification: "owner-provided",
-    href: "/reference/glitz-pride/brochure.pdf",
+    href: "/portfolio",
     confidence: {
       level: "high" as const,
       score: 0.9,

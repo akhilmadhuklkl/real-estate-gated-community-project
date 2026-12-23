@@ -16,8 +16,8 @@ export function MasterPlanViewer() {
     <div className="plan-viewer">
       <div className="plan-viewer__canvas">
         <Image
-          src="/media/glitz-pride/hero-villa.png"
-          alt="Illustrative aerial brochure rendering of the villa community"
+          src="/media/thalivoryn-grove/hero.png"
+          alt="Original concept artwork showing the fictional villa community"
           fill
           sizes="(max-width: 900px) 100vw, 72vw"
           quality={70}
@@ -42,7 +42,7 @@ export function MasterPlanViewer() {
           </button>
         ))}
         <p className="plan-viewer__image-note">
-          Illustrative brochure rendering · points are approximate references
+          Original concept artwork · points are illustrative references
         </p>
       </div>
 

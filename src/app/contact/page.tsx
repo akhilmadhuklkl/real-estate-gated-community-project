@@ -10,9 +10,9 @@ import "./contact.css";
 export const metadata = createPageMetadata({
   title: "Contact and visits",
   description:
-    "Ask a question or prepare a site-visit request for the Glitz Pride villa community.",
+    "Explore the enquiry and handoff experience in the fictional Thalivoryn Grove portfolio product.",
   path: "/contact",
-  image: "/reference/glitz-pride/about-photo.jpg",
+  image: "/media/thalivoryn-grove/villa.png",
 });
 
 export default function ContactPage() {
@@ -23,8 +23,8 @@ export default function ContactPage() {
       <section className="contact-hero">
         <Image
           className="contact-hero__image"
-          src="/reference/glitz-pride/about-photo.jpg"
-          alt="Brochure rendering of a landscaped villa entrance"
+          src="/media/thalivoryn-grove/villa.png"
+          alt="Original concept of a landscaped courtyard villa"
           fill
           priority
           sizes="100vw"
@@ -32,10 +32,10 @@ export default function ContactPage() {
         <div className="contact-hero__overlay" />
         <div className="page-shell contact-hero__content">
           <p className="eyebrow">Begin a conversation</p>
-          <h1>Visit at your own pace.</h1>
+          <h1>See how enquiry journeys work.</h1>
           <p>
-            Ask a considered question or propose a convenient day to experience
-            the community in person.
+            Explore a privacy-conscious lead journey without submitting data to
+            a real property owner or sales team.
           </p>
         </div>
       </section>
@@ -48,10 +48,8 @@ export default function ContactPage() {
           </div>
           <div className="contact-introduction__copy">
             <p>
-              The official brochure supplies the published call and email
-              details. A separate WhatsApp destination is now available for a
-              simple project enquiry; operating hours and response times are not
-              claimed.
+              Every contact shown here is fictional. Phone and WhatsApp delivery
+              are disabled so the interface can be demonstrated safely.
             </p>
             <p>
               The enquiry form validates your request and demonstrates every
@@ -79,21 +77,22 @@ export default function ContactPage() {
             <article className="contact-action-card contact-action-card--feature">
               <span className="contact-action-card__number">01</span>
               <div>
-                <p className="contact-action-card__label">Official brochure</p>
-                <h3>Keep the complete reference close.</h3>
+                <p className="contact-action-card__label">
+                  Portfolio case study
+                </p>
+                <h3>Understand the product decisions.</h3>
                 <p>
-                  Download the supplied development brochure for villa plans,
-                  listed specifications, location references, and office
-                  details.
+                  Review the problem, product scope, AI architecture, safety
+                  controls, testing strategy and local setup.
                 </p>
               </div>
               <TrackedContactAction
                 action="brochure"
                 href={actions.brochure.href}
                 download={actions.brochure.downloadName}
-                label="official_brochure"
+                label="portfolio_case_study"
               >
-                Download brochure <span aria-hidden="true">↓</span>
+                View case study <span aria-hidden="true">→</span>
               </TrackedContactAction>
             </article>
 
@@ -101,7 +100,7 @@ export default function ContactPage() {
               <span className="contact-action-card__number">02</span>
               <div>
                 <p className="contact-action-card__label">Call</p>
-                <h3>Speak with the brochure-listed office.</h3>
+                <h3>Calling is intentionally disabled.</h3>
                 <p>{actions.office.address}</p>
               </div>
               <div className="contact-action-card__links">
@@ -124,8 +123,8 @@ export default function ContactPage() {
                 <p className="contact-action-card__label">Email</p>
                 <h3>Write with the details that matter.</h3>
                 <p>
-                  Your email application will open with a Glitz Pride subject
-                  line. No form details are copied automatically.
+                  This non-deliverable example address demonstrates an email
+                  handoff without contacting a real organisation.
                 </p>
               </div>
               {actions.office.email ? (
@@ -145,12 +144,11 @@ export default function ContactPage() {
                 <p className="contact-action-card__label">WhatsApp</p>
                 <h3>Continue in a familiar conversation.</h3>
                 <p>
-                  Open the confirmed WhatsApp destination with a neutral Glitz
-                  Pride enquiry message. Nothing is sent until you choose to
-                  send it in WhatsApp.
+                  The component supports a consent-based WhatsApp handoff, but
+                  no destination is configured in this local portfolio build.
                 </p>
               </div>
-              {actions.whatsapp.enabled ? (
+              {actions.whatsapp.enabled && actions.whatsapp.href ? (
                 <TrackedContactAction
                   action="whatsapp"
                   href={actions.whatsapp.href}
@@ -164,7 +162,7 @@ export default function ContactPage() {
                   className="contact-action-link contact-action-link--disabled"
                   aria-disabled="true"
                 >
-                  Awaiting owner confirmation
+                  Disabled in portfolio mode
                 </span>
               )}
             </article>

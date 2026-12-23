@@ -79,5 +79,5 @@ export function createEnquiryReference(
   random = crypto.randomUUID(),
 ) {
   const date = now.toISOString().slice(0, 10).replaceAll("-", "");
-  return `GP-${date}-${random.slice(0, 8).toUpperCase()}`;
+  return `AG-${date}-${random.slice(0, 8).toUpperCase()}`;
 }

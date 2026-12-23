@@ -15,9 +15,7 @@ describe("SEO discovery routes", () => {
     const urls = sitemap().map((entry) => entry.url);
 
     expect(urls).toContain("http://localhost:3000/");
-    expect(urls).toContain(
-      "http://localhost:3000/villas/villa-brochure-plan-01",
-    );
+    expect(urls).toContain("http://localhost:3000/villas/villa-courtyard-01");
     expect(urls.some((url) => url.includes("/api/"))).toBe(false);
   });
 });

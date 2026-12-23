@@ -15,7 +15,7 @@ describe("DynamicPreviewPanel", () => {
   it.each([
     [
       "villa",
-      { kind: "villa", evidenceIds, villaId: "villa-brochure-plan-01" },
+      { kind: "villa", evidenceIds, villaId: "villa-courtyard-01" },
       "Villa details",
     ],
     [
@@ -23,7 +23,7 @@ describe("DynamicPreviewPanel", () => {
       {
         kind: "floor-plan",
         evidenceIds,
-        villaId: "villa-brochure-plan-01",
+        villaId: "villa-courtyard-01",
         mediaIds: ["ground-floor-plan", "first-floor-plan"],
       },
       "Floor plans",
@@ -38,7 +38,7 @@ describe("DynamicPreviewPanel", () => {
       {
         kind: "map",
         evidenceIds,
-        landmarkIds: ["landmark-amala-medical-college"],
+        landmarkIds: ["landmark-multi-speciality-hospital"],
       },
       "Location details",
     ],
@@ -52,7 +52,7 @@ describe("DynamicPreviewPanel", () => {
       {
         kind: "document",
         evidenceIds,
-        documentId: "document-glitz-brochure",
+        documentId: "document-thalivoryn-concept",
         page: 7,
       },
       "Project document",
@@ -62,7 +62,7 @@ describe("DynamicPreviewPanel", () => {
       {
         kind: "recommendation",
         evidenceIds,
-        villaIds: ["villa-brochure-plan-01"],
+        villaIds: ["villa-courtyard-01"],
         preferences: {
           householdSize: null,
           minBedrooms: 3,
@@ -91,8 +91,8 @@ describe("DynamicPreviewPanel", () => {
     expect(screen.getByRole("region", { name: label })).toBeInTheDocument();
   });
 
-  it("renders only the approved contact card with explicit provenance and unknowns", () => {
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = "+91 98954 68235";
+  it("renders the no-contact state in fictional portfolio mode", () => {
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = "+1 555 0100";
     try {
       const preview = resolveAssistantPreview(
         { kind: "contact", evidenceIds, channels: ["whatsapp", "email"] },
@@ -100,15 +100,8 @@ describe("DynamicPreviewPanel", () => {
       );
       render(<DynamicPreviewPanel preview={preview} />);
 
-      const card = screen.getByRole("article");
-      expect(card).toHaveTextContent("Glitz Pride project enquiries");
-      expect(card).toHaveTextContent("Project enquiry coordinator");
-      expect(card).toHaveTextContent("LanguagesNot confirmed");
-      expect(card).toHaveTextContent("Working hoursNot confirmed");
-      expect(card).toHaveTextContent("Response timeNot confirmed");
-      expect(card).toHaveTextContent("APR-004");
       expect(screen.getByRole("status")).toHaveTextContent(
-        "No approved email contact card",
+        "No approved whatsapp or email contact card is available yet",
       );
     } finally {
       delete process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;

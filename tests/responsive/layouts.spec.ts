@@ -5,7 +5,7 @@ const routes = [
   "/",
   "/community",
   "/villas",
-  "/villas/villa-brochure-plan-01",
+  "/villas/villa-courtyard-01",
   "/amenities",
   "/master-plan",
   "/gallery",
@@ -91,7 +91,7 @@ test("property guide opens without clipping its conversation surface", async ({
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Glitz Pride property guide" })
+    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
     .click();
   const dialog = page.getByRole("dialog", { name: "Property guide" });
   await expect(dialog).toBeVisible();
@@ -156,9 +156,9 @@ test("dynamic property preview stays within the conversation surface", async ({
           recommendation: {
             status: "single-approved-option",
             villa: {
-              id: "villa-brochure-plan-01",
-              name: "The Glitz Pride Villa",
-              totalAreaSqFt: 2180,
+              id: "villa-courtyard-01",
+              name: "The Courtyard Villa",
+              totalAreaSqFt: 2800,
               levels: 2,
               floorAreas: [],
               bedrooms: null,
@@ -167,8 +167,8 @@ test("dynamic property preview stays within the conversation surface", async ({
               approvalState: "illustrative",
               publicationNote:
                 "Illustrative information requiring confirmation.",
-              image: "/media/glitz-pride/villa.jpg",
-              imageAlt: "Contemporary Glitz Pride villa",
+              image: "/media/thalivoryn-grove/villa.png",
+              imageAlt: "Contemporary Thalivoryn Grove villa",
             },
             criteria: [
               {
@@ -176,7 +176,7 @@ test("dynamic property preview stays within the conversation surface", async ({
                 label: "Minimum area",
                 requested: "2,000 sq ft or more",
                 outcome: "match",
-                explanation: "The approved total plan is 2,180 sq ft.",
+                explanation: "The fictional example is 2,800 sq ft.",
               },
               {
                 id: "bedrooms",
@@ -184,12 +184,12 @@ test("dynamic property preview stays within the conversation surface", async ({
                 requested: "At least 3",
                 outcome: "unknown",
                 explanation:
-                  "The approved catalogue does not confirm this value.",
+                  "This fictional example does not establish a real property value.",
               },
             ],
             limitations: [
-              "The approved catalogue currently contains one villa plan, so this is an explained match—not a ranking across multiple options.",
-              "Catalogue presence does not confirm current price, availability, completion, contractual inclusion, or personal suitability.",
+              "The portfolio contains one fictional villa concept, so this is an example match rather than a ranking.",
+              "This concept has no real price, availability, completion, or contractual status.",
             ],
             clarification: null,
           },
@@ -199,7 +199,7 @@ test("dynamic property preview stays within the conversation surface", async ({
   });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Glitz Pride property guide" })
+    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
     .click();
   await page
     .getByLabel("Ask a property question")
@@ -261,38 +261,9 @@ test("approved contact card remains usable inside the conversation surface", asy
           href: "/contact",
           directory: {
             directoryNotice:
-              "Only professional contact details with recorded publication consent appear here. Unconfirmed details stay hidden.",
-            unavailableChannels: ["email"],
-            cards: [
-              {
-                id: "contact-project-enquiries-whatsapp",
-                displayName: "Glitz Pride project enquiries",
-                personName: null,
-                photo: null,
-                role: "Project enquiry coordinator",
-                languages: ["Not confirmed"],
-                workingHours: "Not confirmed",
-                responseTime: "Not confirmed",
-                channels: [
-                  {
-                    type: "whatsapp",
-                    label: "Review WhatsApp message",
-                    href: "https://wa.me/919895468235",
-                  },
-                ],
-                source: {
-                  id: "KS-004",
-                  approvalId: "APR-004",
-                  label: "Owner-approved WhatsApp destination",
-                  reviewedOn: "2026-10-11",
-                },
-                limitations: [
-                  "No individual contact name or photograph is approved for publication.",
-                  "Opening WhatsApp does not confirm delivery, availability, or a response time.",
-                  "The message remains under your control and is not sent automatically.",
-                ],
-              },
-            ],
+              "This fictional portfolio has no configured contact destinations.",
+            unavailableChannels: ["call", "email", "whatsapp"],
+            cards: [],
           },
         },
       }),
@@ -300,7 +271,7 @@ test("approved contact card remains usable inside the conversation surface", asy
   });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Glitz Pride property guide" })
+    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
     .click();
   await page
     .getByLabel("Ask a property question")
@@ -312,7 +283,9 @@ test("approved contact card remains usable inside the conversation surface", asy
   });
   await expect(preview).toBeVisible();
   await expect(
-    preview.getByRole("heading", { name: "Glitz Pride project enquiries" }),
+    preview.getByText(
+      "No approved call or email or whatsapp contact card is available yet.",
+    ),
   ).toBeVisible();
   const layout = await preview.evaluate((element) => {
     const rect = element.getBoundingClientRect();
@@ -370,7 +343,7 @@ test("lead qualification summary remains editable inside the viewport", async ({
           qualification: {
             draft: {
               intent: "site-visit",
-              villaInterest: "Brochure villa plan",
+              villaInterest: "The Courtyard Villa",
               message: "Please arrange a site visit on 2026-11-12 morning.",
               preferredDate: "2026-11-12",
               timeWindow: "morning",
@@ -391,7 +364,7 @@ test("lead qualification summary remains editable inside the viewport", async ({
   });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Glitz Pride property guide" })
+    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
     .click();
   await page
     .getByLabel("Ask a property question")

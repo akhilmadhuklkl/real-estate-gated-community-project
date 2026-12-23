@@ -76,7 +76,7 @@ const documentSelection = z
   .object({
     kind: z.literal("document"),
     ...base,
-    documentId: z.literal("document-glitz-brochure"),
+    documentId: z.literal("document-thalivoryn-concept"),
     page: z.number().int().min(1).max(9).nullable(),
   })
   .strict();
@@ -176,7 +176,7 @@ export type AssistantPreview =
       title: string;
       href: string;
       page: number | null;
-      downloadName: string;
+      downloadName?: string;
     })
   | (PreviewBase & {
       kind: "recommendation";
@@ -417,7 +417,7 @@ export function selectAssistantPreview(
     selection = {
       kind: "document",
       evidenceIds,
-      documentId: "document-glitz-brochure",
+      documentId: "document-thalivoryn-concept",
       page: citations[0]?.locator.pageStart ?? null,
     };
   } else if (

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://glitzpride.example/schema/project-content.schema.json",
+  "$id": "https://thalivoryn-grove.example/schema/project-content.schema.json",
   "title": "Gated community project content",
   "type": "object",
   "additionalProperties": false,

@@ -21,8 +21,8 @@ export type ContactReferenceCard = {
     href: string;
   }>;
   source: {
-    id: "KS-004";
-    approvalId: "APR-004";
+    id: "portfolio-contact-example";
+    approvalId: "PORTFOLIO-ONLY";
     label: string;
     reviewedOn: "2026-10-11";
   };
@@ -48,11 +48,11 @@ export function getApprovedContactDirectory(
     approvedWhatsApp.href
   ) {
     cards.push({
-      id: "contact-project-enquiries-whatsapp",
-      displayName: "Glitz Pride project enquiries",
+      id: "contact-example",
+      displayName: "Fictional portfolio contact example",
       personName: null,
       photo: null,
-      role: "Project enquiry coordinator",
+      role: "Portfolio interface example",
       languages: ["Not confirmed"],
       workingHours: "Not confirmed",
       responseTime: "Not confirmed",
@@ -64,9 +64,9 @@ export function getApprovedContactDirectory(
         },
       ],
       source: {
-        id: "KS-004",
-        approvalId: "APR-004",
-        label: "Owner-approved WhatsApp destination",
+        id: "portfolio-contact-example",
+        approvalId: "PORTFOLIO-ONLY",
+        label: "Fictional portfolio contact example",
         reviewedOn: "2026-10-11",
       },
       limitations: [
@@ -85,6 +85,6 @@ export function getApprovedContactDirectory(
     cards,
     unavailableChannels,
     directoryNotice:
-      "Only professional contact details with recorded publication consent appear here. Unconfirmed details stay hidden.",
+      "This fictional portfolio has no configured contact destinations.",
   };
 }

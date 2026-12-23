@@ -25,11 +25,11 @@ const evidence: RetrievalMatch = {
   },
   qualification: "Brochure-listed amenities only.",
   citation: {
-    sourceTitle: "Official Glitz Pride development brochure",
-    effectiveDate: "2018-12-27",
+    sourceTitle: "Thalivoryn Grove portfolio case study",
+    effectiveDate: "2026-11-01",
     reviewedAt: "2026-10-10T00:00:00Z",
     validUntil: "2027-01-08T00:00:00Z",
-    href: "/reference/glitz-pride/brochure.pdf",
+    href: "/portfolio",
   },
   score: 0.81,
 };
@@ -57,18 +57,18 @@ describe("assistant service", () => {
         evidenceId: "chk-amenities",
         sourceId: "KS-001",
         documentId: "doc-brochure",
-        sourceTitle: "Official Glitz Pride development brochure",
+        sourceTitle: "Thalivoryn Grove portfolio case study",
         locator: {
           label: "Page 4",
           pageStart: 4,
           pageEnd: 4,
           sectionPath: [],
         },
-        effectiveDate: "2018-12-27",
+        effectiveDate: "2026-11-01",
         reviewedAt: "2026-10-10T00:00:00Z",
         validUntil: "2027-01-08T00:00:00Z",
         qualification: "Brochure-listed amenities only.",
-        href: "/reference/glitz-pride/brochure.pdf",
+        href: "/portfolio",
         confidence: {
           level: "high",
           score: 0.81,
@@ -263,14 +263,14 @@ describe("assistant service", () => {
       evidence,
     ]);
     expect(prompt).toContain(
-      "[E1] Source: Official Glitz Pride development brochure (KS-001); Locator: Page 4",
+      "[E1] Source: Thalivoryn Grove portfolio case study (KS-001); Locator: Page 4",
     );
     expect(prompt).toContain("Reviewed: 2026-10-10T00:00:00Z");
     expect(prompt).toContain("Qualification: Brochure-listed amenities only.");
   });
 
   it("detects common personal identifiers", () => {
-    expect(containsSensitivePersonalData("Call me on +91 98954 68235")).toBe(
+    expect(containsSensitivePersonalData("Call me on +91 90000 00000")).toBe(
       true,
     );
     expect(containsSensitivePersonalData("My Aadhaar is 1234 5678 9012")).toBe(
