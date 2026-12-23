@@ -18,6 +18,7 @@ if ($LASTEXITCODE -eq 0) {
 elseif ($LASTEXITCODE -ne 1) {
     throw 'The repository text scan could not be completed.'
 }
+$global:LASTEXITCODE = 0
 
 $workbooks = Get-ChildItem -LiteralPath $RepositoryRoot -Filter '*.xlsx' -File -Recurse |
     Where-Object {
