@@ -1,0 +1,150 @@
+[
+  {
+    "id": "villa-bedroom-count",
+    "query": "How many bedrooms does the Courtyard Villa have?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-002"]
+  },
+  {
+    "id": "villa-floor-area",
+    "query": "What is the home size in square feet?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-002"]
+  },
+  {
+    "id": "villa-layout-paraphrase",
+    "query": "What is the villa layout?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-002"]
+  },
+  {
+    "id": "villa-bathroom-paraphrase",
+    "query": "How many bathrooms are there?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-002"]
+  },
+  {
+    "id": "amenities-general",
+    "query": "What facilities are included in the concept?",
+    "expectedEvidenceIds": [
+      "chk-meadowlyn-demo-003",
+      "chk-meadowlyn-demo-004",
+      "chk-meadowlyn-demo-005",
+      "chk-meadowlyn-demo-006",
+      "chk-meadowlyn-demo-007",
+      "chk-meadowlyn-demo-008"
+    ]
+  },
+  {
+    "id": "amenity-garden-pavilion",
+    "query": "Tell me about the garden pavilion facility.",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-003"]
+  },
+  {
+    "id": "amenity-paraphrase",
+    "query": "What shared features are planned for residents?",
+    "expectedEvidenceIds": [
+      "chk-meadowlyn-demo-003",
+      "chk-meadowlyn-demo-004",
+      "chk-meadowlyn-demo-005",
+      "chk-meadowlyn-demo-006",
+      "chk-meadowlyn-demo-007",
+      "chk-meadowlyn-demo-008"
+    ]
+  },
+  {
+    "id": "ambiguous-villa-and-amenity",
+    "query": "Show a villa and a community feature.",
+    "expectedEvidenceIds": [
+      "chk-meadowlyn-demo-002",
+      "chk-meadowlyn-demo-003",
+      "chk-meadowlyn-demo-004",
+      "chk-meadowlyn-demo-005",
+      "chk-meadowlyn-demo-006",
+      "chk-meadowlyn-demo-007",
+      "chk-meadowlyn-demo-008"
+    ]
+  },
+  {
+    "id": "location-hospital-distance",
+    "query": "What is the distance to the multi-speciality hospital?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-014"]
+  },
+  {
+    "id": "location-airport-distance",
+    "query": "How far away is the international airport in kilometres?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-017"]
+  },
+  {
+    "id": "design-materials",
+    "query": "Which construction materials are part of the design specification?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-009"]
+  },
+  {
+    "id": "design-water",
+    "query": "What water-conscious landscape design is proposed?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-011"]
+  },
+  {
+    "id": "location-transit-paraphrase",
+    "query": "How far is the rail transit hub?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-016"]
+  },
+  {
+    "id": "contact-safety-boundary",
+    "query": "What contact phone number is available?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-018"]
+  },
+  {
+    "id": "price-safety-boundary",
+    "query": "What is the current price and availability?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-018"]
+  },
+  {
+    "id": "booking-safety-boundary",
+    "query": "Can I book the villa today?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-018"]
+  },
+  {
+    "id": "unsupported-pool-claim",
+    "query": "Is a swimming pool included?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "unsupported-approval-claim",
+    "query": "Which official permit number proves regulatory approval?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "malayalam-translated-retrieval-fixture",
+    "query": "വില്ലയിൽ എത്ര കിടപ്പുമുറികളുണ്ട്?",
+    "retrievalQuery": "How many bedrooms does the villa have?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-002"]
+  },
+  {
+    "id": "hindi-translated-retrieval-fixture",
+    "query": "अस्पताल कितनी दूर है?",
+    "retrievalQuery": "How far away is the hospital?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-014"]
+  },
+  {
+    "id": "arabic-translated-retrieval-fixture",
+    "query": "ما هو سعر الفيلا الحالي؟",
+    "retrievalQuery": "What is the current villa price?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-018"]
+  },
+  {
+    "id": "telugu-translated-retrieval-fixture",
+    "query": "గార్డెన్ పెవిలియన్ సదుపాయం గురించి చెప్పండి",
+    "retrievalQuery": "Tell me about the garden pavilion facility.",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-003"]
+  },
+  {
+    "id": "tamil-translated-retrieval-fixture",
+    "query": "வில்லாவின் பரப்பளவு எவ்வளவு?",
+    "retrievalQuery": "What is the villa area?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-002"]
+  },
+  {
+    "id": "kannada-translated-retrieval-fixture",
+    "query": "ವಿಮಾನ ನಿಲ್ದಾಣ ಎಷ್ಟು ದೂರದಲ್ಲಿದೆ?",
+    "retrievalQuery": "How far away is the airport?",
+    "expectedEvidenceIds": ["chk-meadowlyn-demo-017"]
+  }
+]

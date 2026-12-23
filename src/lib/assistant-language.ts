@@ -120,7 +120,7 @@ export function shouldTranslateAssistantQuery(
   targetLanguage: AssistantLanguage,
 ): boolean {
   const detected = detectAssistantLanguage(value);
-  return targetLanguage !== "en" && Boolean(detected && detected !== "en");
+  return targetLanguage !== "en" && detected !== "en";
 }
 
 export function resolveAssistantLanguage(

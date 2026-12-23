@@ -31,15 +31,19 @@ describe("assistant language support", () => {
     });
   });
 
-  it("uses translation only when the query text is actually non-English", () => {
+  it("translates non-English scripts and transliteration before retrieval", () => {
     expect(
       shouldTranslateAssistantQuery("Where is Meadowlyn Grove?", "ml"),
-    ).toBe(false);
+    ).toBe(true);
     expect(
       shouldTranslateAssistantQuery("ഗ്ലിറ്റ്സ് പ്രൈഡ് എവിടെയാണ്?", "ml"),
     ).toBe(true);
     expect(
       shouldTranslateAssistantQuery("ഗ്ലിറ്റ്സ് പ്രൈഡ് എവിടെയാണ്?", "en"),
+    ).toBe(false);
+    expect(shouldTranslateAssistantQuery("villa evide aanu?", "ml")).toBe(true);
+    expect(
+      shouldTranslateAssistantQuery("Please answer in English", "ml"),
     ).toBe(false);
   });
 

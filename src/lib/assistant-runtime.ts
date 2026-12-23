@@ -1,6 +1,5 @@
 import "server-only";
 
-import projectContent from "../../content/data/meadowlyn-grove.json";
 import { shouldTranslateAssistantQuery } from "./assistant-language";
 import {
   createAssistantService,
@@ -9,56 +8,11 @@ import {
   ASSISTANT_MODELS,
   type AssistantRequest,
 } from "./assistant-service";
-import { rankLexicalRecords, type VectorRecord } from "./vector-retrieval";
+import { rankLexicalRecords } from "./vector-retrieval";
+import { buildPortfolioKnowledgeRecords } from "./portfolio-knowledge";
 
-const reviewedAt = new Date().toISOString();
-const portfolioStatements = [
-  `Meadowlyn Grove is a fictional gated-villa community concept created for a software-engineering portfolio. It is not an active property listing. ${projectContent.project.summary}`,
-  ...projectContent.villaTypes.map(
-    (villa) =>
-      `Fictional portfolio villa ${villa.name} has a concept area of ${villa.totalAreaSqFt.toLocaleString("en-IN")} square feet across ${villa.floorAreasSqFt.length} levels, with ${villa.bedrooms} bedrooms and ${villa.bathrooms} bathrooms. This is demo data only, not a real property offer.`,
-  ),
-  ...projectContent.amenities.map(
-    (amenity) =>
-      `Fictional portfolio amenity concept: ${amenity.name}. ${amenity.description} It is a concept feature and does not describe a real community.`,
-  ),
-  ...projectContent.specifications.map(
-    (specification) =>
-      `Fictional portfolio design concept for ${specification.category}: ${specification.details.join(", ")}. This is illustrative content, not a construction specification.`,
-  ),
-  ...projectContent.location.landmarks.map(
-    (landmark) =>
-      `Fictional portfolio location example: ${landmark.name} is shown at ${landmark.distanceKm} kilometres for demonstration only. The location and distance are not real or verified.`,
-  ),
-  "This portfolio application has no real owner, sales contact, phone, WhatsApp destination, current availability, price, legal status, or real estate for sale. Do not invent or imply any of these details.",
-];
-
-const portfolioRecords: VectorRecord[] = portfolioStatements.map(
-  (text, index) => ({
-    id: `chk-meadowlyn-demo-${String(index + 1).padStart(3, "0")}`,
-    documentId: "doc-meadowlyn-portfolio",
-    sourceId: "KS-MEADOWLYN-DEMO",
-    text,
-    contentHash: "portfolio-demo",
-    topics: ["fictional portfolio concept", "meadowlyn grove"],
-    language: { code: "en", translationState: "original" },
-    locator: {
-      label: "Fictional portfolio content",
-      pageStart: null,
-      pageEnd: null,
-      sectionPath: [],
-    },
-    qualification:
-      "Fictional portfolio demonstration only. Do not treat this as real property information.",
-    citation: {
-      sourceTitle: "Meadowlyn Grove fictional portfolio dataset",
-      effectiveDate: null,
-      reviewedAt,
-      validUntil: null,
-      href: "/portfolio",
-    },
-    vector: [],
-  }),
+const portfolioRecords = buildPortfolioKnowledgeRecords(
+  new Date().toISOString(),
 );
 
 export async function answerAssistantQuestion(request: AssistantRequest) {

@@ -260,6 +260,13 @@ const stopWords = new Set([
   "from",
   "into",
   "with",
+  "can",
+  "far",
+  "away",
+  "today",
+  "please",
+  "tell",
+  "about",
 ]);
 
 function lexicalBoost(
