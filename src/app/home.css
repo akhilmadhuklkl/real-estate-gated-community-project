@@ -56,23 +56,6 @@
   color: rgba(255, 255, 255, 0.76);
   font-size: 0.85rem;
 }
-.home-hero__visit-link {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  padding-inline: 0.25rem;
-  color: var(--white);
-  text-decoration: none;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.home-hero__visit-link:hover,
-.home-hero__visit-link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.35rem;
-}
 .home-hero__stat {
   display: grid;
   align-content: center;
@@ -459,11 +442,6 @@
   .home-hero__actions {
     column-gap: 0.45rem;
     row-gap: 0.25rem;
-  }
-  .home-hero__visit-link {
-    min-height: 2.55rem;
-    font-size: 0.58rem;
-    letter-spacing: 0.045em;
   }
   .home-hero__actions > .action-link {
     min-height: 2.55rem;

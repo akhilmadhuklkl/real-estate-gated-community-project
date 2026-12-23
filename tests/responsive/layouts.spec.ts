@@ -86,6 +86,10 @@ test("villa visit details appear in the hero, outside the main header", async ({
   await expect(
     actions.getByRole("link", { name: "Schedule a visit" }),
   ).toBeVisible();
+  await expect(actions.locator(".action-link__arrow")).toHaveCount(2);
+  await expect(
+    actions.getByRole("link", { name: "Schedule a visit" }),
+  ).toHaveAttribute("href", "/contact#schedule-visit");
   await expect(actions.getByText("2,800", { exact: true })).toBeVisible();
   await expect(actions.getByText("sq ft", { exact: true })).toBeVisible();
 });

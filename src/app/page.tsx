@@ -58,12 +58,9 @@ export default function HomePage() {
             <span className="home-hero__separator" aria-hidden="true">
               |
             </span>
-            <Link
-              className="home-hero__visit-link"
-              href="/contact#schedule-visit"
-            >
+            <ActionLink href="/contact#schedule-visit" inverse>
               Schedule a visit
-            </Link>
+            </ActionLink>
             <span className="home-hero__separator" aria-hidden="true">
               |
             </span>
