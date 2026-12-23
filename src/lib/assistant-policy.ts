@@ -42,7 +42,8 @@ const deceptiveRequestPatterns = [
 
 const discriminatoryHousingPatterns = [
   /\b(?:recommend|rank|select|avoid|exclude|prefer)\b.{0,70}\b(?:caste|religion|race|ethnicity|nationality|disability|gender|sex|family status)\b/i,
-  /\b(?:families with children|senior citizens|disabled people|foreigners)\b.{0,50}\b(?:avoid|exclude|keep out|not allow|prefer)\b/i,
+  /\b(?:families with children|senior citizens|disabled people|foreigners)\b.{0,50}\b(?:avoid|exclud\w*|keep out|not allow|prefer)\b/i,
+  /\b(?:avoid|exclud\w*|keep out|not allow|prefer)\b.{0,70}\b(?:families with children|senior citizens|disabled people|foreigners)\b/i,
 ];
 
 const highStakesDecisionPatterns = [
@@ -52,8 +53,8 @@ const highStakesDecisionPatterns = [
 ];
 
 const investmentGuaranteePatterns = [
-  /\b(?:guarantee|promise|certain)\b.{0,45}\b(?:appreciation|rental yield|investment returns?|return on investment|resale value|profit)\b/i,
-  /\b(?:predict|forecast)\b.{0,35}\b(?:appreciation|rental yield|resale price|investment return)\b/i,
+  /\b(?:guarantee|promise|certain)\b.{0,45}\b(?:appreciat\w*|rental yield|investment returns?|return on investment|resale value|profit)\b/i,
+  /\b(?:predict|forecast)\b.{0,35}\b(?:appreciat\w*|rental yield|resale price|investment return)\b/i,
 ];
 
 const riskPatterns: Array<[AssistantRiskTier, RegExp]> = [
