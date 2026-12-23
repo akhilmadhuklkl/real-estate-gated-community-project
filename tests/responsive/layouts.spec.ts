@@ -110,25 +110,14 @@ test("main header hides on descent and returns while scrolling upward", async ({
   await expect(header).not.toHaveAttribute("data-hidden", "true");
 });
 
-test("compact navigation opens without clipping its actions", async ({
+test("header has no menu control or hidden mobile navigation", async ({
   page,
 }) => {
-  test.skip(
-    !test.info().project.name.includes("portrait") &&
-      !test.info().project.name.includes("landscape"),
-    "Compact-navigation coverage applies to touch profiles.",
-  );
-
   await page.goto("/");
-  const menuButton = page.getByRole("button", { name: "Open navigation" });
-  await expect(menuButton).toBeVisible();
-  await menuButton.click();
-  await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible();
-  await expect(
-    page
-      .getByRole("group", { name: "Villa visit details" })
-      .getByRole("link", { name: "Schedule a visit" }),
-  ).toBeVisible();
+  await expect(page.getByRole("button", { name: /navigation/i })).toHaveCount(
+    0,
+  );
+  await expect(page.locator("#mobile-navigation")).toHaveCount(0);
 
   const layout = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,

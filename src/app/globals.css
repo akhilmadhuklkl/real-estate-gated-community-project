@@ -33,9 +33,6 @@ body {
   color: var(--forest-950);
   font-family: var(--font-body);
 }
-body[data-menu-open="true"] {
-  overflow: hidden;
-}
 a {
   color: inherit;
 }
@@ -148,62 +145,6 @@ em {
   transition:
     background-color 240ms ease,
     color 240ms ease;
-}
-.menu-button {
-  width: 2.75rem;
-  height: 2.75rem;
-  display: grid;
-  place-content: center;
-  gap: 0.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  background: transparent;
-  color: var(--white);
-  cursor: pointer;
-}
-.menu-button > span:not(.sr-only) {
-  width: 1.4rem;
-  height: 1px;
-  display: block;
-  background: currentColor;
-  transition: transform 240ms ease;
-}
-.menu-button[aria-expanded="true"] > span:nth-last-child(2) {
-  transform: translateY(0.18rem) rotate(45deg);
-}
-.menu-button[aria-expanded="true"] > span:last-child {
-  transform: translateY(-0.18rem) rotate(-45deg);
-}
-.mobile-navigation {
-  position: fixed;
-  inset: var(--header-height) 0 0;
-  z-index: -1;
-  display: grid;
-  grid-template-rows: 1fr;
-  padding: 2rem max(1.5rem, calc((100vw - 90rem) / 2));
-  background: var(--forest-950);
-  color: var(--white);
-}
-.mobile-navigation[hidden] {
-  display: none;
-}
-.mobile-navigation nav {
-  display: grid;
-  align-content: center;
-}
-.mobile-navigation nav a {
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-  align-items: baseline;
-  padding: 0.6rem 0;
-  text-decoration: none;
-}
-.mobile-navigation nav small {
-  color: var(--terracotta-400);
-  font-size: 0.6rem;
-}
-.mobile-navigation nav span {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 7vw, 3.5rem);
 }
 .eyebrow {
   margin: 0 0 1rem;
@@ -522,10 +463,6 @@ h2 {
   }
   .brand-mark__name strong {
     font-size: 1.05rem;
-  }
-  .menu-button {
-    width: 2.4rem;
-    height: 2.4rem;
   }
   .hero__content {
     padding-block: calc(var(--header-height) + var(--notice-height) + 6rem)

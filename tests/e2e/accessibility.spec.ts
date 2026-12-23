@@ -44,7 +44,7 @@ test("has no automatically detectable WCAG A or AA violations", async ({
   expect(findings).toEqual([]);
 });
 
-test("supports keyboard bypass, menu dismissal, and dialog focus restoration", async ({
+test("supports keyboard bypass and dialog focus restoration", async ({
   page,
 }) => {
   await page.goto("/");
@@ -54,14 +54,6 @@ test("supports keyboard bypass, menu dismissal, and dialog focus restoration", a
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-content")).toBeFocused();
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  const menuButton = page.getByRole("button", { name: "Open navigation" });
-  await menuButton.click();
-  await page.keyboard.press("Escape");
-  await expect(menuButton).toBeFocused();
-  await expect(menuButton).toHaveAttribute("aria-expanded", "false");
 
   await page.goto("/gallery");
   const galleryTrigger = page
@@ -86,20 +78,7 @@ test("keeps the vision slideshow still when reduced motion is requested", async 
   await expect(activeSlide).toHaveAttribute("src", initialSource ?? "");
 });
 
-test("keeps open menus and dialogs free of detectable violations", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Open navigation" }).click();
-  expect(
-    (
-      await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .analyze()
-    ).violations,
-  ).toEqual([]);
-
+test("keeps dialogs free of detectable violations", async ({ page }) => {
   await page.goto("/gallery");
   await page
     .getByRole("button", { name: /Open Ground-floor planning reference/ })

@@ -74,22 +74,15 @@ test("keeps the homepage within the viewport", async ({ page }) => {
   ).toHaveAttribute("href", "/location");
 });
 
-test("opens the mobile navigation", async ({ page }, testInfo) => {
-  test.skip(
-    !testInfo.project.name.includes("mobile"),
-    "Mobile navigation check",
-  );
+test("keeps the header clear of a menu control on compact screens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Open navigation" }).click();
-  await expect(
-    page.getByRole("button", { name: "Close navigation" }),
-  ).toHaveAttribute("aria-expanded", "true");
-  await expect(
-    page.getByRole("navigation", { name: "Mobile navigation" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Community", exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole("button", { name: /navigation/i })).toHaveCount(
+    0,
+  );
+  await expect(page.locator("#mobile-navigation")).toHaveCount(0);
 });
 
 test("renders the production community story", async ({ page }) => {

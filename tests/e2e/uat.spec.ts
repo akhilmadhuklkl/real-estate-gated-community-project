@@ -114,28 +114,6 @@ test("passes the published-route UAT audit", async ({ page, request }) => {
   expect(failures).toEqual([]);
 });
 
-test("closes compact navigation after moving to another page", async ({
-  page,
-}, testInfo) => {
-  test.skip(
-    !testInfo.project.name.includes("mobile"),
-    "Compact navigation check",
-  );
-
-  await page.goto("/");
-  await page.getByRole("button", { name: "Open navigation" }).click();
-  await page
-    .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("link", { name: "Community" })
-    .click();
-
-  await expect(page).toHaveURL(/\/community$/);
-  await expect(
-    page.getByRole("button", { name: "Open navigation" }),
-  ).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("body")).toHaveAttribute("data-menu-open", "false");
-});
-
 test("keeps anchored visit content clear of the fixed header", async ({
   page,
 }) => {
