@@ -95,9 +95,9 @@ em {
 }
 .site-header__inner {
   height: var(--header-height);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: clamp(0.65rem, 2vw, 2rem);
 }
 .brand-mark {
@@ -132,52 +132,6 @@ em {
 }
 .brand-mark[data-inverse="true"] .brand-mark__seal {
   border-color: rgba(255, 255, 255, 0.5);
-}
-.site-header__actions {
-  display: flex;
-  align-items: center;
-  justify-self: end;
-  gap: clamp(0.55rem, 1.25vw, 1.1rem);
-  white-space: nowrap;
-}
-.site-header__action {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  padding-inline: clamp(0.25rem, 0.8vw, 0.75rem);
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  text-decoration: none;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
-}
-.site-header__action:hover,
-.site-header__action:focus-visible {
-  background: var(--white);
-  color: var(--forest-950);
-}
-.site-header__separator {
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 0.85rem;
-}
-.site-header__stat {
-  display: grid;
-  gap: 0.1rem;
-  min-width: 3.4rem;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.site-header__stat strong {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-}
-.site-header__stat span {
-  font-size: 0.5rem;
-  letter-spacing: 0.12em;
 }
 .footer-visit {
   display: inline-flex;
@@ -558,15 +512,9 @@ h2 {
     width: min(calc(100% - 2rem), 90rem);
   }
   .site-header__inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 3rem 2.4rem;
-    column-gap: 0.5rem;
-    row-gap: 0;
     padding-block: 0.3rem;
   }
   .brand-mark {
-    grid-column: 1;
-    grid-row: 1;
     gap: 0.5rem;
   }
   .brand-mark__seal {
@@ -575,34 +523,7 @@ h2 {
   .brand-mark__name strong {
     font-size: 1.05rem;
   }
-  .site-header__actions {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: stretch;
-    justify-content: space-between;
-    gap: 0.3rem;
-  }
-  .site-header__action {
-    min-height: 2.15rem;
-    padding-inline: 0.3rem;
-    font-size: 0.52rem;
-    letter-spacing: 0.045em;
-  }
-  .site-header__separator {
-    font-size: 0.7rem;
-  }
-  .site-header__stat {
-    min-width: 2.75rem;
-  }
-  .site-header__stat strong {
-    font-size: 1.15rem;
-  }
-  .site-header__stat span {
-    font-size: 0.44rem;
-  }
   .menu-button {
-    grid-column: 2;
-    grid-row: 1;
     width: 2.4rem;
     height: 2.4rem;
   }

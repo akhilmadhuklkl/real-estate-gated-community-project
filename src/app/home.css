@@ -46,6 +46,49 @@
   font-size: clamp(1rem, 1.6vw, 1.15rem);
   line-height: 1.7;
 }
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.55rem, 1.2vw, 1rem);
+}
+.home-hero__separator {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.85rem;
+}
+.home-hero__visit-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.25rem;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.home-hero__visit-link:hover,
+.home-hero__visit-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+}
+.home-hero__stat {
+  display: grid;
+  align-content: center;
+  line-height: 1;
+}
+.home-hero__stat strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+.home-hero__stat span {
+  margin-top: 0.25rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 .section-next {
   position: absolute;
   left: max(1.5rem, calc((100% - 90rem) / 2));
@@ -412,6 +455,28 @@
   }
   .home-hero__content > p:not(.eyebrow) {
     max-width: 32rem;
+  }
+  .home-hero__actions {
+    column-gap: 0.45rem;
+    row-gap: 0.25rem;
+  }
+  .home-hero__visit-link {
+    min-height: 2.55rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.045em;
+  }
+  .home-hero__actions > .action-link {
+    min-height: 2.55rem;
+    gap: 0.4rem;
+    padding-inline: 0.7rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.045em;
+  }
+  .home-hero__stat strong {
+    font-size: 1.5rem;
+  }
+  .home-hero__stat span {
+    font-size: 0.5rem;
   }
   .vision-section,
   .residences-section,

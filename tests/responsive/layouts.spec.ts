@@ -59,7 +59,9 @@ for (const route of routes) {
   });
 }
 
-test("main header shows only the villa actions and area", async ({ page }) => {
+test("villa visit details appear in the hero, outside the main header", async ({
+  page,
+}) => {
   await page.goto("/");
 
   const header = page.locator(".site-header");
@@ -71,6 +73,12 @@ test("main header shows only the villa actions and area", async ({ page }) => {
   ).toHaveCount(0);
   await expect(
     page.getByRole("navigation", { name: "Primary navigation" }),
+  ).toHaveCount(0);
+  await expect(
+    header.getByRole("link", { name: "Thalivoryn Grove home" }),
+  ).toBeVisible();
+  await expect(
+    header.getByRole("group", { name: "Villa visit details" }),
   ).toHaveCount(0);
   await expect(
     actions.getByRole("link", { name: "Explore the villas" }),
@@ -113,9 +121,9 @@ test("compact navigation opens without clipping its actions", async ({
   await menuButton.click();
   await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible();
   await expect(
-    page.getByRole("group", { name: "Villa visit details" }).getByRole("link", {
-      name: "Schedule a visit",
-    }),
+    page
+      .getByRole("group", { name: "Villa visit details" })
+      .getByRole("link", { name: "Schedule a visit" }),
   ).toBeVisible();
 
   const layout = await page.evaluate(() => ({

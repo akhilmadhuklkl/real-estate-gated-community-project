@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { primaryNavigation } from "@/config/navigation";
-import { homeContent } from "@/lib/home-content";
 import { BrandMark } from "./brand-mark";
 
 export function SiteHeader() {
@@ -62,31 +61,6 @@ export function SiteHeader() {
     >
       <div className="site-header__inner shell">
         <BrandMark inverse />
-        <div
-          className="site-header__actions"
-          role="group"
-          aria-label="Villa visit details"
-        >
-          <Link className="site-header__action" href="/villas">
-            Explore the villas
-          </Link>
-          <span className="site-header__separator" aria-hidden="true">
-            |
-          </span>
-          <Link className="site-header__action" href="/contact#schedule-visit">
-            Schedule a visit
-          </Link>
-          <span className="site-header__separator" aria-hidden="true">
-            |
-          </span>
-          <span
-            className="site-header__stat"
-            aria-label={`${homeContent.villaArea.toLocaleString("en-IN")} square feet`}
-          >
-            <strong>{homeContent.villaArea.toLocaleString("en-IN")}</strong>
-            <span>sq ft</span>
-          </span>
-        </div>
         <button
           ref={menuButtonRef}
           className="menu-button"
