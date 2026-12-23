@@ -1,0 +1,1210 @@
+/*
+ * Thalivoryn Grove visual refresh
+ * A bright architectural-journal direction with mineral teal, soft chalk,
+ * rounded content surfaces, and a high-contrast citrus accent.
+ */
+
+.design-refresh {
+  --forest-950: #112a32;
+  --forest-900: #173840;
+  --forest-700: #28545a;
+  --forest-500: #5d8582;
+  --ivory-50: #f2f5ef;
+  --ivory-100: #e6ece5;
+  --terracotta-200: #e3f18a;
+  --terracotta-300: #d7e77b;
+  --terracotta-400: #bfd553;
+  --terracotta-700: #556922;
+  --stone-300: #cbd4cd;
+  --stone-600: #53666a;
+  --white: #fffefa;
+  --font-display: Manrope, "Avenir Next", Arial, sans-serif;
+  --font-body: Manrope, "Avenir Next", Arial, sans-serif;
+  --header-height: 5.25rem;
+  background: #f2f5ef;
+  color: #112a32;
+  font-family: var(--font-body);
+}
+
+.design-refresh :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+.design-refresh html {
+  scroll-padding-top: calc(var(--notice-height) + var(--header-height) + 1rem);
+}
+
+.design-refresh body {
+  background: #f2f5ef;
+  color: #112a32;
+}
+
+.design-refresh
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #bfd553;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px #112a32;
+}
+
+.design-refresh .shell,
+.design-refresh .page-shell {
+  width: min(calc(100% - 3.5rem), 84rem);
+}
+
+.design-refresh .preview-notice {
+  height: 2rem;
+  background: #112a32;
+  color: #f6f8f1;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+.design-refresh .preview-notice span {
+  color: #d7e77b;
+}
+
+.design-refresh .site-header {
+  color: #112a32;
+  background: rgba(250, 251, 247, 0.94);
+  border-bottom: 1px solid rgba(17, 42, 50, 0.1);
+  box-shadow: 0 0.5rem 1.75rem rgba(17, 42, 50, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.design-refresh .site-header__inner {
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.design-refresh .brand-mark {
+  color: #112a32;
+  gap: 0.65rem;
+}
+
+.design-refresh .brand-mark__seal {
+  width: 2.8rem;
+  border: 1px solid #c4d27e;
+  background: #173840;
+  color: #e3f18a;
+  box-shadow:
+    inset 0 0 0 0.2rem #173840,
+    inset 0 0 0 0.24rem rgba(227, 241, 138, 0.55);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.design-refresh .brand-mark__name strong {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.design-refresh .brand-mark__name small {
+  color: #647579;
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+}
+
+.design-refresh .brand-mark[data-inverse="true"] {
+  color: #112a32;
+}
+
+.design-refresh .brand-mark[data-inverse="true"] .brand-mark__seal {
+  border-color: #c4d27e;
+}
+
+.design-refresh .desktop-navigation {
+  gap: clamp(0.6rem, 1.25vw, 1.2rem);
+}
+
+.design-refresh .desktop-navigation a {
+  padding-inline: 0.1rem;
+  color: #405a60;
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.055em;
+}
+
+.design-refresh .desktop-navigation a[aria-current="page"] {
+  color: #112a32;
+}
+
+.design-refresh .visit-link,
+.design-refresh .footer-visit {
+  min-height: 2.8rem;
+  padding-inline: 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: #173840;
+  color: #fffefa;
+  font-size: 0.64rem;
+  letter-spacing: 0.075em;
+}
+
+.design-refresh .visit-link:hover,
+.design-refresh .visit-link:focus-visible {
+  background: #bfd553;
+  color: #112a32;
+}
+
+.design-refresh .menu-button {
+  border-radius: 50%;
+  background: #e6ece5;
+  color: #112a32;
+}
+
+.design-refresh .menu-button:hover {
+  background: #d7e77b;
+}
+
+.design-refresh .mobile-navigation {
+  background: #112a32;
+  color: #fffefa;
+}
+
+.design-refresh .mobile-navigation nav a {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.design-refresh .mobile-navigation nav small {
+  color: #d7e77b;
+}
+
+.design-refresh .mobile-navigation__visit {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.design-refresh .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #62772a;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.design-refresh .eyebrow::before {
+  width: 0.48rem;
+  height: 0.48rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #bfd553;
+  content: "";
+}
+
+.design-refresh :is(h1, h2, h3, h4) {
+  color: #112a32;
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+
+.design-refresh h1 {
+  font-size: clamp(3.25rem, 7vw, 6.5rem);
+}
+
+.design-refresh h2 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.design-refresh h3 {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+}
+
+.design-refresh em {
+  color: #536d70;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.design-refresh .action-link {
+  min-height: 3rem;
+  gap: 0.7rem;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid #173840;
+  border-radius: 999px;
+  background: #173840;
+  color: #fffefa;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.design-refresh .action-link:hover,
+.design-refresh .action-link:focus-visible {
+  border-color: #bfd553;
+  background: #bfd553;
+  color: #112a32;
+}
+
+.design-refresh .action-link[data-inverse="true"] {
+  border-color: #173840;
+  background: #173840;
+  color: #fffefa;
+}
+
+.design-refresh .action-link[data-inverse="true"]:hover,
+.design-refresh .action-link[data-inverse="true"]:focus-visible {
+  border-color: #bfd553;
+  background: #bfd553;
+  color: #112a32;
+}
+
+.design-refresh .action-link__arrow {
+  color: currentColor;
+}
+
+.design-refresh .section-heading__description {
+  color: #53666a;
+}
+
+.design-refresh
+  :is(
+    .home-hero,
+    .hero,
+    .community-hero,
+    .amenities-hero,
+    .gallery-hero,
+    .location-hero,
+    .master-plan-hero,
+    .contact-hero,
+    .villas-hero,
+    .portfolio-hero
+  ) {
+  min-height: min(100svh, 60rem);
+  align-items: end;
+  background-color: #173840;
+}
+
+.design-refresh
+  :is(
+    .home-hero__shade,
+    .hero__overlay,
+    .amenities-hero__shade,
+    .gallery-hero__shade,
+    .location-hero__shade,
+    .master-plan-hero__shade,
+    .contact-hero__overlay,
+    .villas-hero__shade,
+    .portfolio-hero__shade
+  ) {
+  background:
+    linear-gradient(90deg, rgba(9, 28, 33, 0.12), rgba(9, 28, 33, 0.02) 72%),
+    linear-gradient(0deg, rgba(9, 28, 33, 0.34), transparent 70%);
+}
+
+.design-refresh
+  :is(
+    .home-hero__content,
+    .hero__content,
+    .community-hero__copy,
+    .amenities-hero__copy,
+    .gallery-hero__copy,
+    .location-hero__copy,
+    .master-plan-hero__copy,
+    .contact-hero__content,
+    .villas-hero__content,
+    .portfolio-hero__content
+  ) {
+  position: relative;
+  z-index: 2;
+  width: min(calc(100% - 3.5rem), 43rem);
+  margin: calc(var(--notice-height) + var(--header-height) + 2rem) auto 4.5rem
+    max(1.75rem, calc((100% - 84rem) / 2));
+  padding: clamp(2rem, 4.3vw, 4rem);
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  border-radius: 1.75rem;
+  background: rgba(248, 250, 245, 0.94);
+  box-shadow: 0 1.5rem 4rem rgba(8, 29, 33, 0.16);
+  color: #112a32;
+  backdrop-filter: blur(16px);
+}
+
+.design-refresh
+  :is(
+    .home-hero__content,
+    .hero__content,
+    .community-hero__copy,
+    .amenities-hero__copy,
+    .gallery-hero__copy,
+    .location-hero__copy,
+    .master-plan-hero__copy,
+    .contact-hero__content,
+    .villas-hero__content,
+    .portfolio-hero__content
+  )
+  :is(.eyebrow, h1, h2, p) {
+  color: #112a32;
+}
+
+.design-refresh
+  :is(
+    .home-hero__content,
+    .hero__content,
+    .community-hero__copy,
+    .amenities-hero__copy,
+    .gallery-hero__copy,
+    .location-hero__copy,
+    .master-plan-hero__copy,
+    .contact-hero__content,
+    .villas-hero__content,
+    .portfolio-hero__content
+  )
+  .eyebrow {
+  color: #62772a;
+}
+
+.design-refresh
+  :is(
+    .home-hero__content > p:not(.eyebrow),
+    .hero__summary,
+    .community-hero__copy > p:not(.eyebrow),
+    .amenities-hero__copy > p:not(.eyebrow),
+    .gallery-hero__copy > p:not(.eyebrow),
+    .location-hero__copy > p:not(.eyebrow),
+    .master-plan-hero__copy > p:not(.eyebrow),
+    .contact-hero__content > p:last-child,
+    .villas-hero__content > p:not(.eyebrow),
+    .portfolio-hero__content > p:not(.eyebrow)
+  ) {
+  color: #53666a;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.design-refresh .home-hero__content {
+  padding-top: clamp(2.25rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.design-refresh .home-hero h1 {
+  max-width: 10ch;
+  font-size: clamp(3rem, 5.6vw, 5.35rem);
+}
+
+.design-refresh .home-hero__actions {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.design-refresh .home-hero__stat {
+  border-color: #cbd4cd;
+}
+
+.design-refresh .home-hero__stat strong,
+.design-refresh .home-hero__stat span {
+  color: #173840;
+}
+
+.design-refresh .section-next {
+  left: max(1.75rem, calc((100% - 84rem) / 2));
+  bottom: 1.2rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(17, 42, 50, 0.68);
+  color: #fffefa;
+  backdrop-filter: blur(12px);
+}
+
+.design-refresh .section-next[data-inverse="true"] {
+  color: #fffefa;
+}
+
+.design-refresh
+  :is(
+    .home-section,
+    .foundation,
+    .community-intro,
+    .amenities-intro,
+    .gallery-intro,
+    .location-overview,
+    .master-plan-intro,
+    .villas-catalogue,
+    .portfolio-overview,
+    .accessibility-page,
+    .contact-introduction,
+    .contact-actions,
+    .contact-form-section,
+    .contact-assurance
+  ) {
+  background-color: #f2f5ef;
+}
+
+.design-refresh
+  :is(
+    .vision-section,
+    .residences-section,
+    .community-security,
+    .amenity-list,
+    .gallery-collection,
+    .nearest,
+    .interactive-plan,
+    .portfolio-demo-note
+  ) {
+  background-color: #fffefa;
+}
+
+.design-refresh
+  :is(
+    .vision-section,
+    .residences-section,
+    .location-section,
+    .guide-section,
+    .community-intro,
+    .landscape-story,
+    .shared-life,
+    .community-security,
+    .amenities-intro,
+    .amenity-list,
+    .amenity-visuals,
+    .amenity-plan,
+    .gallery-intro,
+    .gallery-collection,
+    .gallery-pending,
+    .location-overview,
+    .nearest,
+    .landmarks,
+    .location-confirmation,
+    .master-plan-intro,
+    .interactive-plan,
+    .plan-confirmation,
+    .villas-catalogue,
+    .plan-preview,
+    .portfolio-overview,
+    .portfolio-demo-note,
+    .contact-introduction,
+    .contact-actions,
+    .contact-form-section,
+    .contact-assurance,
+    .accessibility-page,
+    .planned-page
+  ) {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.design-refresh
+  :is(
+    .home-heading,
+    .amenity-list__header,
+    .gallery-collection__header,
+    .nearest__header,
+    .landmarks__header,
+    .interactive-plan__header,
+    .villas-catalogue__heading,
+    .contact-actions__heading
+  ) {
+  margin-bottom: 2.5rem;
+}
+
+.design-refresh
+  :is(
+    .home-heading > p,
+    .amenity-list__header > p,
+    .gallery-collection__header > p,
+    .nearest__header > p,
+    .landmarks__header > p,
+    .interactive-plan__header > p,
+    .villas-catalogue__heading > p,
+    .contact-actions__heading > p
+  ) {
+  color: #53666a;
+  line-height: 1.75;
+}
+
+.design-refresh
+  :is(
+    .residence-card,
+    .principle-card,
+    .amenity-card,
+    .gallery-card,
+    .landmark-card,
+    .portfolio-highlight,
+    .contact-action-card,
+    .accessibility-page__grid section,
+    .nearest article,
+    .community-security__note,
+    .villa-card-full
+  ) {
+  border: 1px solid rgba(23, 56, 64, 0.11);
+  border-radius: 1.25rem;
+  background: #fffefa;
+  box-shadow: 0 0.75rem 2rem rgba(17, 42, 50, 0.055);
+}
+
+.design-refresh
+  :is(
+    .residence-card,
+    .amenity-card,
+    .gallery-card,
+    .contact-action-card,
+    .landmark-card,
+    .villa-card-full
+  ) {
+  overflow: hidden;
+}
+
+.design-refresh
+  :is(
+    .residence-card__image,
+    .amenity-visuals figure,
+    .gallery-card__image,
+    .villa-card-full__media
+  ) {
+  overflow: hidden;
+  background: #dfe8df;
+}
+
+.design-refresh
+  :is(
+    .residence-card > div:last-child,
+    .amenity-card,
+    .gallery-card__caption,
+    .landmark-card,
+    .portfolio-highlight,
+    .contact-action-card,
+    .principle-card,
+    .accessibility-page__grid section
+  ) {
+  padding: clamp(1.25rem, 2.2vw, 1.8rem);
+}
+
+.design-refresh
+  :is(
+    .residence-card h3,
+    .amenity-card h3,
+    .principle-card h3,
+    .gallery-card__caption strong,
+    .landmark-card h3,
+    .contact-action-card h3,
+    .portfolio-highlight h3
+  ) {
+  color: #173840;
+  font-size: 1.35rem;
+  font-weight: 750;
+  line-height: 1.16;
+}
+
+.design-refresh
+  :is(
+    .residence-card p,
+    .amenity-card > p,
+    .principle-card p,
+    .landmark-card p,
+    .contact-action-card p,
+    .portfolio-highlight p,
+    .accessibility-page__grid p
+  ) {
+  color: #53666a;
+  line-height: 1.7;
+}
+
+.design-refresh
+  :is(
+    .home-metrics,
+    .metrics,
+    .amenities-intro dl,
+    .gallery-intro dl,
+    .master-plan-intro dl,
+    .contact-assurance__grid
+  ) {
+  gap: 0.8rem;
+}
+
+.design-refresh :is(.home-metrics, .metrics) {
+  border-color: #cbd4cd;
+}
+
+.design-refresh
+  :is(
+    .home-metrics dt,
+    .metrics dt,
+    .amenities-intro dt,
+    .gallery-intro dt,
+    .master-plan-intro dt,
+    .landmark-grid strong,
+    .nearest article > strong
+  ) {
+  color: #173840;
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.design-refresh
+  :is(
+    .lifestyle-section,
+    .guide-section,
+    .community-security,
+    .amenities-next,
+    .gallery-next,
+    .location-next,
+    .master-plan-next
+  ) {
+  background: #173840;
+  color: #fffefa;
+}
+
+.design-refresh
+  :is(
+    .lifestyle-copy h2,
+    .guide-grid h2,
+    .community-security h2,
+    .amenities-next h2,
+    .gallery-next h2,
+    .location-next h2,
+    .master-plan-next h2
+  ) {
+  color: #fffefa;
+}
+
+.design-refresh .lifestyle-copy h2 em {
+  color: #d7e77b;
+}
+
+.design-refresh
+  :is(
+    .lifestyle-copy .eyebrow,
+    .guide-grid .eyebrow,
+    .community-security .eyebrow,
+    .amenities-next .eyebrow,
+    .gallery-next .eyebrow,
+    .location-next .eyebrow,
+    .master-plan-next .eyebrow
+  ) {
+  color: #d7e77b;
+}
+
+.design-refresh
+  :is(
+    .lifestyle-copy > p:not(.eyebrow),
+    .guide-grid > div:last-child,
+    .community-security__grid > div:last-child > p,
+    .community-security__note p
+  ) {
+  color: #d8e2df;
+}
+
+.design-refresh .site-footer {
+  background: #10272e;
+  color: #f5f7f1;
+}
+
+.design-refresh .site-footer .eyebrow {
+  color: #d7e77b;
+}
+
+.design-refresh .site-footer__lead,
+.design-refresh .site-footer__legal {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.design-refresh .site-footer__document p,
+.design-refresh .site-footer__legal {
+  color: #b9c8c3;
+}
+
+.design-refresh .footer-visit:hover,
+.design-refresh .footer-visit:focus-visible {
+  background: #d7e77b;
+  color: #112a32;
+}
+
+.design-refresh
+  :is(
+    .villa-controls input,
+    .villa-controls select,
+    .form-field input,
+    .form-field select,
+    .form-field textarea,
+    .intent-options span,
+    .assistant-preview__summary-fields input,
+    .assistant-preview__summary-fields select,
+    .assistant-preview__summary-fields textarea
+  ) {
+  border: 1px solid #c7d2cd;
+  border-radius: 0.75rem;
+  background: #fffefa;
+  color: #112a32;
+}
+
+.design-refresh
+  :is(
+    .villa-controls input:focus,
+    .villa-controls select:focus,
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus
+  ) {
+  border-color: #5d8582;
+  box-shadow: 0 0 0 3px rgba(191, 213, 83, 0.24);
+  outline: 0;
+}
+
+.design-refresh
+  :is(
+    .villa-card-full,
+    .enquiry-form-shell,
+    .plan-viewer,
+    .plan-detail,
+    .comparison-dialog__header,
+    .comparison-dialog__footer,
+    .assistant-preview,
+    .concierge-dialog
+  ) {
+  border: 1px solid rgba(23, 56, 64, 0.13);
+  border-radius: 1.4rem;
+  box-shadow: 0 1rem 3rem rgba(17, 42, 50, 0.09);
+}
+
+.design-refresh .enquiry-form-shell {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: #fffefa;
+}
+
+.design-refresh
+  :is(
+    .enquiry-submit,
+    .villa-card-full__actions a,
+    .villa-card-full__actions button,
+    .villa-empty button,
+    .compare-tray button,
+    .comparison-dialog__footer a
+  ) {
+  border-radius: 999px;
+  background: #173840;
+  color: #fffefa;
+}
+
+.design-refresh
+  :is(
+    .villa-card-full__actions a:hover,
+    .villa-card-full__actions button:hover,
+    .villa-card-full__actions button[aria-pressed="true"],
+    .enquiry-submit:hover,
+    .comparison-dialog__footer a:hover
+  ) {
+  background: #bfd553;
+  color: #112a32;
+}
+
+.design-refresh
+  :is(.gallery-lightbox__panel, .comparison-dialog, .concierge-dialog) {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #f8faf5;
+  color: #112a32;
+}
+
+.design-refresh .concierge-launcher {
+  border: 1px solid rgba(17, 42, 50, 0.14);
+  border-radius: 999px;
+  background: #fffefa;
+  color: #112a32;
+  box-shadow: 0 0.8rem 2rem rgba(17, 42, 50, 0.17);
+}
+
+.design-refresh .concierge-launcher:hover,
+.design-refresh .concierge-launcher:focus-visible {
+  border-color: #bfd553;
+  background: #173840;
+  color: #fffefa;
+}
+
+.design-refresh .concierge-launcher__mark {
+  border-color: #c4d27e;
+  background: #173840;
+  color: #e3f18a;
+}
+
+.design-refresh .concierge-dialog__header,
+.design-refresh .assistant-preview__header {
+  background: #173840;
+  color: #fffefa;
+}
+
+.design-refresh .concierge-dialog__header h2,
+.design-refresh .assistant-preview__header h3 {
+  color: #fffefa;
+}
+
+.design-refresh .assistant-preview__header p {
+  color: #d7e77b;
+}
+
+.design-refresh .concierge-eyebrow {
+  color: #d7e77b;
+}
+
+.design-refresh .concierge-suggestions button,
+.design-refresh .concierge-feedback button,
+.design-refresh .assistant-preview__action,
+.design-refresh .assistant-preview__actions a {
+  border-radius: 999px;
+}
+
+.design-refresh
+  :is(
+    .planned-page__visual,
+    .location-overview__map,
+    .location-map,
+    .plan-preview figure,
+    .assistant-preview__map
+  ) {
+  overflow: hidden;
+  border: 1px solid rgba(23, 56, 64, 0.12);
+  border-radius: 1.5rem;
+  background-color: #e6ece5;
+}
+
+.design-refresh .planned-page__visual span,
+.design-refresh .location-map figcaption {
+  border-radius: 0.6rem;
+  background: #173840;
+}
+
+.design-refresh .accessibility-page__header,
+.design-refresh .system-state__content {
+  max-width: 54rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid rgba(23, 56, 64, 0.1);
+  border-radius: 1.5rem;
+  background: #fffefa;
+  box-shadow: 0 1rem 3rem rgba(17, 42, 50, 0.06);
+}
+
+.design-refresh .system-state__content h1 {
+  font-size: clamp(2.7rem, 6vw, 4.8rem);
+}
+
+.design-refresh .state-loader {
+  border-top-color: #62772a;
+}
+
+/* Keep every redesigned light and dark surface legible after the palette shift. */
+.design-refresh .eyebrow {
+  color: #4c6220;
+}
+
+.design-refresh .site-footer :is(h2, h3, strong) {
+  color: #f5f7f1;
+}
+
+.design-refresh .site-footer .brand-mark__name small {
+  color: #c5d4cf;
+}
+
+.design-refresh
+  :is(
+    .landscape-story__copy,
+    .community-security,
+    .amenities-next,
+    .gallery-next,
+    .location-next,
+    .master-plan-next,
+    .villa-detail__enquiry
+  )
+  :is(h1, h2, h3, h4, p, span, small, strong, dt, dd, em) {
+  color: #f5f7f1;
+}
+
+.design-refresh
+  :is(
+    .landscape-story__copy,
+    .community-security,
+    .amenities-next,
+    .gallery-next,
+    .location-next,
+    .master-plan-next,
+    .villa-detail__enquiry
+  )
+  .eyebrow {
+  color: #e3f18a;
+}
+
+.design-refresh .community-security__note {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f7f1;
+}
+
+.design-refresh .contact-action-card--feature {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: #173840;
+  color: #f5f7f1;
+}
+
+.design-refresh .contact-action-card--feature :is(h3, p, strong, small, span) {
+  color: #f5f7f1;
+}
+
+.design-refresh .contact-action-card--feature .contact-action-card__number,
+.design-refresh .contact-action-card--feature .contact-action-card__label {
+  color: #e3f18a;
+}
+
+.design-refresh .contact-assurance__grid > div > p {
+  color: #53666a;
+}
+
+/* Route-specific sections inherit a few legacy dark-surface declarations. */
+.design-refresh .site-header .brand-mark__name small {
+  color: #405a60 !important;
+}
+
+.design-refresh .community-hero__copy > .eyebrow {
+  color: #4c6220 !important;
+}
+
+.design-refresh .community-security .community-security__note {
+  background: #fffefa !important;
+  color: #173840 !important;
+}
+
+.design-refresh .community-security .community-security__note p {
+  color: #405a60 !important;
+}
+
+.design-refresh #plan-detail > h2,
+.design-refresh #limitations-title {
+  color: #fffefa !important;
+}
+
+.design-refresh .nearest .nearest__header .eyebrow,
+.design-refresh .nearest .nearest__grid article > p,
+.design-refresh .nearest .nearest__grid article > span {
+  color: #405a60 !important;
+}
+
+.design-refresh article.contact-action-card.contact-action-card--feature {
+  background: #fffefa !important;
+  color: #112a32 !important;
+}
+
+.design-refresh
+  article.contact-action-card.contact-action-card--feature
+  :is(h3, p, strong, small, span, a) {
+  color: #405a60 !important;
+}
+
+.design-refresh
+  article.contact-action-card.contact-action-card--feature
+  :is(.contact-action-card__number, .contact-action-card__label) {
+  color: #4c6220 !important;
+}
+
+.design-refresh .contact-assurance .contact-assurance__grid > div > span {
+  color: #405a60 !important;
+}
+
+@media (max-width: 70rem) {
+  .design-refresh .desktop-navigation {
+    display: none;
+  }
+
+  .design-refresh .site-header__inner {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .design-refresh .mobile-navigation {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .design-refresh {
+    --header-height: 4.25rem;
+  }
+
+  .design-refresh .shell,
+  .design-refresh .page-shell {
+    width: min(calc(100% - 2rem), 84rem);
+  }
+
+  .design-refresh .site-header__inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .design-refresh .brand-mark__name,
+  .design-refresh .visit-link {
+    display: none;
+  }
+
+  .design-refresh
+    :is(
+      .home-hero__content,
+      .hero__content,
+      .community-hero__copy,
+      .amenities-hero__copy,
+      .gallery-hero__copy,
+      .location-hero__copy,
+      .master-plan-hero__copy,
+      .contact-hero__content,
+      .villas-hero__content,
+      .portfolio-hero__content
+    ) {
+    width: calc(100% - 2rem);
+    margin: calc(var(--notice-height) + var(--header-height) + 2rem) 1rem
+      4.25rem;
+    padding: 1.65rem;
+    border-radius: 1.2rem;
+  }
+
+  .design-refresh
+    :is(
+      .home-hero,
+      .hero,
+      .community-hero,
+      .amenities-hero,
+      .gallery-hero,
+      .location-hero,
+      .master-plan-hero,
+      .contact-hero,
+      .villas-hero,
+      .portfolio-hero
+    ) {
+    min-height: max(47rem, 100svh);
+  }
+
+  .design-refresh h1 {
+    font-size: clamp(2.8rem, 12.6vw, 4.2rem);
+  }
+
+  .design-refresh h2 {
+    font-size: clamp(2.3rem, 10vw, 3.4rem);
+  }
+
+  .design-refresh .home-hero h1 {
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+
+  .design-refresh .home-hero__content {
+    padding-block: 1.65rem;
+  }
+
+  .design-refresh .home-hero__actions {
+    align-items: flex-start;
+  }
+
+  .design-refresh .home-hero__stat {
+    min-height: 3rem;
+  }
+
+  .design-refresh .section-next {
+    left: 1rem;
+    bottom: 0.65rem;
+    font-size: 0.57rem;
+  }
+
+  .design-refresh
+    :is(
+      .vision-section,
+      .residences-section,
+      .location-section,
+      .guide-section,
+      .community-intro,
+      .landscape-story,
+      .shared-life,
+      .community-security,
+      .amenities-intro,
+      .amenity-list,
+      .amenity-visuals,
+      .amenity-plan,
+      .gallery-intro,
+      .gallery-collection,
+      .gallery-pending,
+      .location-overview,
+      .nearest,
+      .landmarks,
+      .location-confirmation,
+      .master-plan-intro,
+      .interactive-plan,
+      .plan-confirmation,
+      .villas-catalogue,
+      .plan-preview,
+      .portfolio-overview,
+      .portfolio-demo-note,
+      .contact-introduction,
+      .contact-actions,
+      .contact-form-section,
+      .contact-assurance,
+      .accessibility-page,
+      .planned-page
+    ) {
+    padding-block: 3.75rem;
+  }
+
+  .design-refresh
+    :is(
+      .home-heading,
+      .amenity-list__header,
+      .gallery-collection__header,
+      .nearest__header,
+      .landmarks__header,
+      .interactive-plan__header,
+      .villas-catalogue__heading,
+      .contact-actions__heading
+    ) {
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .design-refresh
+    :is(
+      .home-metrics,
+      .metrics,
+      .amenities-intro dl,
+      .gallery-intro dl,
+      .master-plan-intro dl
+    ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .design-refresh .home-metrics div,
+  .design-refresh .metrics div {
+    grid-template-columns: 1fr;
+  }
+
+  .design-refresh
+    :is(
+      .residence-card,
+      .principle-card,
+      .amenity-card,
+      .gallery-card,
+      .landmark-card,
+      .portfolio-highlight,
+      .contact-action-card,
+      .accessibility-page__grid section
+    ) {
+    border-radius: 1rem;
+  }
+
+  .design-refresh :is(.site-footer__lead, .site-footer__body) {
+    gap: 1.75rem;
+  }
+
+  .design-refresh .site-footer__body nav {
+    gap: 0.8rem 1rem;
+  }
+
+  .design-refresh .concierge-dialog {
+    border-radius: 1.15rem 1.15rem 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .design-refresh *,
+  .design-refresh *::before,
+  .design-refresh *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

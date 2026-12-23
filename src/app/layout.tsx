@@ -14,6 +14,7 @@ import {
 } from "@/lib/seo";
 
 import "./globals.css";
+import "./design-refresh.css";
 import "../components/assistant/concierge-chat.css";
 
 export const metadata: Metadata = {
@@ -49,7 +50,7 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>
+      <body className="design-refresh">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
