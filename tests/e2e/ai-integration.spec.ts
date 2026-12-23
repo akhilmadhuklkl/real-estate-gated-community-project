@@ -2,20 +2,20 @@ import { expect, test, type Page, type Route } from "@playwright/test";
 
 const citation = {
   evidenceId: "chk-integration-source",
-  sourceId: "KS-001",
-  documentId: "document-glitz-brochure",
-  sourceTitle: "Official Glitz Pride development brochure",
+  sourceId: "portfolio-case-study",
+  documentId: "document-thalivoryn-concept",
+  sourceTitle: "Thalivoryn Grove portfolio case study",
   locator: {
-    label: "Brochure page 8",
-    pageStart: 8,
-    pageEnd: 8,
-    sectionPath: ["Location"],
+    label: "Concept overview",
+    pageStart: null,
+    pageEnd: null,
+    sectionPath: ["Portfolio concept"],
   },
-  effectiveDate: "2018-12-27",
+  effectiveDate: "2026-11-01",
   reviewedAt: "2026-10-20T00:00:00.000Z",
   validUntil: "2027-01-08T00:00:00.000Z",
-  qualification: "Brochure information requiring current confirmation.",
-  href: "/reference/glitz-pride/brochure.pdf",
+  qualification: "Fictional portfolio information for interface demonstration.",
+  href: "/portfolio",
   confidence: {
     level: "high",
     score: 0.84,
@@ -44,7 +44,7 @@ const baseAnswer = {
 async function openGuide(page: Page) {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Glitz Pride property guide" })
+    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
     .click();
   await expect(
     page.getByRole("dialog", { name: "Property guide" }),
@@ -76,45 +76,42 @@ test("carries governed context from chat to citations and visual details", async
     await fulfill(route, {
       ...baseAnswer,
       answer: followUp
-        ? "The approved brochure can be opened at page 8."
-        : "The brochure locates Glitz Pride at Puzhakkal in Thrissur.",
+        ? "The portfolio case study explains this fictional concept."
+        : "Thalivoryn Grove is a fictional portfolio concept with no real-world address.",
       preview: followUp
         ? {
             id: "preview-document-integration",
             evidenceIds: [citation.evidenceId],
             kind: "document",
             component: "document-link",
-            title: "Official Glitz Pride development brochure",
-            href: "/reference/glitz-pride/brochure.pdf",
-            page: 8,
-            downloadName: "Glitz-Pride-Brochure.pdf",
+            title: "Thalivoryn Grove portfolio case study",
+            href: "/portfolio",
+            page: null,
           }
         : {
             id: "preview-map-integration",
             evidenceIds: [citation.evidenceId],
             kind: "map",
             component: "landmark-map",
-            address: "Puzhakkal, Thrissur, Kerala",
+            address: "Fictional portfolio location, South India",
             landmarks: [
               {
-                id: "landmark-amala",
-                name: "Amala Medical College",
-                distanceKm: 4.1,
-                category: "Healthcare",
+                id: "landmark-neighbourhood-school",
+                name: "Neighbourhood school",
+                distanceKm: 2.5,
+                category: "Education",
               },
             ],
-            directionsUrl:
-              "https://www.google.com/maps/search/?api=1&query=Puzhakkal%20Thrissur",
             href: "/location",
           },
     });
   });
 
   await openGuide(page);
-  await ask(page, "Where is Glitz Pride located?");
+  await ask(page, "Where is Thalivoryn Grove located?");
   await expect(
     page.getByText(
-      "The brochure locates Glitz Pride at Puzhakkal in Thrissur.",
+      "Thalivoryn Grove is a fictional portfolio concept with no real-world address.",
     ),
   ).toBeVisible();
   await page
@@ -125,17 +122,17 @@ test("carries governed context from chat to citations and visual details", async
     });
   await expect(
     page.getByRole("link", {
-      name: "Official Glitz Pride development brochure",
+      name: "Thalivoryn Grove portfolio case study",
     }),
   ).toBeVisible();
-  await expect(page.getByText("Brochure page 8")).toBeVisible();
+  await expect(page.getByText("Concept overview")).toBeVisible();
   await expect(
     page.getByRole("region", { name: "Location details" }),
   ).toBeVisible();
   await expect(
     page
       .getByRole("region", { name: "Location details" })
-      .getByText("Amala Medical College"),
+      .getByText("Neighbourhood school"),
   ).toBeVisible();
 
   const backToConversation = page.getByRole("button", {
@@ -143,22 +140,22 @@ test("carries governed context from chat to citations and visual details", async
   });
   if (await backToConversation.isVisible()) await backToConversation.click();
 
-  await ask(page, "Open the brochure source.");
+  await ask(page, "Open the portfolio case study.");
   await expect(
     page.getByRole("region", { name: "Project document" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /Open brochure/ }),
-  ).toHaveAttribute("href", "/reference/glitz-pride/brochure.pdf#page=8");
+    page.getByRole("link", { name: /Open case study/ }),
+  ).toHaveAttribute("href", "/portfolio");
   expect(requests).toHaveLength(2);
   expect(requests[1]).toMatchObject({
     sessionId: "integration-session",
     language: "en",
     history: [
-      { role: "user", text: "Where is Glitz Pride located?" },
+      { role: "user", text: "Where is Thalivoryn Grove located?" },
       {
         role: "assistant",
-        text: "The brochure locates Glitz Pride at Puzhakkal in Thrissur.",
+        text: "Thalivoryn Grove is a fictional portfolio concept with no real-world address.",
       },
     ],
   });
@@ -171,7 +168,7 @@ test("shows an explainable recommendation without implying availability", async 
     await fulfill(route, {
       ...baseAnswer,
       answer:
-        "The brochure plan matches the requested area. Current availability and price are not confirmed.",
+        "The Courtyard Villa is a fictional portfolio example. Current availability and price are not applicable.",
       preview: {
         id: "preview-recommendation-integration",
         evidenceIds: [citation.evidenceId],
@@ -181,9 +178,9 @@ test("shows an explainable recommendation without implying availability", async 
         recommendation: {
           status: "single-approved-option",
           villa: {
-            id: "villa-brochure-plan-01",
-            name: "Brochure villa plan",
-            totalAreaSqFt: 2180,
+            id: "villa-courtyard-01",
+            name: "The Courtyard Villa",
+            totalAreaSqFt: 2800,
             levels: 2,
             floorAreas: [],
             bedrooms: 4,
@@ -191,9 +188,9 @@ test("shows an explainable recommendation without implying availability", async 
             availability: "unknown",
             approvalState: "illustrative",
             publicationNote:
-              "Illustrative brochure information requiring confirmation.",
-            image: "/media/glitz-pride/villa.jpg",
-            imageAlt: "Contemporary Glitz Pride villa",
+              "Fictional portfolio information for interface demonstration.",
+            image: "/media/thalivoryn-grove/villa.png",
+            imageAlt: "Contemporary Thalivoryn Grove villa",
           },
           criteria: [
             {
@@ -201,12 +198,12 @@ test("shows an explainable recommendation without implying availability", async 
               label: "Minimum area",
               requested: "2,000 sq ft or more",
               outcome: "match",
-              explanation: "The approved total plan is 2,180 sq ft.",
+              explanation: "The fictional example is 2,800 sq ft.",
             },
           ],
           limitations: [
-            "The approved catalogue contains one illustrative villa plan.",
-            "Catalogue presence does not confirm price or availability.",
+            "The portfolio includes one fictional villa concept.",
+            "This concept has no real price or availability.",
           ],
           clarification: null,
         },
@@ -222,21 +219,21 @@ test("shows an explainable recommendation without implying availability", async 
   await expect(recommendation).toBeVisible();
   await expect(recommendation.getByText("An explained match")).toBeVisible();
   await expect(
-    recommendation.getByText("The approved total plan is 2,180 sq ft."),
+    recommendation.getByText("The fictional example is 2,800 sq ft."),
   ).toBeVisible();
   await expect(
-    page.getByText(/Current availability and price are not confirmed/),
+    page.getByText(/Current availability and price are not applicable/),
   ).toBeVisible();
 });
 
-test("renders only the approved contact route and keeps sending under user control", async ({
+test("shows no real contact destination in portfolio mode", async ({
   page,
 }) => {
   await page.route("**/api/assistant", async (route) => {
     await fulfill(route, {
       ...baseAnswer,
       answer:
-        "The approved WhatsApp enquiry route is available for your review.",
+        "This fictional portfolio has no real sales contact destination configured.",
       preview: {
         id: "preview-contact-integration",
         evidenceIds: [citation.evidenceId],
@@ -245,36 +242,9 @@ test("renders only the approved contact route and keeps sending under user contr
         href: "/contact",
         directory: {
           directoryNotice:
-            "Only professional contact details with recorded publication consent appear here. Unconfirmed details stay hidden.",
-          unavailableChannels: ["call", "email"],
-          cards: [
-            {
-              id: "contact-project-enquiries-whatsapp",
-              displayName: "Glitz Pride project enquiries",
-              personName: null,
-              photo: null,
-              role: "Project enquiry coordinator",
-              languages: ["Not confirmed"],
-              workingHours: "Not confirmed",
-              responseTime: "Not confirmed",
-              channels: [
-                {
-                  type: "whatsapp",
-                  label: "Review WhatsApp message",
-                  href: "https://wa.me/919895468235",
-                },
-              ],
-              source: {
-                id: "KS-004",
-                approvalId: "APR-004",
-                label: "Owner-approved WhatsApp destination",
-                reviewedOn: "2026-10-11",
-              },
-              limitations: [
-                "The message remains under your control and is not sent automatically.",
-              ],
-            },
-          ],
+            "This fictional portfolio has no configured contact destinations.",
+          unavailableChannels: ["call", "email", "whatsapp"],
+          cards: [],
         },
       },
     });
@@ -286,17 +256,11 @@ test("renders only the approved contact route and keeps sending under user contr
     name: "Contact reference cards",
   });
   await expect(
-    contacts.getByText("Glitz Pride project enquiries"),
-  ).toBeVisible();
-  await expect(
     contacts.getByText(
-      "No approved call or email contact card is available yet.",
+      "No approved call or email or whatsapp contact card is available yet.",
     ),
   ).toBeVisible();
-  await expect(
-    contacts.getByRole("link", { name: /Review WhatsApp message/ }),
-  ).toHaveAttribute("href", "https://wa.me/919895468235");
-  await expect(contacts.getByText(/not sent automatically/)).toBeVisible();
+  await expect(contacts.getByRole("link", { name: /WhatsApp/ })).toHaveCount(0);
 });
 
 test("keeps the human handoff editable and transfers only the reviewed draft", async ({
@@ -316,7 +280,7 @@ test("keeps the human handoff editable and transfers only the reviewed draft", a
         qualification: {
           draft: {
             intent: "site-visit",
-            villaInterest: "Brochure villa plan",
+            villaInterest: "The Courtyard Villa",
             message: "Please arrange a site visit on 2026-11-12 morning.",
             preferredDate: "2026-11-12",
             timeWindow: "morning",
@@ -339,7 +303,7 @@ test("keeps the human handoff editable and transfers only the reviewed draft", a
   ).toBeVisible();
   await summary
     .getByLabel("Relevant context")
-    .fill("Morning visit for the brochure plan.");
+    .fill("Morning visit for the Courtyard Villa concept.");
   await summary.getByRole("link", { name: /Continue to enquiry form/ }).click();
   await expect(page).toHaveURL(/\/contact#schedule-visit$/);
   await expect(page.getByLabel("Plan a site visit")).toBeChecked();
@@ -347,7 +311,7 @@ test("keeps the human handoff editable and transfers only the reviewed draft", a
     "2026-11-12",
   );
   await expect(page.locator("#message")).toHaveValue(
-    "Morning visit for the brochure plan.",
+    "Morning visit for the Courtyard Villa concept.",
   );
 });
 
@@ -360,16 +324,16 @@ test("sends the selected approved language and displays the localized answer", a
     await fulfill(route, {
       ...baseAnswer,
       answer:
-        "Glitz Pride ബ്രോഷറിൽ ക്ലബ് ഹൗസും കുട്ടികളുടെ കളിസ്ഥലവും നൽകിയിട്ടുണ്ട്.",
+        "Thalivoryn Grove ഒരു സാങ്കൽപ്പിക പോർട്ട്ഫോളിയോ ആശയമാണ്. ഇവിടെ നൽകിയ സൗകര്യങ്ങൾ ഉദാഹരണ വിവരങ്ങളാണ്.",
       preview: null,
     });
   });
 
   await openGuide(page);
   await page.getByLabel("Language").selectOption("ml");
-  await ask(page, "ഗ്ലിറ്റ്സ് പ്രൈഡിലെ സൗകര്യങ്ങൾ ഏതൊക്കെയാണ്?");
+  await ask(page, "Thalivoryn Grove-യിലെ സൗകര്യങ്ങൾ ഏതൊക്കെയാണ്?");
   await expect(
-    page.getByText(/ക്ലബ് ഹൗസും കുട്ടികളുടെ കളിസ്ഥലവും/),
+    page.getByText(/സാങ്കൽപ്പിക പോർട്ട്ഫോളിയോ ആശയമാണ്/),
   ).toBeVisible();
   expect(requestBody).toMatchObject({ language: "ml" });
 });

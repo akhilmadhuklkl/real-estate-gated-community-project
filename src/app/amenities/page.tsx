@@ -10,9 +10,9 @@ import "./amenities.css";
 export const metadata = createPageMetadata({
   title: "Amenities",
   description:
-    "Explore the shared spaces listed in the official Glitz Pride development brochure.",
+    "Explore fictional shared-space concepts created for the Thalivoryn Grove portfolio application.",
   path: "/amenities",
-  image: "/media/glitz-pride/greenery.jpg",
+  image: "/media/thalivoryn-grove/community.png",
 });
 
 export default function AmenitiesPage() {
@@ -20,8 +20,8 @@ export default function AmenitiesPage() {
     <main className="amenities-page">
       <section className="amenities-hero" aria-labelledby="amenities-title">
         <Image
-          src="/media/glitz-pride/greenery.jpg"
-          alt="Green landscaping shown in the official development brochure"
+          src="/media/thalivoryn-grove/community.png"
+          alt="Original fictional community landscape concept artwork"
           fill
           priority
           sizes="100vw"
@@ -33,8 +33,8 @@ export default function AmenitiesPage() {
             Room for the rituals <em>that make a community.</em>
           </h1>
           <p>
-            Seven shared amenities are named in the official brochure. This
-            experience shows those references while keeping their scope,
+            Six shared amenities are named in the fictional portfolio concept.
+            This experience shows those references while keeping their scope,
             location and delivery state transparent.
           </p>
           <ActionLink href="#amenity-list" inverse>
@@ -56,14 +56,13 @@ export default function AmenitiesPage() {
           </div>
           <div>
             <p>
-              The brochure brings nature, recreation, arrival and security
-              together as one community story. The final facility mix and
-              operating details must be confirmed before relying on them.
+              The fictional concept groups landscape, recreation, arrival, and
+              safety themes to demonstrate community discovery.
             </p>
             <dl>
               <div>
                 <dt>{amenities.length}</dt>
-                <dd>brochure-listed amenities</dd>
+                <dd>fictional concept amenities</dd>
               </div>
               <div>
                 <dt>6</dt>
@@ -92,8 +91,8 @@ export default function AmenitiesPage() {
               </h2>
             </div>
             <p>
-              Each item below is a brochure reference, not a verified statement
-              that the facility is delivered or available for use.
+              Each item is illustrative sample content and does not describe a
+              real or delivered facility.
             </p>
           </header>
           <ol className="amenity-list__grid">
@@ -122,11 +121,14 @@ export default function AmenitiesPage() {
 
       <section
         className="amenity-visuals"
-        aria-label="Brochure amenity context"
+        aria-label="Original fictional amenity concept artwork"
       >
         <PageShell className="amenity-visuals__grid">
           {amenityImages.map((image, index) => (
-            <figure key={image.src} data-wide={index === 0 || undefined}>
+            <figure
+              key={`${image.src}-${index}`}
+              data-wide={index === 0 || undefined}
+            >
               <Image
                 src={image.src}
                 alt={image.alt}
@@ -137,7 +139,9 @@ export default function AmenitiesPage() {
                     : "(max-width: 800px) 100vw, 31vw"
                 }
               />
-              <figcaption>{image.label} · Official brochure visual</figcaption>
+              <figcaption>
+                {image.label} · Original portfolio concept visual
+              </figcaption>
             </figure>
           ))}
         </PageShell>
@@ -151,9 +155,8 @@ export default function AmenitiesPage() {
           </div>
           <div>
             <p>
-              Amenity positions shown in brochure imagery are illustrative.
-              Confirm the approved master plan, access arrangements, capacity,
-              operating rules and completion status with the property owner.
+              Amenity positions in the artwork are illustrative. This concept is
+              not a surveyed or approved master plan.
             </p>
             <ActionLink href="/contact#schedule-visit">
               Discuss the amenity plan

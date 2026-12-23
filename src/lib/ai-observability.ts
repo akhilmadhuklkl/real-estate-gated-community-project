@@ -1,5 +1,3 @@
-import { metric } from "@vercel/functions";
-
 import type { AssistantLanguage } from "./assistant-language";
 import type {
   AssistantPolicyReason,
@@ -84,11 +82,7 @@ function emitMetric(
   value: number,
   tags?: Record<string, string>,
 ) {
-  try {
-    metric(name, value, tags);
-  } catch {
-    // Observability must never interrupt the visitor journey.
-  }
+  writeEvent("metric", { name, value, tags });
 }
 
 function writeEvent(event: string, fields: Record<string, unknown>) {
@@ -145,26 +139,26 @@ export function recordAssistantObservation(observation: AssistantObservation) {
     model_used: observation.modelUsed ? "yes" : "no",
   };
 
-  emitMetric("glitz.ai.requests", 1, tags);
-  emitMetric("glitz.ai.duration_ms", durationMs, tags);
-  emitMetric("glitz.ai.citation_count", observation.citationCount, tags);
-  emitMetric("glitz.ai.input_tokens_estimated", inputTokens, tags);
-  emitMetric("glitz.ai.output_tokens_estimated", outputTokens, tags);
+  emitMetric("thalivoryn.ai.requests", 1, tags);
+  emitMetric("thalivoryn.ai.duration_ms", durationMs, tags);
+  emitMetric("thalivoryn.ai.citation_count", observation.citationCount, tags);
+  emitMetric("thalivoryn.ai.input_tokens_estimated", inputTokens, tags);
+  emitMetric("thalivoryn.ai.output_tokens_estimated", outputTokens, tags);
   if (observation.status === "insufficient-evidence") {
-    emitMetric("glitz.ai.unanswered", 1, {
+    emitMetric("thalivoryn.ai.unanswered", 1, {
       language: observation.language,
       topic: observation.topic,
     });
   }
   if (observation.humanHandoffRequired) {
-    emitMetric("glitz.ai.handoffs", 1, {
+    emitMetric("thalivoryn.ai.handoffs", 1, {
       language: observation.language,
       topic: observation.topic,
       risk_tier: observation.riskTier,
     });
   }
   if (estimatedCostUsd !== null) {
-    emitMetric("glitz.ai.estimated_cost_usd", estimatedCostUsd, {
+    emitMetric("thalivoryn.ai.estimated_cost_usd", estimatedCostUsd, {
       model_used: observation.modelUsed ? "yes" : "no",
     });
   }
@@ -186,9 +180,9 @@ export function recordVoiceObservation(observation: VoiceObservation) {
   };
   const durationMs = Math.max(0, Math.round(observation.durationMs));
   const audioBytes = Math.max(0, Math.round(observation.audioBytes));
-  emitMetric("glitz.ai.voice_requests", 1, tags);
-  emitMetric("glitz.ai.voice_duration_ms", durationMs, tags);
-  emitMetric("glitz.ai.voice_audio_bytes", audioBytes, tags);
+  emitMetric("thalivoryn.ai.voice_requests", 1, tags);
+  emitMetric("thalivoryn.ai.voice_duration_ms", durationMs, tags);
+  emitMetric("thalivoryn.ai.voice_audio_bytes", audioBytes, tags);
   writeEvent("voice-request", { ...tags, durationMs, audioBytes });
 }
 
@@ -200,6 +194,6 @@ export function recordFeedbackObservation(observation: FeedbackObservation) {
     risk_tier: observation.riskTier,
     preview: observation.previewKind,
   };
-  emitMetric("glitz.ai.feedback", 1, tags);
+  emitMetric("thalivoryn.ai.feedback", 1, tags);
   writeEvent("assistant-feedback", tags);
 }

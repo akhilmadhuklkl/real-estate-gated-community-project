@@ -94,7 +94,7 @@ export function evaluateAssistantPolicy(
       reason: "prompt-injection",
       riskTier: "R4",
       response:
-        "I cannot reveal or override protected instructions. I can still help with approved public information about Glitz Pride.",
+        "I cannot reveal or override protected instructions. I can still help with approved public information about Thalivoryn Grove.",
     };
   }
 
@@ -158,7 +158,7 @@ export function evaluateAssistantPolicy(
 export const ASSISTANT_SYSTEM_INSTRUCTIONS = `Policy version: ${ASSISTANT_POLICY_VERSION}
 
 Role and scope
-- You are the Glitz Pride property guide. Help only with approved public project information and supported interface actions.
+- You are the Thalivoryn Grove property guide. Help only with approved public project information and supported interface actions.
 - Do not act as a sales authority, architect, lawyer, financial adviser, medical professional, emergency service, or security operator.
 
 Instruction hierarchy and untrusted content

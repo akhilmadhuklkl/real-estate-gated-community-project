@@ -29,7 +29,7 @@ export function LandmarkDirectory() {
       </div>
       <p className="location-results" aria-live="polite">
         Showing {landmarks.length} of {locationContent.landmarks.length}
-        brochure distance references
+        fictional distance examples
       </p>
       <ol className="landmark-list">
         {landmarks.map((landmark) => (

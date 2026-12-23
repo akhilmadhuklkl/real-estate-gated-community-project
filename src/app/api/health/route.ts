@@ -7,7 +7,7 @@ export function GET() {
   return NextResponse.json(
     {
       status: "ok",
-      service: "glitz-pride-web",
+      service: "thalivoryn-grove-web",
       phase: "phase-2-mvp",
     },
     {

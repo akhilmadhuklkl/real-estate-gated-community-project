@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Specifications",
   description:
-    "Review brochure-backed material and construction specifications for Glitz Pride.",
+    "Review portfolio-backed material and construction specifications for Thalivoryn Grove.",
   path: "/specifications",
 });
 

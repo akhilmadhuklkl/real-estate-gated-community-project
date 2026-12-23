@@ -21,7 +21,7 @@ function PreviewImage({ src, alt }: { src: string; alt: string }) {
         role="img"
         aria-label={alt}
       >
-        <span aria-hidden="true">GP</span>
+        <span aria-hidden="true">TG</span>
         <p>Visual temporarily unavailable</p>
       </div>
     );
@@ -172,7 +172,7 @@ function EnquirySummaryPanel({
             }
           >
             <option value="">No specific villa selected</option>
-            <option value="Brochure villa plan">Brochure villa plan</option>
+            <option value="The Courtyard Villa">The Courtyard Villa</option>
           </select>
         </label>
         {draft.intent === "site-visit" ? (
@@ -362,7 +362,7 @@ export function DynamicPreviewPanel({
             className="assistant-preview__map"
             aria-label="Illustrative landmark distance diagram"
           >
-            <span className="assistant-preview__map-home">GP</span>
+            <span className="assistant-preview__map-home">TG</span>
             {preview.landmarks.map((landmark, index) => (
               <span
                 key={landmark.id}
@@ -446,7 +446,7 @@ export function DynamicPreviewPanel({
                   className="assistant-preview__contact-avatar"
                   aria-hidden="true"
                 >
-                  GP
+                  TG
                 </div>
                 <div>
                   <span>Department contact</span>
@@ -509,15 +509,15 @@ export function DynamicPreviewPanel({
           className="assistant-preview__content assistant-preview__document"
           aria-label="Project document"
         >
-          <PanelHeader eyebrow="Official reference" title={preview.title} />
+          <PanelHeader eyebrow="Portfolio reference" title={preview.title} />
           <div className="assistant-preview__document-mark" aria-hidden="true">
             <span>PDF</span>
-            <strong>GP</strong>
+            <strong>TG</strong>
           </div>
           <p>
             {preview.page
               ? `Open the source at page ${preview.page}.`
-              : "Read the approved project brochure."}
+              : "Read the portfolio case study."}
           </p>
           <a
             className="assistant-preview__action"
@@ -525,7 +525,7 @@ export function DynamicPreviewPanel({
             target="_blank"
             rel="noreferrer"
           >
-            Open brochure <span aria-hidden="true">→</span>
+            Open case study <span aria-hidden="true">→</span>
           </a>
         </section>
       );

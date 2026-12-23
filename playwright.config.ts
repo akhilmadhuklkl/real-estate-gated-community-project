@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const localBaseUrl = "http://127.0.0.1:3000";
+const localBaseUrl = process.env.TEST_SERVER_URL ?? "http://127.0.0.1:3001";
 const baseURL = process.env.BASE_URL ?? localBaseUrl;
 
 export default defineConfig({
@@ -17,9 +17,10 @@ export default defineConfig({
   webServer: process.env.BASE_URL
     ? undefined
     : {
-        command: "pnpm dev",
+        command: `node ./node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port ${new URL(localBaseUrl).port}`,
         url: localBaseUrl,
-        reuseExistingServer: !process.env.CI,
+        reuseExistingServer: false,
+        env: { NEXT_DIST_DIR: ".next-e2e" },
       },
   projects: [
     { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },

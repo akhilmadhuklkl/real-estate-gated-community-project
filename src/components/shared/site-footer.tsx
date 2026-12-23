@@ -8,11 +8,11 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer__lead shell">
         <div>
-          <p className="eyebrow">Continue the conversation</p>
-          <h2>A considered home deserves a considered visit.</h2>
+          <p className="eyebrow">Explore the product</p>
+          <h2>A complete AI-enabled property experience.</h2>
         </div>
         <Link className="footer-visit" href="/contact#schedule-visit">
-          Schedule a visit <span aria-hidden="true">→</span>
+          View the case study <span aria-hidden="true">→</span>
         </Link>
       </div>
       <div className="site-footer__body shell">
@@ -25,21 +25,17 @@ export function SiteFooter() {
           ))}
         </nav>
         <div className="site-footer__document">
-          <p>Official reference document</p>
-          <a
-            href="/reference/glitz-pride/brochure.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            View brochure <span aria-hidden="true">↗</span>
-          </a>
+          <p>Portfolio documentation</p>
+          <Link href="/portfolio">
+            View case study <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
       <div className="site-footer__legal shell">
         <p>
-          Confirm current project details directly before making a decision.
+          Fictional demonstration product · no properties are offered for sale.
         </p>
-        <p>© {new Date().getFullYear()} Glitz Pride</p>
+        <p>© {new Date().getFullYear()} Thalivoryn Grove</p>
       </div>
     </footer>
   );

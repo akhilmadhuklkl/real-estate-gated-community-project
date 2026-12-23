@@ -38,17 +38,12 @@ describe("human handoff routing", () => {
     expect(classifyHandoffRoute("Reschedule my site visit")).toBe("support");
   });
 
-  it("creates only a neutral route-specific approved WhatsApp draft", () => {
+  it("keeps handoff drafts local without an approved external destination", () => {
     const result = routeHumanHandoff(
       "Call me on +91 98888 77777 about price and my private notes",
     );
     expect(result.route).toBe("sales");
-    expect(result.whatsappHref).toContain("wa.me/919000000000");
-    expect(decodeURIComponent(result.whatsappHref ?? "")).toContain(
-      "Glitz Pride sales enquiry",
-    );
-    expect(result.whatsappHref).not.toContain("98888");
-    expect(result.whatsappHref).not.toContain("private");
+    expect(result.whatsappHref).toBeNull();
     expect(result.workingHours).toBe("Not confirmed");
     expect(result.serviceLevel).toBe("Not confirmed");
   });

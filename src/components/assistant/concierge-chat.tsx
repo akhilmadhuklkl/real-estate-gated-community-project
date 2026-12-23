@@ -31,13 +31,13 @@ type VoiceState =
 const suggestions = [
   "What villa configurations are available?",
   "Which amenities are planned for residents?",
-  "How well connected is Glitz Pride?",
+  "How well connected is Thalivoryn Grove?",
 ];
 
 const greeting: ChatMessage = {
   id: "welcome",
   role: "assistant",
-  text: "Welcome to Glitz Pride. Ask me about villas, amenities, location, or the community experience.",
+  text: "Welcome to Thalivoryn Grove. Ask me about villas, amenities, location, or the community experience.",
 };
 
 function messageId() {
@@ -449,17 +449,17 @@ export function ConciergeChat() {
         ref={launcherRef}
         className="concierge-launcher"
         type="button"
-        aria-label="Open Glitz Pride property guide"
+        aria-label="Open Thalivoryn Grove property guide"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="concierge-dialog"
         onClick={() => setOpen(true)}
       >
         <span className="concierge-launcher__mark" aria-hidden="true">
-          GP
+          TG
         </span>
         <span className="concierge-launcher__label">
-          <strong>Ask Glitz</strong>
+          <strong>Ask Thalivoryn</strong>
           <small>Property guide</small>
         </span>
       </button>
@@ -488,7 +488,7 @@ export function ConciergeChat() {
           >
             <header className="concierge-dialog__header">
               <div>
-                <p className="concierge-eyebrow">Glitz Pride</p>
+                <p className="concierge-eyebrow">Thalivoryn Grove</p>
                 <h2 id="concierge-title">Property guide</h2>
                 <p>Answers grounded in approved project information.</p>
               </div>

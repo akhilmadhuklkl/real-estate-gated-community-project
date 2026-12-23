@@ -5,7 +5,7 @@ const publicRoutes = [
   "/",
   "/community",
   "/villas",
-  "/villas/villa-brochure-plan-01",
+  "/villas/villa-courtyard-01",
   "/amenities",
   "/master-plan",
   "/gallery",
@@ -126,7 +126,7 @@ test("keeps open menus and dialogs free of detectable violations", async ({
 
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Open Glitz Pride property guide" })
+    .getByRole("button", { name: "Open Thalivoryn Grove property guide" })
     .click();
   expect(
     (

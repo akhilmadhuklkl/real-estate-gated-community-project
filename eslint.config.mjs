@@ -7,7 +7,10 @@ export default defineConfig([
   ...nextTypeScript,
   globalIgnores([
     ".next/**",
+    ".next-*/**",
     "mockup-demo/**",
+    "archive/**",
+    ".github/modernize/**",
     "playwright-report/**",
     "test-results/**",
   ]),

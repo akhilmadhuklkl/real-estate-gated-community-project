@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+function isolatedTestAddress(isMobile: boolean) {
+  const suffix = Math.floor(Math.random() * 200) + 20;
+  return isMobile ? `198.51.100.${suffix}` : `203.0.113.${suffix}`;
+}
+
 test("reports a healthy non-cached release service", async ({ request }) => {
   const response = await request.get("/api/health");
 
@@ -7,12 +12,12 @@ test("reports a healthy non-cached release service", async ({ request }) => {
   expect(response.headers()["cache-control"]).toBe("no-store");
   await expect(response.json()).resolves.toEqual({
     status: "ok",
-    service: "glitz-pride-web",
-    phase: "phase-1-mvp",
+    service: "thalivoryn-grove-web",
+    phase: "phase-2-mvp",
   });
 });
 
-test("completes the villa discovery to visit-planning journey", async ({
+test("completes the villa discovery to portfolio case study journey", async ({
   page,
 }) => {
   await page.goto("/");
@@ -23,36 +28,34 @@ test("completes the villa discovery to visit-planning journey", async ({
   ).toBeVisible();
 
   await page.getByRole("link", { name: /View villa details/ }).click();
-  await expect(page).toHaveURL(/\/villas\/villa-brochure-plan-01$/);
+  await expect(page).toHaveURL(/\/villas\/villa-courtyard-01$/);
   await expect(
-    page.getByRole("heading", { level: 1, name: "Brochure villa plan" }),
+    page.getByRole("heading", { level: 1, name: "The Courtyard Villa" }),
   ).toBeVisible();
 
   await page
-    .getByRole("link", { name: "Request a private discussion" })
+    .getByRole("link", { name: "View the portfolio case study" })
     .click();
-  await expect(page).toHaveURL(/\/contact#schedule-visit$/);
-  await page.getByLabel("Plan a site visit").check();
-  await expect(page.getByLabel("Preferred visit date")).toBeVisible();
+  await expect(page).toHaveURL(/\/portfolio$/);
   await expect(
-    page.getByRole("button", { name: "Prepare visit request" }),
+    page.getByRole("heading", {
+      level: 1,
+      name: /A thoughtful way to explore/,
+    }),
   ).toBeVisible();
 });
 
-test("delivers the governed brochure as a real PDF download", async ({
-  page,
-  request,
-}) => {
-  const response = await request.get("/reference/glitz-pride/brochure.pdf");
-  expect(response.ok()).toBe(true);
-  expect(response.headers()["content-type"]).toContain("application/pdf");
-  expect((await response.body()).byteLength).toBeGreaterThan(1_000_000);
-
-  await page.goto("/contact#contact-actions-title");
-  const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("link", { name: /Download brochure/ }).click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("Glitz-Pride-Brochure.pdf");
+test("keeps the portfolio case study local to the app", async ({ page }) => {
+  await page.goto("/portfolio");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: /A thoughtful way to explore/,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Thalivoryn Grove is a fictional concept/),
+  ).toBeVisible();
 });
 
 test("recovers from an unknown route", async ({ page }) => {
@@ -95,16 +98,25 @@ test("keeps footer policy navigation connected", async ({ page }) => {
 
 test("rejects unreadable, cross-origin, and automated enquiry requests", async ({
   request,
-}) => {
+}, testInfo) => {
+  const testAddress = isolatedTestAddress(
+    testInfo.project.name.includes("mobile"),
+  );
   const unreadable = await request.post("/api/enquiries", {
     data: "not-json",
-    headers: { "content-type": "application/json" },
+    headers: {
+      "content-type": "application/json",
+      "x-real-ip": testAddress,
+    },
   });
   expect(unreadable.status()).toBe(400);
 
   const crossOrigin = await request.post("/api/enquiries", {
     data: {},
-    headers: { origin: "https://example.invalid" },
+    headers: {
+      origin: "https://example.invalid",
+      "x-real-ip": testAddress,
+    },
   });
   expect(crossOrigin.status()).toBe(403);
 
@@ -118,16 +130,24 @@ test("rejects unreadable, cross-origin, and automated enquiry requests", async (
       website: "",
       startedAt: Date.now(),
     },
+    headers: {
+      "x-real-ip": testInfo.project.name.includes("mobile")
+        ? "198.51.100.11"
+        : "198.51.100.10",
+    },
   });
   expect(automated.status()).toBe(422);
-  await expect(automated.json()).resolves.toEqual({
+  await expect(automated.json()).resolves.toMatchObject({
     message: "The request could not be accepted. Please try again.",
   });
 });
 
 test("accepts a valid preview enquiry without external delivery", async ({
   request,
-}) => {
+}, testInfo) => {
+  const testAddress = isolatedTestAddress(
+    testInfo.project.name.includes("mobile"),
+  );
   const response = await request.post("/api/enquiries", {
     data: {
       intent: "general-enquiry",
@@ -138,6 +158,9 @@ test("accepts a valid preview enquiry without external delivery", async ({
       website: "",
       startedAt: Date.now() - 5_000,
     },
+    headers: {
+      "x-real-ip": testAddress,
+    },
   });
   expect(response.status()).toBe(200);
   const body = (await response.json()) as {
@@ -145,5 +168,5 @@ test("accepts a valid preview enquiry without external delivery", async ({
     reference: string;
   };
   expect(body.deliveryState).toBe("preview-only");
-  expect(body.reference).toMatch(/^GP-\d{8}-[A-Z0-9]{8}$/);
+  expect(body.reference).toMatch(/^AG-\d{8}-[A-Z0-9]{8}$/);
 });

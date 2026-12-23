@@ -11,9 +11,9 @@ import "./gallery.css";
 export const metadata = createPageMetadata({
   title: "Gallery",
   description:
-    "Browse brochure-derived Glitz Pride architecture, landscape, community and floor-plan media with clear source notes.",
+    "Browse original fictional Thalivoryn Grove concept artwork created for the portfolio application.",
   path: "/gallery",
-  image: "/media/glitz-pride/villas.jpg",
+  image: "/media/thalivoryn-grove/hero.png",
 });
 
 export default function GalleryPage() {
@@ -21,8 +21,8 @@ export default function GalleryPage() {
     <main className="gallery-page">
       <section className="gallery-hero" aria-labelledby="gallery-title">
         <Image
-          src="/media/glitz-pride/villas.jpg"
-          alt="Brochure rendering of contemporary villas in a landscaped setting"
+          src="/media/thalivoryn-grove/hero.png"
+          alt="Original fictional Thalivoryn Grove community concept artwork"
           fill
           priority
           sizes="100vw"
@@ -34,9 +34,8 @@ export default function GalleryPage() {
             A closer look at <em>the life imagined here.</em>
           </h1>
           <p>
-            Explore {galleryItems.length} visuals drawn from the official
-            brochure. Every image is labelled by source and published as part of
-            the owner-approved, qualified Phase 1 presentation.
+            Explore original concept visuals created for this local portfolio
+            application.
           </p>
           <ActionLink href="#media-gallery" inverse>
             Browse the collection
@@ -54,10 +53,8 @@ export default function GalleryPage() {
           </div>
           <div>
             <p>
-              This gallery separates what is available from what is still
-              needed. Brochure visuals are not dated site photographs and should
-              not be read as evidence of construction progress, availability or
-              final delivery.
+              Every image is illustrative portfolio artwork. Nothing shown is a
+              dated site photograph or evidence of a real development.
             </p>
             <dl>
               <div>
@@ -70,7 +67,7 @@ export default function GalleryPage() {
               </div>
               <div>
                 <dt>Qualified</dt>
-                <dd>publication state</dd>
+                <dd>fictional demo content</dd>
               </div>
             </dl>
           </div>
@@ -101,7 +98,7 @@ export default function GalleryPage() {
         <PageShell>
           <header>
             <p className="eyebrow">What comes next</p>
-            <h2 id="pending-title">Collections awaiting approved material.</h2>
+            <h2 id="pending-title">More ideas for the experience.</h2>
           </header>
           <div className="gallery-pending__grid">
             {pendingCollections.map((collection, index) => (

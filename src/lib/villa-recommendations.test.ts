@@ -55,7 +55,7 @@ describe("deterministic villa recommendation", () => {
     );
     expect(result.status).toBe("single-approved-option");
     expect(result.criteria.map(({ outcome }) => outcome)).toEqual([
-      "unknown",
+      "match",
       "match",
     ]);
     expect(result.limitations.join(" ")).toMatch(/one villa plan/i);
@@ -70,7 +70,7 @@ describe("deterministic villa recommendation", () => {
     );
     expect(result.status).toBe("no-evidenced-match");
     expect(result.criteria.map(({ outcome }) => outcome)).toEqual([
-      "unknown",
+      "not-match",
       "not-match",
     ]);
   });

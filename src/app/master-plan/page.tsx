@@ -11,7 +11,7 @@ import "./master-plan.css";
 export const metadata = createPageMetadata({
   title: "Master plan",
   description:
-    "Explore an accessible, brochure-backed aerial reference for the Glitz Pride villa community.",
+    "Explore an accessible, portfolio-backed aerial reference for the Thalivoryn Grove villa community.",
   path: "/master-plan",
 });
 
@@ -21,8 +21,8 @@ export default function MasterPlanPage() {
       <section className="master-plan-hero" aria-labelledby="master-plan-title">
         <div className="master-plan-hero__image">
           <Image
-            src="/media/glitz-pride/hero-villa.png"
-            alt="Aerial brochure rendering of the villa community"
+            src="/media/thalivoryn-grove/hero.png"
+            alt="Original concept artwork showing the fictional villa community"
             fill
             priority
             sizes="100vw"
@@ -35,8 +35,8 @@ export default function MasterPlanPage() {
             A place designed <em>to feel connected.</em>
           </h1>
           <p>
-            Explore the official brochure aerial through accessible reference
-            points for residences, landscape, arrival and shared life.
+            Explore the fictional portfolio concept aerial through accessible
+            reference points for residences, landscape, arrival and shared life.
           </p>
           <ActionLink href="#interactive-plan" inverse>
             Explore the plan
@@ -54,10 +54,9 @@ export default function MasterPlanPage() {
           </div>
           <div>
             <p>
-              The aerial provides a useful visual orientation, but it is not a
-              surveyed or approved master-plan drawing. Reference points are
-              approximate and should not be used to determine plot boundaries,
-              ownership, dimensions, availability or legal access.
+              The aerial is original portfolio artwork rather than a surveyed
+              plan. Its reference points are illustrative and do not represent
+              real plots, boundaries, ownership, availability or legal access.
             </p>
             <dl>
               <div>
@@ -104,16 +103,15 @@ export default function MasterPlanPage() {
         <PageShell className="plan-confirmation__grid">
           <div>
             <p className="eyebrow">Before making a decision</p>
-            <h2 id="confirmation-title">Ask for the current approved plan.</h2>
+            <h2 id="confirmation-title">The concept has clear limits.</h2>
           </div>
           <div>
             <p>
-              Confirm the latest sanctioned layout, plot schedule, common-area
-              ownership, construction progress, availability and any plan
-              revisions directly with the property owner and relevant advisers.
+              No sanctioned layout, plot schedule, construction status or real
+              property information is represented in this portfolio concept.
             </p>
             <ActionLink href="/contact#schedule-visit">
-              Request a plan discussion
+              Read the portfolio case study
             </ActionLink>
           </div>
         </PageShell>

@@ -35,23 +35,24 @@ export const villaCatalogue: VillaCatalogueItem[] = project.villaTypes.map(
     availability: villa.availability,
     approvalState: villa.approvalState,
     publicationNote: villa.publicationNote,
-    image: "/media/glitz-pride/villa.jpg",
-    imageAlt: "Brochure rendering of a contemporary Glitz Pride villa",
+    image: "/media/thalivoryn-grove/villa.png",
+    imageAlt:
+      "Original concept artwork of a contemporary Thalivoryn Grove villa",
   }),
 );
 
 export const villaDetailMedia = [
   {
-    src: "/media/glitz-pride/villa.jpg",
-    alt: "Brochure rendering of the villa exterior",
+    src: "/media/thalivoryn-grove/villa.png",
+    alt: "Original concept artwork of the villa exterior",
   },
   {
-    src: "/media/glitz-pride/villas.jpg",
-    alt: "Brochure rendering of villas in the landscaped community",
+    src: "/media/thalivoryn-grove/hero.png",
+    alt: "Original concept artwork of villas in the landscaped community",
   },
   {
-    src: "/media/glitz-pride/entry.jpg",
-    alt: "Brochure rendering of the gated community entrance",
+    src: "/media/thalivoryn-grove/villa.png",
+    alt: "Original concept artwork of the gated community entrance",
   },
 ];
 

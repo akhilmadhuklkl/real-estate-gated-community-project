@@ -6,7 +6,7 @@ import {
   type HumanHandoff,
 } from "./human-handoff";
 
-export const LEAD_DRAFT_STORAGE_KEY = "glitz-pride-enquiry-draft:v2";
+export const LEAD_DRAFT_STORAGE_KEY = "thalivoryn-grove-enquiry-draft:v2";
 
 export const leadDraftSchema = z
   .object({
@@ -35,8 +35,8 @@ export type LeadQualification = {
 const handoffPattern =
   /\b(callback|call me|contact me|speak (?:with|to)|talk (?:with|to)|arrange (?:a )?visit|book (?:a )?visit|schedule (?:a )?visit|site visit|send (?:this|the) (?:summary|conversation)|prepare (?:an? )?enquiry|make (?:an? )?enquiry)\b/i;
 const siteVisitPattern = /\b(?:site )?visit|tour|viewing\b/i;
-const brochureVillaPattern =
-  /\b(?:brochure villa|villa plan|3\s*bed(?:room)?|2,?220|2220)\b/i;
+const courtyardVillaPattern =
+  /\b(?:courtyard villa|villa plan|3\s*bed(?:room)?|2,?800|2800)\b/i;
 const morningPattern = /\bmorning\b/i;
 const afternoonPattern = /\bafternoon\b/i;
 const emailPattern = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
@@ -73,8 +73,8 @@ export function qualifyLead(value: string): LeadQualification {
     : afternoonPattern.test(value)
       ? ("afternoon" as const)
       : ("any-time" as const);
-  const villaInterest = brochureVillaPattern.test(value)
-    ? "Brochure villa plan"
+  const villaInterest = courtyardVillaPattern.test(value)
+    ? "The Courtyard Villa"
     : "";
   const summary = [
     intent === "site-visit" ? "Site-visit request." : "General enquiry.",

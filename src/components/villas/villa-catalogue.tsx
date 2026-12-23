@@ -80,7 +80,7 @@ export function VillaCatalogue({ villas }: { villas: VillaCatalogueItem[] }) {
                     fill
                     sizes="(max-width: 800px) 100vw, 48vw"
                   />
-                  <span>Official brochure reference</span>
+                  <span>Original portfolio concept reference</span>
                 </div>
                 <div className="villa-card-full__body">
                   <div className="villa-card-full__title">
