@@ -4,8 +4,6 @@
 .home-section {
   position: relative;
   min-height: 100svh;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 100svh;
   scroll-margin-top: var(--notice-height);
   overflow: hidden;
 }
@@ -77,9 +75,11 @@
   left: max(1.5rem, calc((100% - 90rem) / 2));
   bottom: 1.6rem;
   z-index: 4;
+  min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  padding-block: 0.5rem;
   color: var(--forest-900);
   text-decoration: none;
   font-size: 0.62rem;

@@ -92,10 +92,13 @@ em {
   position: fixed;
   inset: 0 0 auto;
   z-index: 40;
-  color: var(--white);
+  color: var(--forest-950);
   background: transparent;
   transform: translateY(0);
   transition: transform 260ms ease;
+}
+.site-header[data-home="true"][data-at-top="true"] {
+  color: var(--white);
 }
 .site-header[data-hidden="true"] {
   transform: translateY(-110%);
