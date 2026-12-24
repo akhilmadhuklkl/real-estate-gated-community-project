@@ -1,29 +1,61 @@
-# Meadowlyn Grove — AI Community Experience
+# Meadowlyn Grove
 
-A local portfolio application for a fictional gated villa community. The product demonstrates responsive property discovery, interactive villa and amenity content, a grounded multilingual AI concierge, visual answer previews, voice input, safety controls, and privacy-conscious enquiry flows.
+**A responsive property discovery experience for a fictional gated villa community.**
 
-## Portfolio mode
+Meadowlyn Grove is a local portfolio product concept. It brings editorial storytelling, villa and community details, and a source-aware property concierge into one experience. The project demonstrates product design, frontend engineering, AI integration, and responsible handling of uncertain information.
 
-- Meadowlyn Grove, its homes, amenities, distances, contacts, and availability are fictional demo content.
-- Original concept artwork in `public/media/meadowlyn-grove/` was created for this portfolio.
-- Enquiry forms send details to the app's own API for validation and return a preview-only reference. The app does not store, email, forward, or deliver submissions to a person.
-- No sales, owner, WhatsApp, or production contact route is configured.
-- The app is intended to run locally. No public deployment is configured.
-- Historical Glitz Pride reference materials are kept only in a local, Git-ignored archive when present. They are not included in this repository or served by the application.
+## My role
+
+I planned and built this solo portfolio project, including the responsive product experience, structured property content, assistant retrieval and safety boundaries, multilingual voice features, and evaluation materials.
+
+## Portfolio preview
+
+<details>
+<summary>View the full-page desktop screenshot</summary>
+<br />
+<img src="docs/portfolio/screenshots/home-desktop.png" alt="Full-page desktop view of Meadowlyn Grove" width="720" />
+</details>
+
+<details>
+<summary>View the full-page mobile screenshot</summary>
+<br />
+<img src="docs/portfolio/screenshots/home-mobile.png" alt="Full-page mobile view of Meadowlyn Grove" width="360" />
+</details>
+
+## Product highlights
+
+- Responsive pages for community, villas, amenities, gallery, master plan, location, specifications, and contact
+- Original concept artwork and structured fictional villa content
+- A property concierge that can answer grounded questions, cite relevant information, and show related previews
+- Multilingual assistant responses across English, Malayalam, Hindi, Arabic, Telugu, Tamil, and Kannada
+- Browser speech input and spoken playback where supported
+- Preview-only enquiry handling that does not store or deliver visitor details
+
+## Engineering overview
+
+| Area | Implementation |
+| --- | --- |
+| Web application | Next.js 16, React 19, TypeScript 6, Tailwind CSS 4 |
+| Assistant | Google Gemini through the AI SDK, enabled with a server-side API key |
+| Content and validation | Structured JSON content, Zod schemas, curated answer evidence |
+| Quality | Vitest, Playwright, accessibility checks, and assistant evaluation fixtures |
+| Speech | Browser speech recognition and speech synthesis where available |
+
+The assistant separates answer generation from trusted visual preview selection. Responses use structured project evidence, include uncertainty when details are missing, and apply safety checks to unsupported or sensitive requests.
 
 ## Run locally
 
-Requirements: Node.js 24 and pnpm 12.
+Requirements are Node.js 24 and pnpm 12.8.1.
 
 ```powershell
 pnpm install
-Copy-Item .env.example .env.local
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 pnpm dev
 ```
 
-Open `http://localhost:3000`. The website pages and structured content work without an AI key. Assistant answers and voice transcription require `GOOGLE_GENERATIVE_AI_API_KEY` in `.env.local`. Spoken playback uses the browser's speech synthesis support. Keep the key server-side and never commit `.env.local`.
+Open `http://localhost:3000`. The product pages and structured content work without a model key. To enable generated assistant answers and voice transcription, set `GOOGLE_GENERATIVE_AI_API_KEY` in `.env.local`. Keep this key on the server and out of Git.
 
-## Verify
+## Useful commands
 
 ```powershell
 pnpm lint
@@ -34,18 +66,14 @@ pnpm build
 
 Optional browser suites are available with `pnpm test:e2e`, `pnpm test:responsive`, and `pnpm test:performance` after installing Playwright Chromium.
 
-## Product tour
+## Portfolio materials
 
-The home page introduces the concept. Use the navigation to explore villa details, amenities, a conceptual master plan, gallery, specifications, and fictional location content. With the AI key configured, open the floating assistant to ask questions. Responses use the structured fictional project data and identify missing or uncertain information. Contextual answer panels can show related villa, gallery, location, contact, and portfolio case-study content. The case study at `/portfolio` explains the product, and the local demo walkthrough is in [`docs/portfolio/DEMO_GUIDE.md`](docs/portfolio/DEMO_GUIDE.md).
+- [Product case study](docs/portfolio/CASE_STUDY.md)
+- [Demo walkthrough](docs/portfolio/DEMO_GUIDE.md)
+- [Assistant quality evaluation](docs/portfolio/ASSISTANT_QUALITY_EVALUATION.md)
+- [Knowledge sources and governance](docs/portfolio/AI_KNOWLEDGE_SOURCES.md)
+- [Live evaluation summary](docs/portfolio/AI_LIVE_EVALUATION.md)
 
-## Engineering overview
+## Project boundaries
 
-- Next.js App Router, React, and TypeScript
-- Responsive component styling and accessible interaction patterns
-- Structured fictional project content and curated assistant evidence
-- Google Gemini through the AI SDK when a server-only key is configured
-- Retrieval, source citations, answer policy checks, multilingual responses, and evaluation tests
-- Local speech input and browser speech synthesis where supported
-- Vitest, Playwright, and accessibility checks
-
-See [`docs/portfolio/CASE_STUDY.md`](docs/portfolio/CASE_STUDY.md) for the portfolio narrative and [`content/data/meadowlyn-grove.json`](content/data/meadowlyn-grove.json) for fictional product data.
+All community, villa, amenity, distance, and availability details are fictional. The app has no active property listing, sales team, production contact route, or public deployment. Enquiry submissions receive a preview-only reference and are not stored or delivered to a person. Historical Glitz Pride materials are kept outside the repository when present.
