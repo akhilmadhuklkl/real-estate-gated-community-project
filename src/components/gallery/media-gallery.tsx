@@ -73,7 +73,7 @@ export function MediaGallery() {
                   alt={item.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1050px) 50vw, 33vw"
-                  quality={70}
+                  quality={90}
                 />
                 <span className="gallery-card__open" aria-hidden="true">
                   View larger <span>↗</span>

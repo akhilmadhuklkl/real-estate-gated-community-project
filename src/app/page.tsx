@@ -38,7 +38,7 @@ export default function HomePage() {
           preload
           sizes="100vw"
           className="home-hero__image"
-          quality={75}
+          quality={90}
         />
         <div className="home-hero__shade" />
         <PageShell className="home-hero__content">

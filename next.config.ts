@@ -8,9 +8,10 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   images: {
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2048],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31_536_000,
-    qualities: [70, 75],
+    qualities: [75, 90],
   },
   poweredByHeader: false,
   reactStrictMode: true,

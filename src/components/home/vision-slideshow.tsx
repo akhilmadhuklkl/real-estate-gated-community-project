@@ -41,7 +41,7 @@ export function VisionSlideshow() {
         className="vision-visual__image"
         data-active="true"
         priority={active === 0}
-        quality={70}
+        quality={90}
       />
       <div className="vision-visual__shade" />
       <figcaption className="vision-visual__content">
