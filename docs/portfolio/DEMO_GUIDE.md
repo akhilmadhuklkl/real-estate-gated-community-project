@@ -10,7 +10,7 @@ Use only fictional example details. The enquiry form sends entries to the app's 
 
 ## Screenshot reference
 
-The [full-page desktop capture](screenshots/home-desktop.png) shows the home page as it appeared in the local browser during this review. It is a tall page capture, so open the image separately to inspect each section at full size. Mobile screenshots are not included in this capture set.
+The [full-page desktop capture](screenshots/home-desktop.png) and [full-page mobile capture](screenshots/home-mobile.png) show the home page in both layouts. They are tall page captures, so open each image separately to inspect the sections at full size.
 
 ## Five-minute walkthrough
 

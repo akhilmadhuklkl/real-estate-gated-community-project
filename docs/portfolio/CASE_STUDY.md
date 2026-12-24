@@ -23,9 +23,10 @@ I own this solo portfolio project and led its product planning, design direction
 
 ## Visual showcase
 
-The screenshot below captures the full home page as rendered by the local application on desktop. It shows the editorial hero, villa calls to action, residence gallery, community sections, and property guide entry point.
+The full-page home captures show the responsive experience on desktop and mobile. They include the editorial hero, villa calls to action, residence gallery, community sections, and property guide entry point.
 
-[Open the full-page desktop screenshot](screenshots/home-desktop.png)
+- [Open the full-page desktop screenshot](screenshots/home-desktop.png)
+- [Open the full-page mobile screenshot](screenshots/home-mobile.png)
 
 ## AI and safety design
 
