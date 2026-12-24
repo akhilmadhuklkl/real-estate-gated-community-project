@@ -111,7 +111,9 @@ export function VillaCatalogue({ villas }: { villas: VillaCatalogueItem[] }) {
                       <dd>
                         {villa.availability === "unknown"
                           ? "To confirm"
-                          : villa.availability}
+                          : villa.availability === "portfolio-demo"
+                            ? "Fictional demo"
+                            : villa.availability}
                       </dd>
                     </div>
                   </dl>
