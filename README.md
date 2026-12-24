@@ -6,10 +6,10 @@ A local portfolio application for a fictional gated villa community. The product
 
 - Meadowlyn Grove, its homes, amenities, distances, contacts, and availability are fictional demo content.
 - Original concept artwork in `public/media/meadowlyn-grove/` was created for this portfolio.
-- Enquiry forms are demonstrations. They do not deliver or persist submissions.
+- Enquiry forms send details to the app's own API for validation and return a preview-only reference. The app does not store, email, forward, or deliver submissions to a person.
 - No sales, owner, WhatsApp, or production contact route is configured.
-- The app is intended to run locally. This branch does not configure a public deployment.
-- Historical Glitz Pride reference materials are kept separately in `archive/glitz-pride/` and are not served by the application.
+- The app is intended to run locally. No public deployment is configured.
+- Historical Glitz Pride reference materials are kept only in a local, Git-ignored archive when present. They are not included in this repository or served by the application.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Copy-Item .env.example .env.local
 pnpm dev
 ```
 
-Open `http://localhost:3000`. The structured demo experience works without an AI key. To enable generative responses, set `GOOGLE_GENERATIVE_AI_API_KEY` in `.env.local`. Keep the key server-side and never commit `.env.local`. Browser speech recognition and speech output depend on browser support and permissions.
+Open `http://localhost:3000`. The website pages and structured content work without an AI key. Assistant answers and voice transcription require `GOOGLE_GENERATIVE_AI_API_KEY` in `.env.local`. Spoken playback uses the browser's speech synthesis support. Keep the key server-side and never commit `.env.local`.
 
 ## Verify
 
@@ -36,7 +36,7 @@ Optional browser suites are available with `pnpm test:e2e`, `pnpm test:responsiv
 
 ## Product tour
 
-The home page introduces the concept. Use the navigation to explore villa details, amenities, a conceptual master plan, gallery, specifications, and fictional location content. Open the floating assistant to ask questions. Responses are grounded in the structured fictional project data and identify missing or uncertain information. Contextual answer panels can show related villa, gallery, location, contact, and portfolio case-study content. The case study at `/portfolio` explains architecture, design decisions, AI boundaries, and how to run the demo.
+The home page introduces the concept. Use the navigation to explore villa details, amenities, a conceptual master plan, gallery, specifications, and fictional location content. With the AI key configured, open the floating assistant to ask questions. Responses use the structured fictional project data and identify missing or uncertain information. Contextual answer panels can show related villa, gallery, location, contact, and portfolio case-study content. The case study at `/portfolio` explains the product, and the local demo walkthrough is in [`docs/portfolio/DEMO_GUIDE.md`](docs/portfolio/DEMO_GUIDE.md).
 
 ## Engineering overview
 

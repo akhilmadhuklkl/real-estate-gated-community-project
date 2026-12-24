@@ -8,6 +8,10 @@ Meadowlyn Grove is a fictional gated-villa concept used to demonstrate an end-to
 
 Property information is commonly scattered across brochures, images, and sales conversations. Visitors need an approachable way to explore the offering and understand what is known, while a product team needs controls that prevent an assistant from inventing pricing, availability, legal status, or contact details.
 
+## My role
+
+I own this solo portfolio project and led its product planning, design direction, and technical decisions. I used AI-assisted coding during implementation, then reviewed and integrated the work across the responsive interface, structured content, assistant behavior, privacy controls, and evaluation. The result is a local portfolio application rather than a live property service.
+
 ## Experience
 
 - Responsive home, community, villa, amenity, gallery, master-plan, location, specification, and contact screens
@@ -23,6 +27,10 @@ The assistant retrieves from a curated local knowledge package and can use a ser
 
 The demo is not a production property adviser. Its generated content and all property facts are fictional. Model output can be incorrect, and no generated answer should be treated as legal, financial, construction, or purchase advice.
 
+## Quality evidence
+
+The current live evaluation covers 11 cases across seven supported languages, including grounded villa answers, caveat preservation, unsupported claims, and safety boundaries. In the latest run, all eight generated answers passed the answer judge, and the three policy cases returned their expected outcomes. This is a small portfolio test set and does not establish production accuracy.
+
 ## Engineering highlights
 
 - Next.js App Router, TypeScript, React, and reusable responsive components
@@ -34,15 +42,15 @@ The demo is not a production property adviser. Its generated content and all pro
 
 ## Privacy and operational boundaries
 
-The enquiry flow is a UI demonstration and does not send or persist submissions. No phone number, WhatsApp destination, or real sales email is configured. AI requests, when enabled, are sent to Google using a server-side key. Do not enter sensitive personal information into the demo. The app is configured for local use and non-indexing.
+The enquiry form sends entered details to the app's own API for validation and returns a preview-only reference. The API does not store, email, forward, or deliver those details to a person. No phone number, WhatsApp destination, or real sales email is configured. Assistant and transcription requests, when enabled, are sent to Google using a server-side key. Do not enter sensitive personal information into the demo. The app is configured for local use and non-indexing.
 
 ## Run the demo
 
-Follow the local setup in the [repository README](../../README.md). The structured demo remains usable without an AI key. For generative responses, create a local `.env.local` from `.env.example` and set `GOOGLE_GENERATIVE_AI_API_KEY` without committing it.
+Follow the local setup in the [repository README](../../README.md). The website pages and structured content remain usable without an AI key. Assistant answers and voice transcription need `GOOGLE_GENERATIVE_AI_API_KEY` in the local `.env.local` file. The [demo guide](DEMO_GUIDE.md) provides a short walkthrough and sample questions.
 
 ## Media and content provenance
 
-The current application uses original Meadowlyn Grove concept artwork and fictional content created for the portfolio. Historical Glitz Pride materials are preserved in the local `archive/glitz-pride/` folder for possible future reference and are not part of the active application or this case study.
+The current application uses original Meadowlyn Grove concept artwork and fictional content created for the portfolio. Historical Glitz Pride materials may be preserved in a local, Git-ignored `archive/glitz-pride/` folder. They are excluded from this repository and the active application.
 
 ## Limitations and next steps
 

@@ -53,7 +53,7 @@ export default function PortfolioPage() {
             information.
           </p>
           <Link className="portfolio-hero__link" href="/#assistant">
-            Explore the live demo <span aria-hidden="true">→</span>
+            Explore the experience <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
