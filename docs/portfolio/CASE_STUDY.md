@@ -21,6 +21,12 @@ I own this solo portfolio project and led its product planning, design direction
 - Recommendation, comparison, lead-qualification, and handoff demonstrations
 - No live property, sales, or messaging destination
 
+## Visual showcase
+
+The screenshot below captures the full home page as rendered by the local application on desktop. It shows the editorial hero, villa calls to action, residence gallery, community sections, and property guide entry point.
+
+[Open the full-page desktop screenshot](screenshots/home-desktop.png)
+
 ## AI and safety design
 
 The assistant retrieves from a curated local knowledge package and can use a server-side Gemini model when configured. The application keeps user-facing response generation separate from trusted UI preview selection. Evidence identifiers gate preview types and source references. Policy checks cover unsupported claims, sensitive data, risky requests, and escalation needs. Evaluation fixtures include ordinary questions, missing-evidence cases, prompt-injection attempts, and other negative scenarios.

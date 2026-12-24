@@ -8,6 +8,10 @@ Run the app locally using the setup in the [repository README](../../README.md).
 
 Use only fictional example details. The enquiry form sends entries to the app's own API for validation, then returns a preview-only reference. It does not store or deliver those details. Do not enter real visitor information.
 
+## Screenshot reference
+
+The [full-page desktop capture](screenshots/home-desktop.png) shows the home page as it appeared in the local browser during this review. It is a tall page capture, so open the image separately to inspect each section at full size. Mobile screenshots are not included in this capture set.
+
 ## Five-minute walkthrough
 
 1. **Introduce the concept.** Start on the home page and explain that Meadowlyn Grove is fictional. Point out the editorial design and responsive layout.
