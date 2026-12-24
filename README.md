@@ -45,12 +45,12 @@ The assistant separates answer generation from trusted visual preview selection.
 
 ## Run locally
 
-Requirements are Node.js 24 and pnpm 12.8.1.
+Requirements are Node.js 24 and Corepack. The repository pins pnpm 12.8.1 through its `packageManager` field.
 
 ```powershell
-pnpm install
+corepack pnpm install
 if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
-pnpm dev
+corepack pnpm dev
 ```
 
 Open `http://localhost:3000`. The product pages and structured content work without a model key. To enable generated assistant answers and voice transcription, set `GOOGLE_GENERATIVE_AI_API_KEY` in `.env.local`. Keep this key on the server and out of Git.
@@ -58,13 +58,13 @@ Open `http://localhost:3000`. The product pages and structured content work with
 ## Useful commands
 
 ```powershell
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+corepack pnpm lint
+corepack pnpm typecheck
+corepack pnpm test
+corepack pnpm build
 ```
 
-Optional browser suites are available with `pnpm test:e2e`, `pnpm test:responsive`, and `pnpm test:performance` after installing Playwright Chromium.
+Optional browser suites are available with `corepack pnpm test:e2e`, `corepack pnpm test:responsive`, and `corepack pnpm test:performance` after installing Playwright Chromium.
 
 ## Portfolio materials
 
