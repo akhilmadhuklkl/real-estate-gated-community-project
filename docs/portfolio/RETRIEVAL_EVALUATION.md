@@ -7,7 +7,7 @@ The assistant continues to use lexical retrieval in production. The optional liv
 Set `GOOGLE_GENERATIVE_AI_API_KEY` in `.env.local`, then run:
 
 ```powershell
-npm run test:retrieval-live
+corepack pnpm test:retrieval-live
 ```
 
 The run embeds the current portfolio knowledge records as retrieval documents and the 24 retrieval fixtures as retrieval queries. It sweeps seven hybrid minimum-score thresholds and writes a local report to `outputs/retrieval-hybrid-evaluation-latest.json`. The `outputs` directory is ignored by Git because it may contain run-specific data.
