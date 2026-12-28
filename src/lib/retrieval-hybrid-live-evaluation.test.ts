@@ -20,6 +20,7 @@ const liveDescribe = apiKey ? describe : describe.skip;
 const cases = evaluationCases as RetrievalEvaluationCase[];
 const holdoutCases = holdoutEvaluationCases as RetrievalEvaluationCase[];
 const thresholds = [0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.05];
+const minimumLexicalScore = 0.45;
 
 function scoreRetrieval(
   casesToScore: RetrievalEvaluationCase[],
@@ -111,7 +112,7 @@ liveDescribe("live hybrid retrieval comparison", () => {
         return rankVectorRecords(
           queryVector,
           vectorRecords,
-          { minimumScore, topK: 3 },
+          { minimumScore, minimumLexicalScore, topK: 3 },
           testCase.retrievalQuery ?? testCase.query,
         ).map(({ id }) => id);
       }),
@@ -134,7 +135,11 @@ liveDescribe("live hybrid retrieval comparison", () => {
       return rankVectorRecords(
         queryVector,
         vectorRecords,
-        { minimumScore: bestHybrid.minimumScore, topK: 3 },
+        {
+          minimumScore: bestHybrid.minimumScore,
+          minimumLexicalScore,
+          topK: 3,
+        },
         testCase.retrievalQuery ?? testCase.query,
       ).map(({ id }) => id);
     });
@@ -159,7 +164,11 @@ liveDescribe("live hybrid retrieval comparison", () => {
               return rankVectorRecords(
                 queryVector,
                 vectorRecords,
-                { minimumScore: bestHybrid.minimumScore, topK: 3 },
+                {
+                  minimumScore: bestHybrid.minimumScore,
+                  minimumLexicalScore,
+                  topK: 3,
+                },
                 testCase.retrievalQuery ?? testCase.query,
               ).map(({ id }) => id);
             },
@@ -176,7 +185,8 @@ liveDescribe("live hybrid retrieval comparison", () => {
       holdoutCases: holdoutCases.length,
       productionChanged: false,
       methodology:
-        "Top-3 evidence hit rate. The seven hybrid score thresholds are selected only on the original tuning cases. The selected threshold is then evaluated once on the separate holdout set. Non-English holdout cases are embedded in their original language and use reviewed English retrievalQuery values only for lexical overlap. Empty expected-evidence cases pass only when retrieval abstains. Hybrid score is cosine similarity plus the existing lexical overlap boost.",
+        "Top-3 evidence hit rate. Hybrid candidates must first meet the 0.45 lexical relevance floor used by the lexical baseline. The seven hybrid score thresholds are selected only on the original tuning cases. The selected threshold is then evaluated once on the separate holdout set. Non-English holdout cases are embedded in their original language and use reviewed English retrievalQuery values only for lexical overlap. Empty expected-evidence cases pass only when retrieval abstains. Hybrid score is cosine similarity plus the existing lexical overlap boost.",
+      hybridLexicalEvidenceFloor: minimumLexicalScore,
       tuning: {
         lexicalBaseline: { minimumScore: 0.45, ...lexical },
         hybridThresholds: hybridByThreshold,
@@ -194,7 +204,7 @@ liveDescribe("live hybrid retrieval comparison", () => {
       recommendation:
         holdoutHybrid.accuracy > holdoutLexical.accuracy
           ? "Hybrid is a candidate for further validation because it improved the independent holdout. This small portfolio fixture is not sufficient by itself to change production retrieval."
-          : "Keep lexical retrieval as production default. Hybrid did not improve the independent holdout's exact pass rate.",
+          : "Keep lexical retrieval as production default. Gated hybrid did not outperform the independent holdout's lexical baseline.",
     };
     const reportPath = resolve(
       "outputs/retrieval-hybrid-evaluation-latest.json",

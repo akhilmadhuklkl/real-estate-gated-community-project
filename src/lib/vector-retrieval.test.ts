@@ -114,6 +114,31 @@ describe("vector retrieval governance", () => {
     expect(results[0].score).toBeCloseTo(1);
   });
 
+  it("can require lexical evidence before semantic ranking", () => {
+    expect(
+      rankVectorRecords(
+        [1, 0],
+        records,
+        {
+          minimumLexicalScore: 0.6,
+          topK: 2,
+        },
+        "villa tree",
+      ),
+    ).toEqual([]);
+    expect(
+      rankVectorRecords(
+        [1, 0],
+        records,
+        {
+          minimumLexicalScore: 0.5,
+          topK: 2,
+        },
+        "villa tree",
+      ).map(({ id }) => id),
+    ).toEqual(["chk-villa"]);
+  });
+
   it("ranks translated text lexically without loading a native embedding runtime", () => {
     const results = rankLexicalRecords("villa garden", records, {
       minimumScore: 0.45,
