@@ -58,7 +58,7 @@ describe("ConciergeChat", () => {
               effectiveDate: null,
               reviewedAt: "2026-10-16",
               validUntil: null,
-              qualification: "owner-provided",
+              qualification: "Fictional portfolio evidence only.",
               href: null,
               confidence: {
                 level: "high",
@@ -100,7 +100,11 @@ describe("ConciergeChat", () => {
     ).toBeInTheDocument();
     fireEvent.click(screen.getByText("1 supporting source"));
     expect(screen.getByText("Meadowlyn Grove brochure")).toBeInTheDocument();
-    expect(screen.getByText("Fictional portfolio source")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Fictional portfolio source · Fictional portfolio evidence only\./,
+      ),
+    ).toBeInTheDocument();
   });
 
   it("submits only categorical feedback without conversation content", async () => {

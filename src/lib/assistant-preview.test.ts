@@ -177,8 +177,8 @@ describe("assistant preview response schema", () => {
 });
 
 describe("assistant preview intent selection", () => {
-  const citation = {
-    evidenceId: "chk-source-one",
+  const citation = (evidenceId: string) => ({
+    evidenceId,
     sourceId: "KS-001",
     documentId: "document-meadowlyn-concept",
     sourceTitle: "Meadowlyn Grove brochure",
@@ -198,30 +198,96 @@ describe("assistant preview intent selection", () => {
       score: 0.9,
       basis: "retrieval-score" as const,
     },
-  };
-
-  it.each([
-    ["Show me the floor plan", "floor-plan"],
-    ["Can I see project photos?", "gallery"],
-    ["Which hospitals are nearby?", "map"],
-    ["How can I contact the team?", "contact"],
-    ["Open the brochure", "document"],
-    ["What villa configuration is available?", "villa"],
-    ["Recommend a 3 bedroom villa", "recommendation"],
-    ["Please arrange a site visit", "enquiry-summary"],
-    ["Can someone call me back?", "enquiry-summary"],
-  ])("selects a trusted %s preview", (question, kind) => {
-    expect(selectAssistantPreview(question, [citation])?.kind).toBe(kind);
   });
 
-  it("falls back to the approved villa when comparison inventory is insufficient", () => {
-    expect(selectAssistantPreview("Compare the villas", [citation])?.kind).toBe(
+  it.each([
+    ["Show me the floor plan", "chk-villa-courtyard-01", "floor-plan"],
+    ["Can I see project photos?", "chk-meadowlyn-project-overview", "gallery"],
+    [
+      "Which hospitals are nearby?",
+      "chk-location-multi-speciality-hospital",
+      "map",
+    ],
+    [
+      "How can I contact the team?",
+      "chk-meadowlyn-portfolio-limitations",
+      "contact",
+    ],
+    ["Open the brochure", "chk-meadowlyn-project-overview", "document"],
+    [
+      "What villa configuration is available?",
+      "chk-villa-courtyard-01",
       "villa",
-    );
+    ],
+    ["Recommend a 3 bedroom villa", "chk-villa-courtyard-01", "recommendation"],
+    [
+      "Please arrange a site visit",
+      "chk-meadowlyn-portfolio-limitations",
+      "enquiry-summary",
+    ],
+    [
+      "Can someone call me back?",
+      "chk-meadowlyn-portfolio-limitations",
+      "enquiry-summary",
+    ],
+  ])(
+    "selects a citation-supported preview for %s",
+    (question, evidenceId, kind) => {
+      expect(
+        selectAssistantPreview(question, [citation(evidenceId)])?.kind,
+      ).toBe(kind);
+    },
+  );
+
+  it("falls back to the approved villa when comparison inventory is insufficient", () => {
+    const preview = selectAssistantPreview("Compare the villas", [
+      citation("chk-villa-courtyard-01"),
+    ]);
+    expect(preview?.kind).toBe("villa");
+    expect(preview?.evidenceIds).toEqual(["chk-villa-courtyard-01"]);
+  });
+
+  it("does not show villa details from a citation that only says price is unavailable", () => {
+    expect(
+      selectAssistantPreview("What is the current price for this villa?", [
+        citation("chk-meadowlyn-portfolio-limitations"),
+      ]),
+    ).toBeNull();
+  });
+
+  it("shows only landmarks that are present in the answer citations", () => {
+    const preview = selectAssistantPreview("Which hospitals are nearby?", [
+      citation("chk-location-multi-speciality-hospital"),
+    ]);
+    expect(preview?.kind).toBe("map");
+    if (preview?.kind !== "map") throw new Error("Expected a map preview");
+    expect(preview.landmarks.map(({ name }) => name)).toEqual([
+      "Multi-speciality hospital",
+    ]);
+    expect(preview.evidenceIds).toEqual([
+      "chk-location-multi-speciality-hospital",
+    ]);
+  });
+
+  it("does not create factual previews when the citations have no matching evidence type", () => {
+    const sourceOnly = citation("chk-meadowlyn-portfolio-limitations");
+    expect(
+      selectAssistantPreview("Show me the floor plan", [sourceOnly]),
+    ).toBeNull();
+    expect(
+      selectAssistantPreview("Which hospitals are nearby?", [sourceOnly]),
+    ).toBeNull();
+    expect(
+      selectAssistantPreview("Recommend a villa", [sourceOnly]),
+    ).toBeNull();
   });
 
   it("returns no preview without answer-scoped evidence or a supported intent", () => {
     expect(selectAssistantPreview("Show the floor plan", [])).toBeNull();
-    expect(selectAssistantPreview("Hello there", [citation])).toBeNull();
+    expect(
+      selectAssistantPreview("Hello there", [
+        citation("chk-meadowlyn-project-overview"),
+      ]),
+    ).toBeNull();
   });
 });

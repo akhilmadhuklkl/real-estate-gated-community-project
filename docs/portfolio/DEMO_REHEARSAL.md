@@ -1,27 +1,39 @@
 # Portfolio demo rehearsal
 
-## Rehearsal result
+## Latest verification
 
-The local portfolio walkthrough was rehearsed on the development app. All 13 public routes loaded with their expected page title and main heading. The responsive suite passed all 40 checks across desktop at 1280 × 800 and iPhone-sized 390 × 844 viewports. No browser console errors or warnings were observed during the walkthrough.
+The production build was checked in Chrome at desktop and mobile sizes. All 13 public pages returned HTTP 200, showed a page heading, stayed within the viewport width, and loaded their inline images.
+
+| Check                    | Result                                                                    |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Route and heading sweep  | 13 routes at 1440 × 900 and 390 × 844                                     |
+| Horizontal overflow      | None found in either viewport                                             |
+| Inline image loading     | No failed images after eager loading                                      |
+| Portfolio screenshots    | Refreshed from the final production build at desktop and mobile sizes     |
+| Responsive browser suite | 40 checks across 1280 × 800 and 390 × 844                                 |
+| End-to-end browser suite | 70 checks passed across desktop and mobile, including WCAG axe audits     |
+| Offline quality checks   | Formatting, lint, TypeScript, 197 unit tests, and production build passed |
+
+The browser suites use desktop and mobile profiles. They cover page bounds, typography, header behavior, the property guide, visual previews, contact preview layout, lead qualification, enquiry flows, and route journeys. Automated accessibility checks found no WCAG A or AA violations in the tested pages and dialogs. Live model answers and voice transcription are provider-dependent and were not part of this offline verification pass.
 
 ## Walkthrough flow
 
-1. **Open the landing page.** Introduce Meadowlyn Grove as a fictional portfolio concept. Use the hero links to visit the villas or the contact demonstration.
-2. **Show the product pages.** Visit the community, villas, villa detail, amenities, master plan, gallery, location, and specifications pages. The accessibility and privacy pages are useful supporting destinations.
-3. **Demonstrate a grounded assistant answer.** Ask “What size and bedroom count is shown for the Courtyard Villa?” The response gives the fictional 2,800 sq ft, two-level, four-bedroom details, includes a citation, and opens a matching villa preview.
-4. **Show an uncertainty boundary.** Ask “Is a swimming pool included?” The assistant says that the portfolio material does not confirm it.
-5. **Show multilingual support.** Ask the villa question in Malayalam. The rehearsal returned a Malayalam answer with a supporting citation and villa preview. English, Malayalam, Hindi, Arabic, Telugu, Tamil, and Kannada are available in the language selector.
-6. **Explain the enquiry flow.** The contact form validates fictional details and returns a preview reference. It does not store or forward the submitted details. Phone and WhatsApp delivery are disabled in portfolio mode.
-7. **Close on the case study.** Open `/portfolio` to summarize the product decisions, engineering approach, and limitations.
+1. **Introduce the concept.** Start on the home page and explain that Meadowlyn Grove is a fictional portfolio concept. Point out the responsive editorial design.
+2. **Explore the community.** Visit `/community`, `/villas`, a villa detail, `/amenities`, and `/master-plan`. Explain how structured content keeps the fictional details consistent.
+3. **Ask a grounded assistant question.** Try “What size and bedroom count is shown for the Courtyard Villa?” Show the answer, citation, and related villa preview. Generated answers need a configured Google AI key.
+4. **Show an uncertainty boundary.** Ask “Is a swimming pool included?” The assistant should explain that the portfolio material does not confirm it.
+5. **Show language and safety behavior.** Ask the villa question in a supported language. Explain that private-data and prompt-injection requests are blocked and high-stakes questions are escalated.
+6. **Explain the enquiry flow.** Visit `/contact`. The form validates demo details and returns a preview reference. It does not store or deliver details to a person.
+7. **Close on the case study.** Open `/portfolio` to summarize product decisions, engineering, and limitations.
 
 ## Presentation notes
 
-- The page content, villa information, distances, and amenities are fictional and should be described as concept data.
-- Generated assistant answers require a server-side Google AI key. Prompts and voice recordings are sent to Google's AI service. Provider availability, quota, and possible charges depend on the configured account.
-- Voice input was not exercised during this rehearsal because it requires microphone permission. Spoken playback depends on browser support.
-- The development server displays a Next.js development indicator over the page. For a polished screen-share, use the production build and start command from the README.
-- No deployment, real listing, sales recipient, persistent enquiry storage, CRM, or payment flow is configured.
+- Community, villa, amenity, distance, and availability details are fictional concept data.
+- Prompts and optional voice recordings are sent to Google's AI service when those features are used. Provider availability, quota, and possible charges depend on the account.
+- Voice recording requires microphone permission and browser support. Spoken playback depends on browser speech synthesis support.
+- There is no real listing, sales recipient, CRM, persistent enquiry storage, or public production deployment.
+- The full-page captures are available as [desktop](screenshots/home-desktop.png) and [mobile](screenshots/home-mobile.png) images.
 
-## Verification scope
+## Verification limits
 
-This rehearsal covered route availability, page headings, responsive viewport bounds, the assistant's supported and unsupported example questions, one Malayalam response, and the preview-only enquiry response. It did not verify real-world property facts, production service availability, provider-side retention, or voice transcription with a live microphone.
+This pass checked page availability, headings, viewport bounds, inline image loading, responsive interactions, and automated accessibility rules. It does not validate real-world property facts, prove production accuracy, or establish provider-side data handling. Two unit tests are intentionally skipped in the current suite. Automated assistant fixtures and the optional live model evaluation are documented separately in [assistant quality evaluation](ASSISTANT_QUALITY_EVALUATION.md) and [live evaluation](AI_LIVE_EVALUATION.md).

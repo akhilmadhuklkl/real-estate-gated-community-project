@@ -77,4 +77,60 @@ describe("POST /api/assistant", () => {
     expect(response.status).toBe(403);
     expect(answerAssistantQuestion).not.toHaveBeenCalled();
   });
+
+  it("does not show villa details beside an answer that only cites an unavailable price", async () => {
+    answerAssistantQuestion.mockResolvedValue({
+      sessionId: "session-price",
+      status: "answered",
+      answer:
+        "This fictional portfolio has no real villa offer, price, or sales contact.",
+      citations: [
+        {
+          evidenceId: "chk-meadowlyn-portfolio-limitations",
+          sourceId: "KS-MEADOWLYN-DEMO",
+          documentId: "doc-meadowlyn-portfolio",
+          sourceTitle: "Meadowlyn Grove fictional portfolio dataset",
+          sourceType: "dataset",
+          approvalState: "portfolio-demo",
+          locator: {
+            label: "Portfolio limitations and unconfirmed details",
+            pageStart: null,
+            pageEnd: null,
+            sectionPath: ["Portfolio limitations"],
+          },
+          effectiveDate: null,
+          reviewedAt: null,
+          validUntil: null,
+          qualification: "Fictional portfolio demonstration only.",
+          href: "/portfolio",
+          confidence: {
+            level: "high",
+            score: 0.9,
+            basis: "retrieval-score",
+          },
+        },
+      ],
+      model: "test-model",
+      policy: {
+        version: "test",
+        reason: "allowed",
+        riskTier: "R3",
+        humanHandoffRequired: false,
+      },
+      evidence: { confidence: "high", citationCount: 1, minimumScore: 0.45 },
+    });
+    const { POST } = await import("./route");
+    const response = await POST(
+      request({
+        question: "What is the current price for this villa?",
+        language: "en",
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      status: "answered",
+      preview: null,
+    });
+  });
 });

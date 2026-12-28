@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import { masterPlanPoints } from "@/lib/master-plan-content";
 
@@ -28,11 +28,14 @@ export function MasterPlanViewer() {
             key={point.id}
             type="button"
             className="plan-hotspot"
+            data-point={point.id}
             data-active={point.id === selected.id || undefined}
-            style={{
-              left: `${point.position.x}%`,
-              top: `${point.position.y}%`,
-            }}
+            style={
+              {
+                "--point-left": `${point.position.x}%`,
+                "--point-top": `${point.position.y}%`,
+              } as CSSProperties
+            }
             aria-label={`Show ${point.name}`}
             aria-pressed={point.id === selected.id}
             aria-controls="plan-detail"

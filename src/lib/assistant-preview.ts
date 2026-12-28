@@ -20,7 +20,6 @@ import {
   buildVillaComparisonRows,
   getVillaById,
   MAX_COMPARISON_VILLAS,
-  villaCatalogue,
 } from "./villas-content";
 
 const evidenceIds = z
@@ -155,7 +154,8 @@ export type AssistantPreview =
       component: "landmark-map";
       address: string;
       landmarks: (typeof locationContent.landmarks)[number][];
-      directionsUrl: string;
+      publicationNote: string;
+      directionsUrl: string | null;
       href: "/location";
     })
   | (PreviewBase & {
@@ -275,7 +275,11 @@ export function resolveAssistantPreview(
         component: "landmark-map",
         address: locationContent.address,
         landmarks,
-        directionsUrl: locationContent.directionsUrl,
+        publicationNote: locationContent.publicationNote,
+        directionsUrl:
+          locationContent.approvalState === "approved"
+            ? locationContent.directionsUrl
+            : null,
         href: "/location",
       };
     }
@@ -353,9 +357,31 @@ export function selectAssistantPreview(
   question: string,
   citations: AssistantCitation[],
 ): AssistantPreview | null {
-  const evidenceIds = citations.map(({ evidenceId }) => evidenceId).slice(0, 3);
+  const evidenceIds = [
+    ...new Set(citations.map(({ evidenceId }) => evidenceId)),
+  ].slice(0, 3);
   if (!evidenceIds.length) return null;
   const allowedEvidenceIds = new Set(evidenceIds);
+  const citedVillas = evidenceIds.flatMap((evidenceId) => {
+    if (!evidenceId.startsWith("chk-villa-")) return [];
+    const villa = getVillaById(evidenceId.slice("chk-".length));
+    return villa ? [villa] : [];
+  });
+  const citedLandmarks = evidenceIds.flatMap((evidenceId) => {
+    const landmark = locationContent.landmarks.find(
+      ({ name }) => evidenceId === `chk-location-${slugify(name)}`,
+    );
+    return landmark ? [landmark] : [];
+  });
+  const overviewEvidenceIds = evidenceIds.filter(
+    (evidenceId) => evidenceId === "chk-meadowlyn-project-overview",
+  );
+  const amenityEvidenceIds = evidenceIds.filter((evidenceId) =>
+    evidenceId.startsWith("chk-amenity-"),
+  );
+  const limitationEvidenceIds = evidenceIds.filter(
+    (evidenceId) => evidenceId === "chk-meadowlyn-portfolio-limitations",
+  );
   let selection: AssistantPreviewSelection | null = null;
 
   if (isLeadQualificationConversation(question)) {
@@ -365,58 +391,79 @@ export function selectAssistantPreview(
       conversation: question.slice(-3000),
     };
   } else if (intentPatterns.recommendation.test(question)) {
+    if (!citedVillas.length) return null;
     selection = {
       kind: "recommendation",
-      evidenceIds,
-      villaIds: villaCatalogue
+      evidenceIds: citedVillas
         .slice(0, MAX_COMPARISON_VILLAS)
-        .map(({ id }) => id),
+        .map(({ id }) => `chk-${id}`),
+      villaIds: citedVillas.slice(0, MAX_COMPARISON_VILLAS).map(({ id }) => id),
       preferences: collectRecommendationPreferences(question),
     };
   } else if (intentPatterns.floorPlan.test(question)) {
+    const villa = citedVillas[0];
+    if (!villa) return null;
     selection = {
       kind: "floor-plan",
-      evidenceIds,
-      villaId: villaCatalogue[0]?.id ?? "",
+      evidenceIds: [`chk-${villa.id}`],
+      villaId: villa.id,
       mediaIds: galleryItems
         .filter(({ category }) => category === "plans")
         .slice(0, 2)
         .map(({ id }) => id),
     };
   } else if (intentPatterns.gallery.test(question)) {
+    const mediaIds = [
+      ...(overviewEvidenceIds.length
+        ? ["community-aerial", "villa-street"]
+        : []),
+      ...(citedVillas.length ? ["villa-elevation"] : []),
+      ...(amenityEvidenceIds.length ? ["landscape-setting"] : []),
+      ...(citedLandmarks.length ? ["location-context"] : []),
+    ];
+    if (!mediaIds.length) return null;
     selection = {
       kind: "gallery",
-      evidenceIds,
-      mediaIds: galleryItems
-        .filter(({ category }) => category !== "plans")
-        .slice(0, 4)
-        .map(({ id }) => id),
+      evidenceIds: [
+        ...overviewEvidenceIds,
+        ...citedVillas.map(({ id }) => `chk-${id}`),
+        ...amenityEvidenceIds,
+        ...citedLandmarks.map(({ name }) => `chk-location-${slugify(name)}`),
+      ].slice(0, 3),
+      mediaIds: mediaIds.slice(0, 6),
     };
   } else if (intentPatterns.map.test(question)) {
+    if (!citedLandmarks.length) return null;
     selection = {
       kind: "map",
-      evidenceIds,
-      landmarkIds: locationContent.landmarks.slice(0, 6).map(({ id }) => id),
+      evidenceIds: citedLandmarks
+        .slice(0, 3)
+        .map(({ name }) => `chk-location-${slugify(name)}`),
+      landmarkIds: citedLandmarks.slice(0, 8).map(({ id }) => id),
     };
   } else if (
     intentPatterns.comparison.test(question) &&
-    villaCatalogue.length >= 2
+    citedVillas.length >= 2
   ) {
     selection = {
       kind: "comparison",
-      evidenceIds,
-      villaIds: villaCatalogue.slice(0, 3).map(({ id }) => id),
+      evidenceIds: citedVillas
+        .slice(0, MAX_COMPARISON_VILLAS)
+        .map(({ id }) => `chk-${id}`),
+      villaIds: citedVillas.slice(0, MAX_COMPARISON_VILLAS).map(({ id }) => id),
     };
   } else if (intentPatterns.contact.test(question)) {
+    if (!limitationEvidenceIds.length) return null;
     selection = {
       kind: "contact",
-      evidenceIds,
+      evidenceIds: limitationEvidenceIds,
       channels: ["call", "email", "whatsapp"],
     };
   } else if (intentPatterns.document.test(question)) {
+    if (!overviewEvidenceIds.length) return null;
     selection = {
       kind: "document",
-      evidenceIds,
+      evidenceIds: overviewEvidenceIds,
       documentId: "document-meadowlyn-concept",
       page: citations[0]?.locator.pageStart ?? null,
     };
@@ -424,10 +471,15 @@ export function selectAssistantPreview(
     intentPatterns.villa.test(question) ||
     intentPatterns.comparison.test(question)
   ) {
+    if (!citedVillas.length) return null;
+    const namedVilla = citedVillas.find(({ name }) =>
+      question.toLowerCase().includes(name.toLowerCase()),
+    );
+    const villa = namedVilla ?? citedVillas[0];
     selection = {
       kind: "villa",
-      evidenceIds,
-      villaId: villaCatalogue[0]?.id ?? "",
+      evidenceIds: [`chk-${villa.id}`],
+      villaId: villa.id,
     };
   }
 
@@ -437,4 +489,11 @@ export function selectAssistantPreview(
   } catch {
     return null;
   }
+}
+
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }

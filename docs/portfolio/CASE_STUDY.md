@@ -36,7 +36,7 @@ The demo is not a production property adviser. Its generated content and all pro
 
 ## Quality evidence
 
-The current live evaluation covers 11 cases across seven supported languages, including grounded villa answers, caveat preservation, unsupported claims, and safety boundaries. In the latest run, all eight generated answers passed the answer judge, and the three policy cases returned their expected outcomes. This is a small portfolio test set and does not establish production accuracy.
+The live evaluation has 11 curated cases across seven supported languages, covering direct answers, grounded villa facts, caveat preservation, unsupported claims, and safety boundaries. Its expanded judge now checks whether generated answers address the question as well as whether they are supported, properly caveated, and in the requested language. The previously recorded 8-of-8 answer result predates this directness check and should not be treated as a pass for the expanded rubric until the live suite is run again. This remains a small portfolio test set and does not establish production accuracy.
 
 ## Engineering highlights
 

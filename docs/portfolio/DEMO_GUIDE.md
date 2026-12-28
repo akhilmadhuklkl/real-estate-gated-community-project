@@ -8,6 +8,10 @@ Run the app locally using the setup in the [repository README](../../README.md).
 
 Use only fictional example details. The enquiry form sends entries to the app's own API for validation, then returns a preview-only reference. It does not store or deliver those details. Do not enter real visitor information.
 
+## Privacy-conscious diagnostics
+
+While the local server is running, its terminal prints structured operational events for assistant outcomes, response time, language, broad topic, citations, token estimates, and categorical feedback. The app does not put question text, answer text, recordings, or contact details into these AI metric events. Security events can include a random request ID and a short salted client hash. The demo does not persist these events or provide a metrics dashboard. If the app is deployed, hosting-provider log retention settings apply. Treat terminal logs as operational data and do not publish them casually.
+
 ## Screenshot reference
 
 The [full-page desktop capture](screenshots/home-desktop.png) and [full-page mobile capture](screenshots/home-mobile.png) show the home page in both layouts. They are tall page captures, so open each image separately to inspect the sections at full size.

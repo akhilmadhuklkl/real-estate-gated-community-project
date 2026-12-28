@@ -115,6 +115,8 @@
 }
 .plan-hotspot {
   position: absolute;
+  left: var(--mobile-point-left, var(--point-left));
+  top: var(--mobile-point-top, var(--point-top));
   width: 2.8rem;
   height: 2.8rem;
   display: grid;
@@ -318,8 +320,20 @@
     min-height: 72vw;
   }
   .plan-hotspot {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 44px;
+    height: 44px;
+  }
+  .plan-hotspot[data-point="club-house"] {
+    --mobile-point-left: 82%;
+    --mobile-point-top: 50%;
+  }
+  .plan-hotspot[data-point="children-play-area"] {
+    --mobile-point-left: 59%;
+    --mobile-point-top: 40%;
+  }
+  .plan-hotspot[data-point="shuttle-court"] {
+    --mobile-point-left: 85%;
+    --mobile-point-top: 68%;
   }
   .plan-viewer__image-note {
     display: none;
