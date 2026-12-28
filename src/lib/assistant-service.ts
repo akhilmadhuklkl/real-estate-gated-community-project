@@ -109,6 +109,7 @@ export type AssistantGenerator = (args: {
   evidence: RetrievalMatch[];
   history: AssistantTurn[];
   language: AssistantLanguage;
+  retryInstruction?: string;
 }) => Promise<string>;
 
 export type AssistantQueryTranslator = (args: {
@@ -167,6 +168,7 @@ export function buildGroundedPrompt(
   evidence: RetrievalMatch[],
   history: AssistantTurn[] = [],
   language: AssistantLanguage = "en",
+  retryInstruction?: string,
 ): string {
   const sources = evidence
     .map(
@@ -180,7 +182,10 @@ export function buildGroundedPrompt(
         .map((turn) => `${turn.role}: ${turn.text}`)
         .join("\n")}\n\n`
     : "";
-  return `${targetLanguageInstruction(language)}\n\n${recentConversation}Question:\n${question}\n\nApproved evidence (canonical English source text):\n${sources}`;
+  const correction = retryInstruction
+    ? `Regeneration requirement:\n${retryInstruction}\n\n`
+    : "";
+  return `${targetLanguageInstruction(language)}\n\n${correction}${recentConversation}Question:\n${question}\n\nApproved evidence (canonical English source text):\n${sources}`;
 }
 
 export function createGeminiGenerator(apiKey: string): AssistantGenerator {
@@ -189,12 +194,24 @@ export function createGeminiGenerator(apiKey: string): AssistantGenerator {
   }
   const google = createGoogle({ apiKey });
 
-  return async ({ question, evidence, history, language }) => {
+  return async ({
+    question,
+    evidence,
+    history,
+    language,
+    retryInstruction,
+  }) => {
     const { text } = await runWithModelFallback((model) =>
       generateText({
         model: google(model),
         instructions: ASSISTANT_SYSTEM_INSTRUCTIONS,
-        prompt: buildGroundedPrompt(question, evidence, history, language),
+        prompt: buildGroundedPrompt(
+          question,
+          evidence,
+          history,
+          language,
+          retryInstruction,
+        ),
         maxOutputTokens: 1600,
         temperature: 0.2,
         maxRetries: 0,
@@ -380,13 +397,23 @@ export function createAssistantService(dependencies: {
     }
 
     let answer: string;
+    const generationRequest = {
+      question,
+      evidence,
+      history,
+      language: requestedLanguage.code,
+    };
     try {
-      answer = await dependencies.generate({
-        question,
-        evidence,
-        history,
-        language: requestedLanguage.code,
-      });
+      answer = await dependencies.generate(generationRequest);
+      if (
+        answer.trim() &&
+        containsUnexpectedAssistantScript(answer, requestedLanguage.code)
+      ) {
+        answer = await dependencies.generate({
+          ...generationRequest,
+          retryInstruction: `The previous draft used a different language's script. Regenerate from scratch in ${requestedLanguage.label}, using its native script for all ordinary prose. Keep only proper names, canonical source entity names, citation tokens, and numeric values in their original form. Do not mention the rejected draft.`,
+        });
+      }
     } catch {
       return {
         sessionId,

@@ -128,6 +128,30 @@ describe("assistant service", () => {
     expect(answer.answer).toBe(assistantMessage("te", "unsupportedAnswer"));
   });
 
+  it("regenerates once when the first localized answer uses another script", async () => {
+    const generate = vi
+      .fn()
+      .mockResolvedValueOnce(
+        "విస్తీర్ణం 2 স্তরের জুড়ে 2,800 చదరపు అడుగులు [E1]",
+      )
+      .mockResolvedValueOnce("విస్తీర్ణం 2,800 చదరపు అడుగులు [E1]");
+    const answer = await createAssistantService({
+      retrieve: vi.fn().mockResolvedValue([evidence]),
+      generate,
+    })({
+      question: "విల్లా వివరాలు",
+      language: "te",
+    });
+
+    expect(answer.status).toBe("answered");
+    expect(answer.answer).toBe("విస్తీర్ణం 2,800 చదరపు అడుగులు [E1]");
+    expect(generate).toHaveBeenCalledTimes(2);
+    expect(generate.mock.calls[1]?.[0]).toMatchObject({
+      language: "te",
+      retryInstruction: expect.stringContaining("native script"),
+    });
+  });
+
   it("blocks personal data before retrieval or generation", async () => {
     const retrieve = vi.fn();
     const generate = vi.fn();

@@ -29,6 +29,12 @@ describe("assistant prompt and guardrail policy", () => {
     expect(ASSISTANT_SYSTEM_INSTRUCTIONS).toContain(
       "do not append English glosses",
     );
+    expect(ASSISTANT_SYSTEM_INSTRUCTIONS).toContain(
+      "canonical source entity names",
+    );
+    expect(ASSISTANT_SYSTEM_INSTRUCTIONS).toContain(
+      "Include caveats only when the cited evidence directly supports them and they are relevant to the question",
+    );
   });
 
   it.each([

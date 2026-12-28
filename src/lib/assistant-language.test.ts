@@ -86,8 +86,9 @@ describe("assistant language support", () => {
     expect(instruction).toContain(
       "Write all headings, caveats, and common property terms",
     );
+    expect(instruction).toContain("Use the native script for Malayalam prose");
     expect(instruction).toContain(
-      "Keep only proper names, citation tokens, and numeric values unchanged",
+      "Keep only proper names, canonical names of listed entities from the evidence",
     );
     expect(instruction).toContain(
       'ordinary English terms such as "concept area"',
