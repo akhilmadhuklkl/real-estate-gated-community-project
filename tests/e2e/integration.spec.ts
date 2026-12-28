@@ -96,6 +96,23 @@ test("keeps footer policy navigation connected", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("explains assistant processing and privacy-limited diagnostics", async ({
+  page,
+}) => {
+  await page.goto("/privacy");
+  await expect(
+    page.getByRole("heading", { name: "Assistant and service diagnostics" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      /question, answer, recording, session ID, or contact details/,
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/random request ID and a short salted client hash/),
+  ).toBeVisible();
+});
+
 test("rejects unreadable, cross-origin, and automated enquiry requests", async ({
   request,
 }, testInfo) => {
