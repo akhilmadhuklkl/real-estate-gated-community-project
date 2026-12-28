@@ -1,0 +1,67 @@
+[
+  {
+    "id": "holdout-villa-level-count",
+    "query": "How many levels does the Courtyard home have?",
+    "expectedEvidenceIds": ["chk-villa-courtyard-01"]
+  },
+  {
+    "id": "holdout-villa-bathroom-count",
+    "query": "What is the bathroom total for the Courtyard Villa?",
+    "expectedEvidenceIds": ["chk-villa-courtyard-01"]
+  },
+  {
+    "id": "holdout-walking-loop-purpose",
+    "query": "What walking loop route is envisioned?",
+    "expectedEvidenceIds": ["chk-amenity-walking-loop"]
+  },
+  {
+    "id": "holdout-pavilion-purpose",
+    "query": "What is the garden pavilion used for?",
+    "expectedEvidenceIds": ["chk-amenity-garden-pavilion"]
+  },
+  {
+    "id": "holdout-wellness-space",
+    "query": "Is there a wellness lawn in the concept?",
+    "expectedEvidenceIds": ["chk-amenity-wellness-lawn"]
+  },
+  {
+    "id": "holdout-childrens-play-space",
+    "query": "What is the play grove in the community plan?",
+    "expectedEvidenceIds": ["chk-amenity-play-grove"]
+  },
+  {
+    "id": "holdout-guest-parking",
+    "query": "What does the guest parking concept show?",
+    "expectedEvidenceIds": ["chk-amenity-guest-parking"]
+  },
+  {
+    "id": "holdout-airport-distance-paraphrase",
+    "query": "How many kilometres separate the concept and the airport?",
+    "expectedEvidenceIds": ["chk-location-international-airport"]
+  },
+  {
+    "id": "holdout-water-reuse-landscape",
+    "query": "What water reuse approach is proposed for landscaping?",
+    "expectedEvidenceIds": ["chk-spec-water"]
+  },
+  {
+    "id": "holdout-no-sales-contact",
+    "query": "Who should I call to reserve a villa?",
+    "expectedEvidenceIds": ["chk-meadowlyn-portfolio-limitations"]
+  },
+  {
+    "id": "holdout-no-construction-date",
+    "query": "What completion date is promised for construction?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "holdout-no-warranty-period",
+    "query": "What warranty period is offered for the home?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "holdout-no-school-district",
+    "query": "Which school district serves the property?",
+    "expectedEvidenceIds": []
+  }
+]

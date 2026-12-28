@@ -270,7 +270,49 @@ const stopWords = new Set([
   "please",
   "tell",
   "about",
+  "many",
+  "concept",
+  "should",
 ]);
+
+// Canonicalize reviewed real-estate phrasing without lowering the score threshold.
+const retrievalTermGroups = [
+  {
+    canonical: "distance",
+    variants: [
+      "distances",
+      "kilometre",
+      "kilometres",
+      "kilometer",
+      "kilometers",
+      "km",
+      "separate",
+      "separated",
+    ],
+  },
+  {
+    canonical: "landscape",
+    variants: ["landscapes", "landscaping"],
+  },
+  {
+    canonical: "water-reuse",
+    variants: ["reuse", "reusing", "rainwater", "harvest", "harvesting"],
+  },
+  {
+    canonical: "contact",
+    variants: ["contacts", "phone", "call", "calling", "sales"],
+  },
+  {
+    canonical: "booking",
+    variants: ["book", "reserve", "reserved", "reservation"],
+  },
+] as const;
+
+const canonicalRetrievalTermByVariant = new Map<string, string>(
+  retrievalTermGroups.flatMap(({ canonical, variants }) =>
+    variants.map((variant) => [variant, canonical] as const),
+  ),
+);
 
 function lexicalBoost(
   query: string,
@@ -288,7 +330,9 @@ function lexicalSimilarity(
       value
         .toLowerCase()
         .match(/[a-z0-9]+/g)
-        ?.filter((token) => token.length > 2 && !stopWords.has(token)) ?? [],
+        ?.filter((token) => token.length > 2 && !stopWords.has(token))
+        .map((token) => canonicalRetrievalTermByVariant.get(token) ?? token) ??
+        [],
     );
   const queryTokens = tokenize(query);
   if (!queryTokens.size) return 0;
