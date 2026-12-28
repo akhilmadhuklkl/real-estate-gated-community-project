@@ -45,7 +45,8 @@ export default async function VillaDetailPage({ params }: Props) {
           alt={villa.imageAlt}
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 800px) 400vw, 120vw"
+          quality={90}
         />
         <div className="villa-detail__shade" />
         <PageShell className="villa-detail__hero-copy">
@@ -109,9 +110,10 @@ export default async function VillaDetailPage({ params }: Props) {
                 fill
                 sizes={
                   index === 0
-                    ? "(max-width: 800px) 100vw, 64vw"
-                    : "(max-width: 800px) 100vw, 32vw"
+                    ? "(max-width: 800px) 160vw, 64vw"
+                    : "(max-width: 800px) 160vw, 50vw"
                 }
+                quality={90}
               />
               <figcaption>
                 {String(index + 1).padStart(2, "0")} · Portfolio concept visual
@@ -138,6 +140,7 @@ export default async function VillaDetailPage({ params }: Props) {
                 alt="Fictional ground-floor villa concept plan"
                 fill
                 sizes="(max-width: 800px) 100vw, 50vw"
+                quality={90}
               />
               <figcaption>Ground floor · 1,680 sq ft</figcaption>
             </figure>
@@ -147,6 +150,7 @@ export default async function VillaDetailPage({ params }: Props) {
                 alt="Fictional first-floor villa concept plan"
                 fill
                 sizes="(max-width: 800px) 100vw, 50vw"
+                quality={90}
               />
               <figcaption>First floor · 1,120 sq ft</figcaption>
             </figure>

@@ -78,7 +78,8 @@ export function VillaCatalogue({ villas }: { villas: VillaCatalogueItem[] }) {
                     src={villa.image}
                     alt={villa.imageAlt}
                     fill
-                    sizes="(max-width: 800px) 100vw, 48vw"
+                    sizes="(max-width: 800px) 140vw, 80vw"
+                    quality={90}
                   />
                   <span>Original portfolio concept reference</span>
                 </div>

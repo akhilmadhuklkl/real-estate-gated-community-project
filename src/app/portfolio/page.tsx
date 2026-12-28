@@ -41,7 +41,8 @@ export default function PortfolioPage() {
           alt="Original concept artwork of Meadowlyn Grove villas within a landscaped setting"
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 800px) 400vw, 120vw"
+          quality={90}
         />
         <div className="portfolio-hero__shade" />
         <div className="portfolio-hero__content shell">

@@ -19,7 +19,7 @@ export function MasterPlanViewer() {
           src="/media/meadowlyn-grove/hero.png"
           alt="Original concept artwork showing the fictional villa community"
           fill
-          sizes="(max-width: 900px) 100vw, 72vw"
+          sizes="(max-width: 900px) 140vw, 72vw"
           quality={90}
         />
         <div className="plan-viewer__shade" />

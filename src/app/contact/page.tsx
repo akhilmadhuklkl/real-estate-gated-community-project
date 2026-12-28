@@ -27,7 +27,8 @@ export default function ContactPage() {
           alt="Original concept of a landscaped courtyard villa"
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 800px) 400vw, 120vw"
+          quality={90}
         />
         <div className="contact-hero__overlay" />
         <div className="page-shell contact-hero__content">

@@ -26,7 +26,8 @@ export default function CommunityPage() {
             alt="Original fictional Meadowlyn Grove community concept artwork"
             fill
             priority
-            sizes="(max-width: 800px) 100vw, 54vw"
+            sizes="(max-width: 800px) 200vw, 120vw"
+            quality={90}
           />
         </div>
         <div className="community-hero__copy">
@@ -77,7 +78,8 @@ export default function CommunityPage() {
             src="/media/meadowlyn-grove/community.png"
             alt="Original concept artwork of a landscaped community garden"
             fill
-            sizes="(max-width: 800px) 100vw, 55vw"
+            sizes="(max-width: 800px) 200vw, 120vw"
+            quality={90}
           />
           <span>Original portfolio concept reference</span>
         </div>

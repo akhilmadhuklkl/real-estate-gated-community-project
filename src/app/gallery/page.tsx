@@ -25,7 +25,8 @@ export default function GalleryPage() {
           alt="Original fictional Meadowlyn Grove community concept artwork"
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 800px) 400vw, 120vw"
+          quality={90}
         />
         <div className="gallery-hero__shade" />
         <PageShell className="gallery-hero__copy">

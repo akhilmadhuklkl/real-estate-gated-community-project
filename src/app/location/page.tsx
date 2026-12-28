@@ -26,7 +26,8 @@ export default function LocationPage() {
           fill
           priority
           loading="eager"
-          sizes="100vw"
+          sizes="(max-width: 800px) 400vw, 120vw"
+          quality={90}
         />
         <div className="location-hero__shade" />
         <PageShell className="location-hero__copy">
@@ -56,6 +57,7 @@ export default function LocationPage() {
               alt="Fictional location section concept artwork"
               fill
               sizes="(max-width: 800px) 100vw, 56vw"
+              quality={90}
             />
             <span>Portfolio concept artwork · not a location map</span>
           </div>

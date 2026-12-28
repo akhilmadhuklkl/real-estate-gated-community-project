@@ -24,7 +24,8 @@ export default function VillasPage() {
           alt="Original fictional Meadowlyn Grove villa concept artwork"
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 800px) 400vw, 120vw"
+          quality={90}
         />
         <div className="villas-hero__shade" />
         <PageShell className="villas-hero__content">
@@ -80,6 +81,7 @@ export default function VillasPage() {
               alt="Illustrative fictional ground-floor villa concept plan"
               fill
               sizes="(max-width: 800px) 100vw, 44vw"
+              quality={90}
             />
             <figcaption>Ground floor · 1,680 sq ft</figcaption>
           </figure>
@@ -89,6 +91,7 @@ export default function VillasPage() {
               alt="Illustrative fictional first-floor villa concept plan"
               fill
               sizes="(max-width: 800px) 100vw, 44vw"
+              quality={90}
             />
             <figcaption>First floor · 1,120 sq ft</figcaption>
           </figure>

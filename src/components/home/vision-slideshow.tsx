@@ -37,7 +37,7 @@ export function VisionSlideshow() {
         src={slides[active].src}
         alt={slides[active].alt}
         fill
-        sizes="(max-width: 800px) 100vw, 46vw"
+        sizes="(max-width: 800px) 150vw, 70vw"
         className="vision-visual__image"
         data-active="true"
         priority={active === 0}

@@ -32,6 +32,7 @@ export function PlannedPage({
               alt=""
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
+              quality={90}
             />
           ) : null}
           <span>Production content in preparation</span>

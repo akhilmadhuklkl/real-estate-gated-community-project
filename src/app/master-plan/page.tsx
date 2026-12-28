@@ -25,7 +25,8 @@ export default function MasterPlanPage() {
             alt="Original concept artwork showing the fictional villa community"
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 800px) 400vw, 120vw"
+            quality={90}
           />
         </div>
         <div className="master-plan-hero__shade" />

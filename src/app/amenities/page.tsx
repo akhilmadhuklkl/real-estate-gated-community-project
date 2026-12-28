@@ -24,7 +24,8 @@ export default function AmenitiesPage() {
           alt="Original fictional community landscape concept artwork"
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 800px) 400vw, 120vw"
+          quality={90}
         />
         <div className="amenities-hero__shade" />
         <PageShell className="amenities-hero__copy">
@@ -135,9 +136,10 @@ export default function AmenitiesPage() {
                 fill
                 sizes={
                   index === 0
-                    ? "(max-width: 800px) 100vw, 62vw"
-                    : "(max-width: 800px) 100vw, 31vw"
+                    ? "(max-width: 800px) 140vw, 100vw"
+                    : "(max-width: 800px) 140vw, 50vw"
                 }
+                quality={90}
               />
               <figcaption>
                 {image.label} · Original portfolio concept visual

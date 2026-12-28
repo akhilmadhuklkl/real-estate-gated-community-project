@@ -36,7 +36,7 @@ export default function HomePage() {
           alt="Villa-led concept rendering for Meadowlyn Grove"
           fill
           preload
-          sizes="100vw"
+          sizes="(max-width: 800px) 400vw, 120vw"
           className="home-hero__image"
           quality={90}
         />
@@ -146,7 +146,8 @@ export default function HomePage() {
                     src={card.image}
                     alt={card.alt}
                     fill
-                    sizes="(max-width: 800px) 86vw, 31vw"
+                    sizes="(max-width: 800px) 150vw, 40vw"
+                    quality={90}
                   />
                 </div>
                 <div>
@@ -176,7 +177,8 @@ export default function HomePage() {
             src="/media/meadowlyn-grove/community.png"
             alt="Original landscaped community concept"
             fill
-            sizes="(max-width: 800px) 100vw, 52vw"
+            sizes="(max-width: 800px) 180vw, 120vw"
+            quality={90}
           />
         </div>
         <div className="lifestyle-copy">
@@ -232,7 +234,8 @@ export default function HomePage() {
               src="/media/meadowlyn-grove/community.png"
               alt="Original landscape visual representing the fictional location"
               fill
-              sizes="(max-width: 800px) 100vw, 44vw"
+              sizes="(max-width: 800px) 100vw, 50vw"
+              quality={90}
             />
             <figcaption>
               Fictional portfolio location · not intended for travel

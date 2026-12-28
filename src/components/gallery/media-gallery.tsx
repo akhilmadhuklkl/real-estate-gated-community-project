@@ -53,40 +53,47 @@ export function MediaGallery() {
       </p>
 
       <div className="gallery-grid">
-        {filteredItems.map((item) => (
-          <article
-            className="gallery-card"
-            data-orientation={item.orientation}
-            key={item.id}
-          >
-            <button
-              type="button"
-              onClick={(event) => {
-                lastTriggerRef.current = event.currentTarget;
-                setActiveItem(item);
-              }}
-              aria-label={`Open ${item.title}`}
+        {filteredItems.map((item, index) => {
+          const isWide = index % 5 === 0 || index % 5 === 3;
+          return (
+            <article
+              className="gallery-card"
+              data-orientation={item.orientation}
+              key={item.id}
             >
-              <span className="gallery-card__image">
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1050px) 50vw, 33vw"
-                  quality={90}
-                />
-                <span className="gallery-card__open" aria-hidden="true">
-                  View larger <span>↗</span>
+              <button
+                type="button"
+                onClick={(event) => {
+                  lastTriggerRef.current = event.currentTarget;
+                  setActiveItem(item);
+                }}
+                aria-label={`Open ${item.title}`}
+              >
+                <span className="gallery-card__image">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes={
+                      isWide
+                        ? "(max-width: 640px) 160vw, (max-width: 992px) 100vw, 66vw"
+                        : "(max-width: 640px) 160vw, (max-width: 992px) 100vw, 50vw"
+                    }
+                    quality={90}
+                  />
+                  <span className="gallery-card__open" aria-hidden="true">
+                    View larger <span>↗</span>
+                  </span>
                 </span>
-              </span>
-              <span className="gallery-card__caption">
-                <span>{item.categoryLabel}</span>
-                <strong>{item.title}</strong>
-                <small>{item.source}</small>
-              </span>
-            </button>
-          </article>
-        ))}
+                <span className="gallery-card__caption">
+                  <span>{item.categoryLabel}</span>
+                  <strong>{item.title}</strong>
+                  <small>{item.source}</small>
+                </span>
+              </button>
+            </article>
+          );
+        })}
       </div>
 
       {activeItem ? (
@@ -117,6 +124,7 @@ export function MediaGallery() {
                 alt={activeItem.alt}
                 fill
                 sizes="90vw"
+                quality={90}
               />
             </div>
             <div className="gallery-lightbox__copy">

@@ -32,6 +32,7 @@ function PreviewImage({ src, alt }: { src: string; alt: string }) {
       alt={alt}
       fill
       sizes="(max-width: 700px) 100vw, 46vw"
+      quality={90}
       onError={() => setFailed(true)}
     />
   );
