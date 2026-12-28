@@ -8,6 +8,7 @@ import {
   evidenceConfidence,
   runWithModelFallback,
 } from "./assistant-service";
+import { assistantMessage } from "./assistant-language";
 import type { RetrievalMatch } from "./vector-retrieval";
 
 const evidence: RetrievalMatch = {
@@ -107,6 +108,24 @@ describe("assistant service", () => {
     expect(answer.citations).toEqual([]);
     expect(answer.evidence.confidence).toBe("none");
     expect(answer.policy.humanHandoffRequired).toBe(true);
+  });
+
+  it("fails closed when a localized answer contains a different script", async () => {
+    const answer = await createAssistantService({
+      retrieve: vi.fn().mockResolvedValue([evidence]),
+      generate: vi
+        .fn()
+        .mockResolvedValue(
+          "విస్తీర్ణం 2 স্তরের জুড়ে 2,800 చదరపు అడుగులు [E1]",
+        ),
+    })({
+      question: "విల్లా వివరాలు",
+      language: "te",
+    });
+
+    expect(answer.status).toBe("insufficient-evidence");
+    expect(answer.citations).toEqual([]);
+    expect(answer.answer).toBe(assistantMessage("te", "unsupportedAnswer"));
   });
 
   it("blocks personal data before retrieval or generation", async () => {

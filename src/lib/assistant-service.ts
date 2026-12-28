@@ -11,6 +11,7 @@ import {
 } from "./assistant-policy";
 import {
   assistantMessage,
+  containsUnexpectedAssistantScript,
   languageUnavailableMessage,
   resolveAssistantLanguage,
   targetLanguageInstruction,
@@ -397,7 +398,10 @@ export function createAssistantService(dependencies: {
         evidence: noEvidence(),
       };
     }
-    if (!answer.trim()) {
+    if (
+      !answer.trim() ||
+      containsUnexpectedAssistantScript(answer, requestedLanguage.code)
+    ) {
       return {
         sessionId,
         status: "insufficient-evidence",

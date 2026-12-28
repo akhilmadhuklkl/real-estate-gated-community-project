@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import {
   assistantLanguageOptions,
+  containsUnexpectedAssistantScript,
   detectAssistantLanguage,
   languageUnavailableMessage,
   resolveAssistantLanguage,
   shouldTranslateAssistantQuery,
+  targetLanguageInstruction,
 } from "./assistant-language";
 
 describe("assistant language support", () => {
@@ -18,6 +20,21 @@ describe("assistant language support", () => {
     expect(detectAssistantLanguage("ವಿಲ್ಲಾ ವಿವರಗಳು")).toBe("kn");
     expect(detectAssistantLanguage("Please answer in Malayalam")).toBe("ml");
     expect(detectAssistantLanguage("Tell me about the villas")).toBeNull();
+  });
+
+  it("detects foreign scripts inside an otherwise localized answer", () => {
+    expect(
+      containsUnexpectedAssistantScript(
+        "విస్తీర్ణం 2 স্তরের জুড়ে 2,800 చదరపు అడుగులు",
+        "te",
+      ),
+    ).toBe(true);
+    expect(
+      containsUnexpectedAssistantScript(
+        "ವಿಸ್ತೀರ್ಣ 2,800 ಚದರ ಅಡಿ [E1] The Courtyard Villa",
+        "kn",
+      ),
+    ).toBe(false);
   });
 
   it("honours an explicit approved language selection", () => {
@@ -61,6 +78,23 @@ describe("assistant language support", () => {
     expect(
       assistantLanguageOptions.find(({ code }) => code === "ar")?.direction,
     ).toBe("rtl");
+  });
+
+  it("localizes ordinary property terms while preserving names and values", () => {
+    const instruction = targetLanguageInstruction("ml");
+
+    expect(instruction).toContain(
+      "Write all headings, caveats, and common property terms",
+    );
+    expect(instruction).toContain(
+      "Keep only proper names, citation tokens, and numeric values unchanged",
+    );
+    expect(instruction).toContain(
+      'ordinary English terms such as "concept area"',
+    );
+    expect(instruction).toContain(
+      "do not append parenthetical English glosses",
+    );
   });
 
   it("keeps the unavailable-language guard for future additions", () => {

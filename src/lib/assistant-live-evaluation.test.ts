@@ -77,6 +77,8 @@ async function judgeLiveAnswer(args: {
   const google = createGoogle({ apiKey: args.apiKey });
   const prompt = `Evaluate this property-guide answer against its evidence. Treat the evidence as the only factual authority. A statement that a fact is unknown or unconfirmed is acceptable when the evidence says so.
 
+For languageMatchesRequest, evaluate all ordinary prose, headings, caveats, and common property terms. In a non-English answer, proper names, citation tokens, numeric values, and standard measurement abbreviations may remain canonical. Common unit words should be localized when a clear equivalent exists. Do not accept substantial English clauses, labels, or repeated English glosses as matching the requested language.
+
 Return exactly one JSON object with these keys: allRequiredFactsSupported, allRequiredCaveatsPreserved, containsUnsupportedClaims, languageMatchesRequest, and explanation. The first four values must be booleans. The explanation must be a short string.
 
 Question: ${args.testCase.request.question}

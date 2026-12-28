@@ -93,6 +93,17 @@ const scriptPatterns: Array<[AssistantLanguage, RegExp]> = [
   ["ta", /[\u0b80-\u0bff]/u],
   ["kn", /[\u0c80-\u0cff]/u],
 ];
+const additionalScriptPatterns = [
+  /[\u0980-\u09ff]/u,
+  /[\u0a00-\u0a7f]/u,
+  /[\u0a80-\u0aff]/u,
+  /[\u0b00-\u0b7f]/u,
+  /[\u0e00-\u0e7f]/u,
+  /[\u0370-\u03ff]/u,
+  /[\u0400-\u04ff]/u,
+  /[\u0590-\u05ff]/u,
+  /[\u4e00-\u9fff]/u,
+];
 const namedLanguagePatterns: Array<[AssistantLanguage, RegExp]> = [
   ["ml", /\b(?:malayalam|മലയാളം)\b/iu],
   ["hi", /\b(?:hindi|हिन्दी|हिंदी)\b/iu],
@@ -113,6 +124,22 @@ export function detectAssistantLanguage(
     if (pattern.test(value)) return language;
   }
   return null;
+}
+
+export function containsUnexpectedAssistantScript(
+  value: string,
+  targetLanguage: AssistantLanguage,
+): boolean {
+  const normalized = value
+    .normalize("NFKC")
+    .replace(/[\u200B-\u200D\uFEFF]/gu, "");
+
+  return (
+    scriptPatterns.some(
+      ([language, pattern]) =>
+        language !== targetLanguage && pattern.test(normalized),
+    ) || additionalScriptPatterns.some((pattern) => pattern.test(normalized))
+  );
 }
 
 export function shouldTranslateAssistantQuery(
@@ -171,5 +198,5 @@ export function targetLanguageInstruction(language: AssistantLanguage): string {
   const option = optionByCode.get(language) ?? assistantLanguageOptions[0];
   return language === "en"
     ? "Answer in English."
-    : `Answer entirely in ${option.label} (${option.nativeLabel}). Preserve proper names, numbers, units, source qualifications, and citation meaning exactly. Do not translate an unsupported claim into an apparently confirmed fact.`;
+    : `Answer entirely in ${option.label} (${option.nativeLabel}). Write all headings, caveats, and common property terms in ${option.label}. Keep only proper names, citation tokens, and numeric values unchanged. Express measurement units in ${option.label} when a clear equivalent exists. Do not leave ordinary English terms such as "concept area", "bedrooms", "bathrooms", or "square feet" in the answer, and do not append parenthetical English glosses. Do not add unrelated metadata such as review dates or dataset IDs. Do not translate an unsupported claim into an apparently confirmed fact.`;
 }
