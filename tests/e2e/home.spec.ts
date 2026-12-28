@@ -100,11 +100,7 @@ test("renders the production community story", async ({ page }) => {
     page.getByText("Original digital concept").first(),
   ).toBeVisible();
   await expect(page.getByText(/illustrative feature concept/)).toBeVisible();
-  await expect(
-    page
-      .getByRole("banner")
-      .getByRole("link", { name: "Meadowlyn Grove home" }),
-  ).toBeVisible();
+  await expect(page.getByRole("banner")).toHaveCount(0);
 });
 
 test("filters and selects the governed villa catalogue", async ({ page }) => {

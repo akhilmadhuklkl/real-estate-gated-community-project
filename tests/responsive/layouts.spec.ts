@@ -114,20 +114,23 @@ test("loads the selected type families for body copy and headings", async ({
   }
 });
 
-test("main header hides on descent and returns while scrolling upward", async ({
+test("main header stays visible only at the landing-page top", async ({
   page,
 }) => {
   await page.goto("/");
   const header = page.locator(".site-header");
 
-  await page.evaluate(() => window.scrollTo(0, 650));
-  await expect(header).toHaveAttribute("data-hidden", "true");
+  await expect(header).toHaveAttribute("data-at-top", "true");
+  await expect(header).toBeInViewport();
 
-  await page.evaluate(() => window.scrollBy(0, -250));
-  await expect(header).not.toHaveAttribute("data-hidden", "true");
+  await page.evaluate(() => window.scrollTo(0, 650));
+  await expect(header).toHaveAttribute("data-at-top", "false");
+  await expect(header).toHaveAttribute("aria-hidden", "true");
+  await expect(header).not.toBeInViewport();
 
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(header).not.toHaveAttribute("data-hidden", "true");
+  await expect(header).toHaveAttribute("data-at-top", "true");
+  await expect(header).toBeInViewport();
 });
 
 test("header has no menu control or hidden mobile navigation", async ({
