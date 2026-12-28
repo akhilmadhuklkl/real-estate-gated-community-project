@@ -13,6 +13,7 @@ import {
   assistantMessage,
   containsUnexpectedAssistantScript,
   languageUnavailableMessage,
+  normalizeAssistantTypography,
   resolveAssistantLanguage,
   targetLanguageInstruction,
   type AssistantLanguage,
@@ -425,6 +426,7 @@ export function createAssistantService(dependencies: {
         evidence: noEvidence(),
       };
     }
+    answer = normalizeAssistantTypography(answer, requestedLanguage.code);
     if (
       !answer.trim() ||
       containsUnexpectedAssistantScript(answer, requestedLanguage.code)
