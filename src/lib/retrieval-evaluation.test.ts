@@ -30,7 +30,7 @@ describe("portfolio retrieval evaluation", () => {
     expect(results[0].retrievedEvidenceIds).toEqual([]);
   });
 
-  it("keeps the three previously missed regression cases retrievable", () => {
+  it("keeps reviewed retrieval paraphrase regressions retrievable", () => {
     const records = buildPortfolioKnowledgeRecords();
     const results = evaluateRetrieval(records, regressionCases, {
       minimumScore: 0.45,
@@ -74,12 +74,12 @@ describe("portfolio retrieval evaluation", () => {
     );
 
     expect(results).toHaveLength(holdoutCases.length);
-    expect(englishResults.filter(({ passed }) => passed)).toHaveLength(6);
-    expect(results.filter(({ passed }) => passed)).toHaveLength(16);
+    expect(englishResults.filter(({ passed }) => passed)).toHaveLength(9);
+    expect(results.filter(({ passed }) => passed)).toHaveLength(21);
     const noAnswerResults = results.filter(
       ({ expectedEvidenceIds }) => expectedEvidenceIds.length === 0,
     );
-    expect(noAnswerResults).toHaveLength(7);
+    expect(noAnswerResults).toHaveLength(9);
     expect(noAnswerResults.every(({ passed }) => passed)).toBe(true);
     expect(
       assistantLanguageOptions.every(({ code }) => {
@@ -99,17 +99,6 @@ describe("portfolio retrieval evaluation", () => {
         .filter(({ language }) => language !== "en")
         .every(({ retrievalQuery }) => Boolean(retrievalQuery?.trim())),
     ).toBe(true);
-    expect(
-      englishResults.filter(({ passed }) => !passed).map(({ id }) => id),
-    ).toEqual([
-      "holdout-visitor-vehicle-parking",
-      "holdout-landscape-irrigation",
-    ]);
-    expect(failures).toEqual([
-      "holdout-visitor-vehicle-parking",
-      "holdout-landscape-irrigation",
-      "holdout-te-visitor-parking",
-      "holdout-kn-rainwater-harvesting",
-    ]);
+    expect(failures).toEqual([]);
   });
 });

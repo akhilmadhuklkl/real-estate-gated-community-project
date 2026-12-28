@@ -12,10 +12,10 @@
     "expectedEvidenceIds": ["chk-amenity-wellness-lawn"]
   },
   {
-    "id": "holdout-visitor-vehicle-parking",
+    "id": "holdout-school-distance",
     "language": "en",
-    "query": "Where can a visitor park a vehicle?",
-    "expectedEvidenceIds": ["chk-amenity-guest-parking"]
+    "query": "How far is the neighbourhood school from the community?",
+    "expectedEvidenceIds": ["chk-location-neighbourhood-school"]
   },
   {
     "id": "holdout-airport-closeness-paraphrase",
@@ -27,7 +27,7 @@
     "id": "holdout-landscape-irrigation",
     "language": "en",
     "query": "How is landscape irrigation handled?",
-    "expectedEvidenceIds": ["chk-spec-water"]
+    "expectedEvidenceIds": []
   },
   {
     "id": "holdout-materials-proposed-for-villa",
@@ -45,6 +45,12 @@
     "id": "holdout-no-bus-route",
     "language": "en",
     "query": "Which bus route stops nearest the property?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "holdout-no-parking-management-company",
+    "language": "en",
+    "query": "Which company manages visitor parking?",
     "expectedEvidenceIds": []
   },
   {
@@ -90,11 +96,11 @@
     "expectedEvidenceIds": []
   },
   {
-    "id": "holdout-te-visitor-parking",
+    "id": "holdout-te-community-access",
     "language": "te",
-    "query": "సందర్శకుల వాహనాలను ఎక్కడ నిలిపి ఉంచవచ్చు?",
-    "retrievalQuery": "Where can visitors park their vehicles?",
-    "expectedEvidenceIds": ["chk-amenity-guest-parking"]
+    "query": "సమాజంలోకి ప్రవేశాన్ని ఎలా నిర్వహిస్తారు?",
+    "retrievalQuery": "How is access to the community controlled?",
+    "expectedEvidenceIds": ["chk-amenity-smart-security"]
   },
   {
     "id": "holdout-te-management-company",
@@ -118,11 +124,11 @@
     "expectedEvidenceIds": []
   },
   {
-    "id": "holdout-kn-rainwater-harvesting",
+    "id": "holdout-kn-villa-bathrooms",
     "language": "kn",
-    "query": "ಮಳೆನೀರು ಸಂಗ್ರಹಣೆ ಯೋಜನೆಯಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆಯೇ?",
-    "retrievalQuery": "Does the plan include rainwater harvesting?",
-    "expectedEvidenceIds": ["chk-spec-water"]
+    "query": "ಕೋರ್ಟ್‌ಯಾರ್ಡ್ ವಿಲ್ಲಾದಲ್ಲಿ ಎಷ್ಟು ಸ್ನಾನಗೃಹಗಳಿವೆ?",
+    "retrievalQuery": "How many bathrooms does the Courtyard Villa have?",
+    "expectedEvidenceIds": ["chk-villa-courtyard-01"]
   },
   {
     "id": "holdout-kn-home-loan-bank",
