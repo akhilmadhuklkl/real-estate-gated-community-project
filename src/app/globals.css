@@ -100,6 +100,12 @@ em {
 .site-header[data-home="true"][data-at-top="true"] {
   color: var(--white);
 }
+.site-header[data-home="true"][data-at-top="true"] .brand-mark__name strong {
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.15rem;
+  background: var(--forest-950);
+  color: var(--white);
+}
 .site-header[data-home="true"][data-at-top="false"] {
   transform: translateY(-110%);
   pointer-events: none;

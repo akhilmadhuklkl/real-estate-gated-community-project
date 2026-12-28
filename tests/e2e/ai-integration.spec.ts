@@ -253,11 +253,11 @@ test("shows no real contact destination in portfolio mode", async ({
   await openGuide(page);
   await ask(page, "How can I contact the project team?");
   const contacts = page.getByRole("region", {
-    name: "Contact reference cards",
+    name: "Contact options",
   });
   await expect(
     contacts.getByText(
-      "No approved call or email or whatsapp contact card is available yet.",
+      "No call or email or whatsapp contact destination is configured for this portfolio demo.",
     ),
   ).toBeVisible();
   await expect(contacts.getByRole("link", { name: /WhatsApp/ })).toHaveCount(0);

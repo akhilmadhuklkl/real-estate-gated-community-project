@@ -293,7 +293,7 @@ test("dynamic property preview stays within the conversation surface", async ({
   expect(bounds.bottom).toBeLessThanOrEqual(bounds.viewportHeight + 1);
 });
 
-test("approved contact card remains usable inside the conversation surface", async ({
+test("contact preview remains usable without configured destinations", async ({
   page,
 }) => {
   await page.route("**/api/assistant", async (route) => {
@@ -347,7 +347,7 @@ test("approved contact card remains usable inside the conversation surface", asy
   await expect(preview).toBeVisible();
   await expect(
     preview.getByText(
-      "No approved call or email or whatsapp contact card is available yet.",
+      "No call or email or whatsapp contact destination is configured for this portfolio demo.",
     ),
   ).toBeVisible();
   const layout = await preview.evaluate((element) => {
@@ -366,7 +366,7 @@ test("approved contact card remains usable inside the conversation surface", asy
   expect(
     (
       await new AxeBuilder({ page })
-        .include('[aria-label="Contact reference cards"]')
+        .include('[aria-label="Contact options"]')
         .withTags(["wcag2a", "wcag2aa"])
         .analyze()
     ).violations,
