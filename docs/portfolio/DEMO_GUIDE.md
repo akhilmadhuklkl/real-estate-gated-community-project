@@ -4,7 +4,7 @@ Use this short walkthrough when presenting Meadowlyn Grove to an interviewer, te
 
 ## Before the demo
 
-Run the app locally using the setup in the [repository README](../../README.md). The website pages and structured content work without a Google AI key. To demonstrate generated assistant answers or voice transcription, set `GOOGLE_GENERATIVE_AI_API_KEY` in `.env.local` and restart the app. Voice input also needs microphone permission and browser support. Spoken playback uses the browser's speech synthesis feature.
+Run the app locally using the setup in the [repository README](../../README.md). The website pages and structured content work without a Google AI key. To demonstrate generated assistant answers or voice transcription, set `GOOGLE_GENERATIVE_AI_API_KEY` in `.env.local` and restart the app. Voice recording needs microphone permission and browser support. The recording is sent to Google's AI service for transcription, and the app requests deletion of its uploaded audio afterward. Spoken playback uses the browser's speech synthesis feature. Provider calls can use quota or incur charges depending on the account.
 
 Use only fictional example details. The enquiry form sends entries to the app's own API for validation, then returns a preview-only reference. It does not store or deliver those details. Do not enter real visitor information.
 

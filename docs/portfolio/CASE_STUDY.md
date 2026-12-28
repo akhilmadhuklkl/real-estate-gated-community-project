@@ -49,7 +49,7 @@ The current live evaluation covers 11 cases across seven supported languages, in
 
 ## Privacy and operational boundaries
 
-The enquiry form sends entered details to the app's own API for validation and returns a preview-only reference. The API does not store, email, forward, or deliver those details to a person. No phone number, WhatsApp destination, or real sales email is configured. Assistant and transcription requests, when enabled, are sent to Google using a server-side key. Do not enter sensitive personal information into the demo. The app is configured for local use and non-indexing.
+The enquiry form sends entered details to the app's own API for validation and returns a preview-only reference. The API does not store, email, forward, or deliver those details to a person. No phone number, WhatsApp destination, or real sales email is configured. Assistant prompts and recorded voice audio, when enabled, are sent to Google's AI service using a server-side key. After transcription, the app requests deletion of the uploaded audio. Provider-side handling remains subject to Google's service terms. Do not enter sensitive personal information into the demo. The app is configured for local use and non-indexing.
 
 ## Run the demo
 

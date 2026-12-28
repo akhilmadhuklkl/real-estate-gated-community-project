@@ -11,10 +11,10 @@ coverage/
 playwright-report/
 test-results/
 
-# Environment
+# Environment. Keep the safe starter template visible and trackable.
 .env
 .env.local
-.env.*.local
+.env.*
 !.env.example
 
 # Editor and operating system
@@ -34,5 +34,3 @@ outputs/
 
 # Local historical project archive; contains owner-provided reference material.
 /archive/
-
-.env*
