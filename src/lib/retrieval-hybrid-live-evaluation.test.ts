@@ -58,8 +58,10 @@ liveDescribe("live hybrid retrieval comparison", () => {
       telemetry: { isEnabled: false },
     });
     const allCases = [...cases, ...holdoutCases];
-    const queryTexts = allCases.map(
-      (testCase) => testCase.retrievalQuery ?? testCase.query,
+    const queryTexts = allCases.map((testCase) =>
+      testCase.language && testCase.language !== "en"
+        ? testCase.query
+        : (testCase.retrievalQuery ?? testCase.query),
     );
     const queryResult = await embedMany({
       model,
@@ -136,6 +138,36 @@ liveDescribe("live hybrid retrieval comparison", () => {
         testCase.retrievalQuery ?? testCase.query,
       ).map(({ id }) => id);
     });
+    const holdoutByLanguage = Object.fromEntries(
+      [...new Set(holdoutCases.map(({ language }) => language ?? "en"))].map(
+        (language) => {
+          const languageCases = holdoutCases.filter(
+            (testCase) => (testCase.language ?? "en") === language,
+          );
+          const lexicalBaseline = scoreRetrieval(languageCases, (testCase) =>
+            rankLexicalRecords(
+              testCase.retrievalQuery ?? testCase.query,
+              baseRecords,
+              { minimumScore: 0.45, topK: 3 },
+            ).map(({ id }) => id),
+          );
+          const hybridAtSelectedThreshold = scoreRetrieval(
+            languageCases,
+            (testCase) => {
+              const queryVector = queryVectorByCaseId.get(testCase.id);
+              if (!queryVector) return [];
+              return rankVectorRecords(
+                queryVector,
+                vectorRecords,
+                { minimumScore: bestHybrid.minimumScore, topK: 3 },
+                testCase.retrievalQuery ?? testCase.query,
+              ).map(({ id }) => id);
+            },
+          );
+          return [language, { lexicalBaseline, hybridAtSelectedThreshold }];
+        },
+      ),
+    );
     const report = {
       model: modelId,
       evaluatedAt: new Date().toISOString(),
@@ -144,7 +176,7 @@ liveDescribe("live hybrid retrieval comparison", () => {
       holdoutCases: holdoutCases.length,
       productionChanged: false,
       methodology:
-        "Top-3 evidence hit rate. The seven hybrid score thresholds are selected only on the original tuning cases. The selected threshold is then evaluated once on the separate holdout set. Empty expected-evidence cases pass only when retrieval abstains. Hybrid score is cosine similarity plus the existing lexical overlap boost.",
+        "Top-3 evidence hit rate. The seven hybrid score thresholds are selected only on the original tuning cases. The selected threshold is then evaluated once on the separate holdout set. Non-English holdout cases are embedded in their original language and use reviewed English retrievalQuery values only for lexical overlap. Empty expected-evidence cases pass only when retrieval abstains. Hybrid score is cosine similarity plus the existing lexical overlap boost.",
       tuning: {
         lexicalBaseline: { minimumScore: 0.45, ...lexical },
         hybridThresholds: hybridByThreshold,
@@ -157,6 +189,7 @@ liveDescribe("live hybrid retrieval comparison", () => {
           minimumScore: bestHybrid.minimumScore,
           ...holdoutHybrid,
         },
+        byLanguage: holdoutByLanguage,
       },
       recommendation:
         holdoutHybrid.accuracy > holdoutLexical.accuracy
@@ -181,6 +214,7 @@ liveDescribe("live hybrid retrieval comparison", () => {
     expect(lexical.total).toBe(cases.length);
     expect(holdoutLexical.total).toBe(holdoutCases.length);
     expect(holdoutHybrid.total).toBe(holdoutCases.length);
+    expect(Object.keys(holdoutByLanguage)).toHaveLength(7);
     expect(bestHybrid).toBeDefined();
   }, 120_000);
 });

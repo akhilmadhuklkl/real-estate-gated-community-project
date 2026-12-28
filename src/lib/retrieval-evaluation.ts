@@ -3,10 +3,12 @@ import {
   type RetrievalMatch,
   type VectorRecord,
 } from "./vector-retrieval";
+import type { AssistantLanguage } from "./assistant-language";
 
 export type RetrievalEvaluationCase = {
   id: string;
   query: string;
+  language?: AssistantLanguage;
   /** Optional reviewed translation fixture used to test retrieval independently. */
   retrievalQuery?: string;
   expectedEvidenceIds: string[];
