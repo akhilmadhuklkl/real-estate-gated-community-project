@@ -63,6 +63,7 @@ export type RetrievalFilters = {
   topics?: string[];
   languageCodes?: string[];
   minimumScore?: number;
+  minimumLexicalScore?: number;
   topK?: number;
 };
 
@@ -174,6 +175,7 @@ export function rankVectorRecords(
     ? new Set(filters.languageCodes)
     : null;
   const minimumScore = filters.minimumScore ?? 0;
+  const minimumLexicalScore = filters.minimumLexicalScore;
   const topK = Math.min(Math.max(filters.topK ?? 5, 1), 20);
 
   return records
@@ -190,6 +192,11 @@ export function rankVectorRecords(
       ({ vector }) =>
         vector.length === queryVector.length &&
         vector.every((value) => Number.isFinite(value)),
+    )
+    .filter(
+      (record) =>
+        minimumLexicalScore === undefined ||
+        lexicalSimilarity(queryText, record) >= minimumLexicalScore,
     )
     .map(({ vector, ...record }) => ({
       ...record,
