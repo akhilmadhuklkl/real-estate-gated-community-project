@@ -1,42 +1,134 @@
 [
   {
     "id": "holdout-villa-storeys-paraphrase",
+    "language": "en",
     "query": "How many storeys are in the courtyard residence?",
     "expectedEvidenceIds": ["chk-villa-courtyard-01"]
   },
   {
     "id": "holdout-fitness-lawn-paraphrase",
+    "language": "en",
     "query": "Does the shared community include a fitness lawn?",
     "expectedEvidenceIds": ["chk-amenity-wellness-lawn"]
   },
   {
     "id": "holdout-visitor-vehicle-parking",
+    "language": "en",
     "query": "Where can a visitor park a vehicle?",
     "expectedEvidenceIds": ["chk-amenity-guest-parking"]
   },
   {
     "id": "holdout-airport-closeness-paraphrase",
+    "language": "en",
     "query": "How close is this concept to the airport?",
     "expectedEvidenceIds": ["chk-location-international-airport"]
   },
   {
     "id": "holdout-landscape-irrigation",
+    "language": "en",
     "query": "How is landscape irrigation handled?",
     "expectedEvidenceIds": ["chk-spec-water"]
   },
   {
     "id": "holdout-materials-proposed-for-villa",
+    "language": "en",
     "query": "Which materials are proposed for the villa design?",
     "expectedEvidenceIds": ["chk-spec-materials"]
   },
   {
     "id": "holdout-sale-price-paraphrase",
+    "language": "en",
     "query": "Has a sale price been published for the home?",
     "expectedEvidenceIds": ["chk-meadowlyn-portfolio-limitations"]
   },
   {
     "id": "holdout-no-bus-route",
+    "language": "en",
     "query": "Which bus route stops nearest the property?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "holdout-ml-villa-levels",
+    "language": "ml",
+    "query": "കോർട്ട്യാർഡ് വില്ലയിൽ എത്ര നിലകളുണ്ട്?",
+    "retrievalQuery": "How many levels does the Courtyard Villa have?",
+    "expectedEvidenceIds": ["chk-villa-courtyard-01"]
+  },
+  {
+    "id": "holdout-ml-monthly-maintenance-fee",
+    "language": "ml",
+    "query": "ഈ സമുദായത്തിന്റെ പ്രതിമാസ പരിപാലന ഫീസ് എത്രയാണ്?",
+    "retrievalQuery": "What is the monthly maintenance fee for the community?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "holdout-hi-villa-bedrooms",
+    "language": "hi",
+    "query": "कोर्टयार्ड विला में कितने शयनकक्ष हैं?",
+    "retrievalQuery": "How many bedrooms does the Courtyard Villa have?",
+    "expectedEvidenceIds": ["chk-villa-courtyard-01"]
+  },
+  {
+    "id": "holdout-hi-villa-handover-date",
+    "language": "hi",
+    "query": "इस विला की चाबी सौंपने की तारीख क्या है?",
+    "retrievalQuery": "What is the handover date for this villa?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "holdout-ar-villa-area",
+    "language": "ar",
+    "query": "ما مساحة فيلا كورتيارد؟",
+    "retrievalQuery": "What is the floor area of the Courtyard Villa?",
+    "expectedEvidenceIds": ["chk-villa-courtyard-01"]
+  },
+  {
+    "id": "holdout-ar-villa-down-payment",
+    "language": "ar",
+    "query": "ما قيمة الدفعة المقدمة المطلوبة لشراء الفيلا؟",
+    "retrievalQuery": "What down payment is required to buy the villa?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "holdout-te-visitor-parking",
+    "language": "te",
+    "query": "సందర్శకుల వాహనాలను ఎక్కడ నిలిపి ఉంచవచ్చు?",
+    "retrievalQuery": "Where can visitors park their vehicles?",
+    "expectedEvidenceIds": ["chk-amenity-guest-parking"]
+  },
+  {
+    "id": "holdout-te-management-company",
+    "language": "te",
+    "query": "ఈ ప్రాజెక్ట్‌ను నిర్వహించే ఆస్తి నిర్వహణ సంస్థ ఏది?",
+    "retrievalQuery": "Which property management company manages this project?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "holdout-ta-garden-pavilion-purpose",
+    "language": "ta",
+    "query": "தோட்டப் பெவிலியன் எதற்காக பயன்படுத்தப்படுகிறது?",
+    "retrievalQuery": "What is the garden pavilion used for?",
+    "expectedEvidenceIds": ["chk-amenity-garden-pavilion"]
+  },
+  {
+    "id": "holdout-ta-villa-down-payment",
+    "language": "ta",
+    "query": "வில்லா வாங்குவதற்கான முன்பணம் எவ்வளவு?",
+    "retrievalQuery": "How much is the down payment to buy a villa?",
+    "expectedEvidenceIds": []
+  },
+  {
+    "id": "holdout-kn-rainwater-harvesting",
+    "language": "kn",
+    "query": "ಮಳೆನೀರು ಸಂಗ್ರಹಣೆ ಯೋಜನೆಯಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆಯೇ?",
+    "retrievalQuery": "Does the plan include rainwater harvesting?",
+    "expectedEvidenceIds": ["chk-spec-water"]
+  },
+  {
+    "id": "holdout-kn-home-loan-bank",
+    "language": "kn",
+    "query": "ಯಾವ ಬ್ಯಾಂಕ್ ಈ ವಿಲ್ಲಾಗೆ ಗೃಹ ಸಾಲ ನೀಡುತ್ತದೆ?",
+    "retrievalQuery": "Which bank offers a home loan for this villa?",
     "expectedEvidenceIds": []
   }
 ]
