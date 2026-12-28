@@ -273,6 +273,12 @@ const stopWords = new Set([
   "many",
   "concept",
   "should",
+  "include",
+  "includes",
+  "included",
+  "including",
+  "where",
+  "their",
 ]);
 
 // Canonicalize reviewed real-estate phrasing without lowering the score threshold.
@@ -297,6 +303,23 @@ const retrievalTermGroups = [
   {
     canonical: "water-reuse",
     variants: ["reuse", "reusing", "rainwater", "harvest", "harvesting"],
+  },
+  {
+    canonical: "guest-parking",
+    variants: [
+      "visitor",
+      "visitors",
+      "park",
+      "parks",
+      "parked",
+      "parking",
+      "vehicle",
+      "vehicles",
+      "car",
+      "cars",
+      "bay",
+      "bays",
+    ],
   },
   {
     canonical: "contact",

@@ -63,5 +63,20 @@
     "id": "holdout-no-school-district",
     "query": "Which school district serves the property?",
     "expectedEvidenceIds": []
+  },
+  {
+    "id": "regression-visitor-parking-singular-paraphrase",
+    "query": "Where can a visitor park a vehicle?",
+    "expectedEvidenceIds": ["chk-amenity-guest-parking"]
+  },
+  {
+    "id": "regression-visitor-parking-plural-paraphrase",
+    "query": "Where can visitors park their vehicles?",
+    "expectedEvidenceIds": ["chk-amenity-guest-parking"]
+  },
+  {
+    "id": "regression-rainwater-plan-paraphrase",
+    "query": "Does the plan include rainwater harvesting?",
+    "expectedEvidenceIds": ["chk-spec-water"]
   }
 ]
