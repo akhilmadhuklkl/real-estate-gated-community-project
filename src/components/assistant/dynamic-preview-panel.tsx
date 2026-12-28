@@ -92,20 +92,22 @@ function EnquirySummaryPanel({
       </p>
       <article
         className="assistant-preview__handoff"
-        aria-label="Handoff route"
+        aria-label="Demo routing preview"
       >
-        <p>Human ownership</p>
+        <p>Demo routing</p>
         <h4>{handoff.routeLabel}</h4>
-        <strong>{handoff.ownerLabel}</strong>
-        <span>{handoff.reason}</span>
+        <strong>No real recipient is configured</strong>
+        <span>
+          This portfolio preview does not send messages or book appointments.
+        </span>
         <dl>
           <div>
-            <dt>Working hours</dt>
-            <dd>{handoff.workingHours}</dd>
+            <dt>Message state</dt>
+            <dd>Draft only</dd>
           </div>
           <div>
-            <dt>Response time</dt>
-            <dd>{handoff.serviceLevel}</dd>
+            <dt>Visit state</dt>
+            <dd>Not booked</dd>
           </div>
         </dl>
       </article>
@@ -344,6 +346,7 @@ export function DynamicPreviewPanel({
                   <PreviewImage src={item.src} alt={item.alt} />
                 </div>
                 <figcaption>{item.title}</figcaption>
+                <p>{item.note}</p>
               </figure>
             ))}
           </div>
@@ -375,6 +378,7 @@ export function DynamicPreviewPanel({
             ))}
           </div>
           <p className="assistant-preview__address">{preview.address}</p>
+          <p className="assistant-preview__note">{preview.publicationNote}</p>
           <ol className="assistant-preview__landmarks">
             {preview.landmarks.map((landmark) => (
               <li key={landmark.id}>
@@ -384,9 +388,11 @@ export function DynamicPreviewPanel({
             ))}
           </ol>
           <div className="assistant-preview__actions">
-            <a href={preview.directionsUrl} target="_blank" rel="noreferrer">
-              Open directions
-            </a>
+            {preview.directionsUrl ? (
+              <a href={preview.directionsUrl} target="_blank" rel="noreferrer">
+                Open directions
+              </a>
+            ) : null}
             <Link href={preview.href}>Location details</Link>
           </div>
         </section>
@@ -428,12 +434,9 @@ export function DynamicPreviewPanel({
       return (
         <section
           className="assistant-preview__content"
-          aria-label="Contact reference cards"
+          aria-label="Contact options"
         >
-          <PanelHeader
-            eyebrow="Approved directory"
-            title="Continue with a person"
-          />
+          <PanelHeader eyebrow="Contact preview" title="Contact options" />
           <p className="assistant-preview__privacy">
             {preview.directory.directoryNotice}
           </p>
@@ -492,8 +495,8 @@ export function DynamicPreviewPanel({
           </div>
           {preview.directory.unavailableChannels.length ? (
             <p className="assistant-preview__contact-unavailable" role="status">
-              No approved {preview.directory.unavailableChannels.join(" or ")}{" "}
-              contact card is available yet.
+              No {preview.directory.unavailableChannels.join(" or ")} contact
+              destination is configured for this portfolio demo.
             </p>
           ) : null}
           <Link className="assistant-preview__action" href={preview.href}>
@@ -555,7 +558,7 @@ export function DynamicPreviewPanel({
                 />
               </div>
               <div>
-                <p>Only approved catalogue option</p>
+                <p>Portfolio catalogue example</p>
                 <h4>{recommendation.villa.name}</h4>
                 <span>
                   {recommendation.villa.totalAreaSqFt.toLocaleString("en-IN")}{" "}

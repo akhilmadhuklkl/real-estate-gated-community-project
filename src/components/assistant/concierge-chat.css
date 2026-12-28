@@ -527,6 +527,12 @@
   color: var(--forest-950);
   font-size: 0.7rem;
 }
+.assistant-preview__gallery figure > p {
+  margin: 0.3rem 0 0;
+  color: rgb(14 52 42 / 64%);
+  font-size: 0.65rem;
+  line-height: 1.4;
+}
 .assistant-preview__map {
   position: relative;
   min-height: 15rem;

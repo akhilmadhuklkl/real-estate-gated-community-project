@@ -45,7 +45,7 @@ describe("DynamicPreviewPanel", () => {
     [
       "contact",
       { kind: "contact", evidenceIds, channels: ["call", "email"] },
-      "Contact reference cards",
+      "Contact options",
     ],
     [
       "document",
@@ -101,11 +101,40 @@ describe("DynamicPreviewPanel", () => {
       render(<DynamicPreviewPanel preview={preview} />);
 
       expect(screen.getByRole("status")).toHaveTextContent(
-        "No approved whatsapp or email contact card is available yet",
+        "No whatsapp or email contact destination is configured for this portfolio demo",
       );
     } finally {
       delete process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
     }
+  });
+
+  it("shows location qualification and withholds directions for fictional coordinates", () => {
+    const preview = resolveAssistantPreview(
+      {
+        kind: "map",
+        evidenceIds,
+        landmarkIds: ["landmark-multi-speciality-hospital"],
+      },
+      allowedEvidenceIds,
+    );
+    render(<DynamicPreviewPanel preview={preview} />);
+
+    expect(
+      screen.getByText(/fictional demonstration data/i),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Open directions" })).toBeNull();
+  });
+
+  it("displays the qualification note for every shown gallery item", () => {
+    const preview = resolveAssistantPreview(
+      { kind: "gallery", evidenceIds, mediaIds: ["villa-elevation"] },
+      allowedEvidenceIds,
+    );
+    render(<DynamicPreviewPanel preview={preview} />);
+
+    expect(
+      screen.getByText(/finishes and built outcome require confirmation/i),
+    ).toBeInTheDocument();
   });
 
   it("stores only the reviewed non-sensitive draft after explicit continuation", () => {
@@ -154,7 +183,7 @@ describe("DynamicPreviewPanel", () => {
     expect(sessionStorage.getItem(LEAD_DRAFT_STORAGE_KEY)).toBeNull();
   });
 
-  it("shows explicit human ownership and lets the user correct the route", () => {
+  it("labels enquiry routing as a local demo and lets the user correct the draft", () => {
     const preview = resolveAssistantPreview(
       {
         kind: "enquiry-summary",
@@ -164,11 +193,13 @@ describe("DynamicPreviewPanel", () => {
       allowedEvidenceIds,
     );
     render(<DynamicPreviewPanel preview={preview} />);
-    const route = screen.getByRole("article", { name: "Handoff route" });
+    const route = screen.getByRole("article", {
+      name: "Demo routing preview",
+    });
     expect(route).toHaveTextContent("Visit coordination");
-    expect(route).toHaveTextContent("Visit coordinator");
-    expect(route).toHaveTextContent("Working hoursNot confirmed");
-    expect(route).toHaveTextContent("Response timeNot confirmed");
+    expect(route).toHaveTextContent("No real recipient is configured");
+    expect(route).toHaveTextContent("Message stateDraft only");
+    expect(route).toHaveTextContent("Visit stateNot booked");
 
     fireEvent.change(screen.getByRole("combobox", { name: "Handoff route" }), {
       target: { value: "architecture" },
@@ -176,6 +207,6 @@ describe("DynamicPreviewPanel", () => {
     expect(
       screen.getByRole("heading", { name: "Architecture question" }),
     ).toBeInTheDocument();
-    expect(route).toHaveTextContent("architecture triage");
+    expect(route).toHaveTextContent("No real recipient is configured");
   });
 });

@@ -577,6 +577,9 @@ export function ConciergeChat() {
                                   {citation.approvalState === "portfolio-demo"
                                     ? "Fictional portfolio source"
                                     : (citation.sourceType ?? "Project source")}
+                                  {citation.qualification
+                                    ? ` · ${citation.qualification}`
+                                    : ""}
                                 </small>
                               </li>
                             ))}
