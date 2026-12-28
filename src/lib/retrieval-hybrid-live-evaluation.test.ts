@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import { createGoogle } from "@ai-sdk/google";
 import { embedMany } from "ai";
 import evaluationCases from "../../content/data/assistant-retrieval-evaluation.json";
+import holdoutEvaluationCases from "../../content/data/assistant-retrieval-holdout.json";
 import { describe, expect, it } from "vitest";
 
 import { buildPortfolioKnowledgeRecords } from "./portfolio-knowledge";
@@ -17,13 +18,15 @@ const modelId = "gemini-embedding-001";
 const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim();
 const liveDescribe = apiKey ? describe : describe.skip;
 const cases = evaluationCases as RetrievalEvaluationCase[];
+const holdoutCases = holdoutEvaluationCases as RetrievalEvaluationCase[];
 const thresholds = [0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.05];
 
 function scoreRetrieval(
+  casesToScore: RetrievalEvaluationCase[],
   retrieve: (testCase: RetrievalEvaluationCase) => string[],
 ): { correct: number; total: number; accuracy: number; failures: string[] } {
   const failures: string[] = [];
-  for (const testCase of cases) {
+  for (const testCase of casesToScore) {
     const ids = retrieve(testCase);
     const passed =
       testCase.expectedEvidenceIds.length === 0
@@ -32,9 +35,9 @@ function scoreRetrieval(
     if (!passed) failures.push(testCase.id);
   }
   return {
-    correct: cases.length - failures.length,
-    total: cases.length,
-    accuracy: (cases.length - failures.length) / cases.length,
+    correct: casesToScore.length - failures.length,
+    total: casesToScore.length,
+    accuracy: (casesToScore.length - failures.length) / casesToScore.length,
     failures,
   };
 }
@@ -54,7 +57,8 @@ liveDescribe("live hybrid retrieval comparison", () => {
       providerOptions: { google: { taskType: "RETRIEVAL_DOCUMENT" } },
       telemetry: { isEnabled: false },
     });
-    const queryTexts = cases.map(
+    const allCases = [...cases, ...holdoutCases];
+    const queryTexts = allCases.map(
       (testCase) => testCase.retrievalQuery ?? testCase.query,
     );
     const queryResult = await embedMany({
@@ -67,7 +71,7 @@ liveDescribe("live hybrid retrieval comparison", () => {
 
     if (
       documentResult.embeddings.length !== baseRecords.length ||
-      queryResult.embeddings.length !== cases.length ||
+      queryResult.embeddings.length !== allCases.length ||
       documentResult.embeddings.some(
         (vector) => vector.length !== queryResult.embeddings[0]?.length,
       )
@@ -81,7 +85,13 @@ liveDescribe("live hybrid retrieval comparison", () => {
       ...record,
       vector: documentResult.embeddings[index],
     })) as VectorRecord[];
-    const lexical = scoreRetrieval((testCase) =>
+    const queryVectorByCaseId = new Map(
+      allCases.map((testCase, index) => [
+        testCase.id,
+        queryResult.embeddings[index],
+      ]),
+    );
+    const lexical = scoreRetrieval(cases, (testCase) =>
       rankLexicalRecords(
         testCase.retrievalQuery ?? testCase.query,
         baseRecords,
@@ -93,10 +103,11 @@ liveDescribe("live hybrid retrieval comparison", () => {
     );
     const hybridByThreshold = thresholds.map((minimumScore) => ({
       minimumScore,
-      ...scoreRetrieval((testCase) => {
-        const index = cases.indexOf(testCase);
+      ...scoreRetrieval(cases, (testCase) => {
+        const queryVector = queryVectorByCaseId.get(testCase.id);
+        if (!queryVector) return [];
         return rankVectorRecords(
-          queryResult.embeddings[index],
+          queryVector,
           vectorRecords,
           { minimumScore, topK: 3 },
           testCase.retrievalQuery ?? testCase.query,
@@ -108,21 +119,49 @@ liveDescribe("live hybrid retrieval comparison", () => {
         right.accuracy - left.accuracy ||
         left.minimumScore - right.minimumScore,
     )[0];
+    const holdoutLexical = scoreRetrieval(holdoutCases, (testCase) =>
+      rankLexicalRecords(
+        testCase.retrievalQuery ?? testCase.query,
+        baseRecords,
+        { minimumScore: 0.45, topK: 3 },
+      ).map(({ id }) => id),
+    );
+    const holdoutHybrid = scoreRetrieval(holdoutCases, (testCase) => {
+      const queryVector = queryVectorByCaseId.get(testCase.id);
+      if (!queryVector) return [];
+      return rankVectorRecords(
+        queryVector,
+        vectorRecords,
+        { minimumScore: bestHybrid.minimumScore, topK: 3 },
+        testCase.retrievalQuery ?? testCase.query,
+      ).map(({ id }) => id);
+    });
     const report = {
       model: modelId,
       evaluatedAt: new Date().toISOString(),
       records: baseRecords.length,
-      cases: cases.length,
+      tuningCases: cases.length,
+      holdoutCases: holdoutCases.length,
       productionChanged: false,
       methodology:
-        "Top-3 evidence hit rate. Empty expected-evidence cases pass only when retrieval abstains. Hybrid score is cosine similarity plus the existing lexical overlap boost.",
-      lexicalBaseline: { minimumScore: 0.45, ...lexical },
-      hybridThresholds: hybridByThreshold,
-      bestHybrid,
+        "Top-3 evidence hit rate. The seven hybrid score thresholds are selected only on the original tuning cases. The selected threshold is then evaluated once on the separate holdout set. Empty expected-evidence cases pass only when retrieval abstains. Hybrid score is cosine similarity plus the existing lexical overlap boost.",
+      tuning: {
+        lexicalBaseline: { minimumScore: 0.45, ...lexical },
+        hybridThresholds: hybridByThreshold,
+        selectedHybrid: bestHybrid,
+      },
+      holdout: {
+        thresholdSelectedOn: "original retrieval fixtures only",
+        lexicalBaseline: { minimumScore: 0.45, ...holdoutLexical },
+        hybridAtSelectedThreshold: {
+          minimumScore: bestHybrid.minimumScore,
+          ...holdoutHybrid,
+        },
+      },
       recommendation:
-        bestHybrid.accuracy > lexical.accuracy
-          ? "Hybrid is a candidate for further validation. This small portfolio fixture is not sufficient by itself to change production retrieval."
-          : "Keep lexical retrieval as production default. Hybrid did not improve this fixture's exact pass rate.",
+        holdoutHybrid.accuracy > holdoutLexical.accuracy
+          ? "Hybrid is a candidate for further validation because it improved the independent holdout. This small portfolio fixture is not sufficient by itself to change production retrieval."
+          : "Keep lexical retrieval as production default. Hybrid did not improve the independent holdout's exact pass rate.",
     };
     const reportPath = resolve(
       "outputs/retrieval-hybrid-evaluation-latest.json",
@@ -132,13 +171,16 @@ liveDescribe("live hybrid retrieval comparison", () => {
     console.info(`Retrieval comparison report: ${reportPath}`);
     console.info(
       JSON.stringify({
-        lexicalBaseline: report.lexicalBaseline,
-        bestHybrid,
+        tuningSelectedHybrid: bestHybrid,
+        holdoutLexicalBaseline: report.holdout.lexicalBaseline,
+        holdoutHybrid: report.holdout.hybridAtSelectedThreshold,
         reportPath,
       }),
     );
 
     expect(lexical.total).toBe(cases.length);
+    expect(holdoutLexical.total).toBe(holdoutCases.length);
+    expect(holdoutHybrid.total).toBe(holdoutCases.length);
     expect(bestHybrid).toBeDefined();
   }, 120_000);
 });
