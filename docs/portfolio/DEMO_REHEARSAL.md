@@ -12,7 +12,7 @@ The production build was checked in Chrome at desktop and mobile sizes. All 13 p
 | Portfolio screenshots    | Refreshed from the final production build at desktop and mobile sizes     |
 | Responsive browser suite | 40 checks across 1280 × 800 and 390 × 844                                 |
 | End-to-end browser suite | 70 checks passed across desktop and mobile, including WCAG axe audits     |
-| Offline quality checks   | Formatting, lint, TypeScript, 194 unit tests, and production build passed |
+| Offline quality checks   | Formatting, lint, TypeScript, 195 unit tests, and production build passed |
 
 The browser suites use desktop and mobile profiles. They cover page bounds, typography, header behavior, the property guide, visual previews, contact preview layout, lead qualification, enquiry flows, and route journeys. Automated accessibility checks found no WCAG A or AA violations in the tested pages and dialogs. Live model answers and voice transcription are provider-dependent and were not part of this offline verification pass.
 

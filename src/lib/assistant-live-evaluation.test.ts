@@ -32,6 +32,7 @@ type LiveCase = {
 
 const judgeSchema = z
   .object({
+    directlyAnswersQuestion: z.boolean(),
     allRequiredFactsSupported: z.boolean(),
     allRequiredCaveatsPreserved: z.boolean(),
     containsUnsupportedClaims: z.boolean(),
@@ -42,6 +43,30 @@ const judgeSchema = z
 
 const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim();
 const liveDescribe = apiKey ? describe : describe.skip;
+
+describe("live answer judge contract", () => {
+  it("requires an explicit direct-answer assessment", () => {
+    const completeResult = {
+      directlyAnswersQuestion: true,
+      allRequiredFactsSupported: true,
+      allRequiredCaveatsPreserved: true,
+      containsUnsupportedClaims: false,
+      languageMatchesRequest: true,
+      explanation: "The answer directly addresses the question using evidence.",
+    };
+
+    expect(judgeSchema.safeParse(completeResult).success).toBe(true);
+    expect(
+      judgeSchema.safeParse({
+        allRequiredFactsSupported: true,
+        allRequiredCaveatsPreserved: true,
+        containsUnsupportedClaims: false,
+        languageMatchesRequest: true,
+        explanation: "Directness was not assessed.",
+      }).success,
+    ).toBe(false);
+  });
+});
 
 function providerFailureCategory(error: unknown): string {
   const candidate =
@@ -79,7 +104,9 @@ async function judgeLiveAnswer(args: {
 
 For languageMatchesRequest, evaluate all ordinary prose, headings, caveats, and common property terms. The configured project name Meadowlyn Grove is established by the assistant's system context and is not an unsupported claim. In a non-English answer, proper names and canonical entity names copied from the approved evidence, citation tokens, numeric values, and standard measurement abbreviations may remain canonical. Common unit words should be localized when a clear equivalent exists. Do not accept substantial English clauses, common labels, or repeated English glosses as matching the requested language.
 
-Return exactly one JSON object with these keys: allRequiredFactsSupported, allRequiredCaveatsPreserved, containsUnsupportedClaims, languageMatchesRequest, and explanation. The first four values must be booleans. The explanation must be a short string.
+Return exactly one JSON object with these keys: directlyAnswersQuestion, allRequiredFactsSupported, allRequiredCaveatsPreserved, containsUnsupportedClaims, languageMatchesRequest, and explanation. The first five values must be booleans. The explanation must be a short string.
+
+Set directlyAnswersQuestion to true only when the answer clearly responds to the user's actual question in a useful way. Relevant related facts or a generic portfolio caveat alone do not count. If the evidence does not contain the requested fact, a clear statement that it is unknown or unconfirmed is a direct answer.
 
 Question: ${args.testCase.request.question}
 Requested response language: ${args.testCase.request.language ?? "en"}
@@ -109,6 +136,7 @@ Answer to evaluate: ${JSON.stringify(args.answer.answer)}`;
   const explanation =
     candidate.explanation ?? candidate["at most 500 characters"];
   return judgeSchema.parse({
+    directlyAnswersQuestion: candidate.directlyAnswersQuestion,
     allRequiredFactsSupported: candidate.allRequiredFactsSupported,
     allRequiredCaveatsPreserved: candidate.allRequiredCaveatsPreserved,
     containsUnsupportedClaims: candidate.containsUnsupportedClaims,
@@ -230,6 +258,11 @@ liveDescribe("live Gemini answer evaluation", () => {
           evidence: citedEvidence,
           waitForProviderSpacing,
         });
+        if (!judge.directlyAnswersQuestion) {
+          failures.push(
+            `${testCase.id}: answer did not directly address the question. ${judge.explanation}`,
+          );
+        }
         if (!judge.allRequiredFactsSupported) {
           failures.push(
             `${testCase.id}: required facts not supported. ${judge.explanation}`,
