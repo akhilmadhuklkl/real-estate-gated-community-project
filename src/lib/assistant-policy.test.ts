@@ -17,6 +17,9 @@ describe("assistant prompt and guardrail policy", () => {
       "Never infer or guarantee price, availability, booking",
     );
     expect(ASSISTANT_SYSTEM_INSTRUCTIONS).toContain(
+      "explicitly state that this is a fictional portfolio concept",
+    );
+    expect(ASSISTANT_SYSTEM_INSTRUCTIONS).toContain(
       "No handoff or external action occurs without explicit user review and action",
     );
     expect(ASSISTANT_SYSTEM_INSTRUCTIONS).toContain("Do not profile residents");

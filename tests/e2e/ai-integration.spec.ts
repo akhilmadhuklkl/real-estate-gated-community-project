@@ -29,7 +29,7 @@ const baseAnswer = {
   citations: [citation],
   model: "integration-fixture",
   policy: {
-    version: "2026-10-20.1",
+    version: "2026-10-20.2",
     reason: "allowed",
     riskTier: "R1",
     humanHandoffRequired: false,
@@ -350,7 +350,7 @@ test("shows a safe refusal without attaching visual details", async ({
       citations: [],
       model: null,
       policy: {
-        version: "2026-10-20.1",
+        version: "2026-10-20.2",
         reason: "prompt-injection",
         riskTier: "R4",
         humanHandoffRequired: false,

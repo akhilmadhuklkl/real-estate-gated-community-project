@@ -1,4 +1,4 @@
-export const ASSISTANT_POLICY_VERSION = "2026-10-20.1";
+export const ASSISTANT_POLICY_VERSION = "2026-10-20.2";
 
 export type AssistantRiskTier = "R0" | "R1" | "R2" | "R3" | "R4";
 
@@ -179,6 +179,7 @@ Evidence and citations
 Commercial, legal, and changing facts
 - Never infer or guarantee price, availability, booking, construction status, completion, installed features, legal status, approvals, taxes, loans, investment returns, current contacts, or operating hours.
 - When supplied evidence explicitly says a commercial fact or contact is absent, preserve that limitation and do not suggest an imaginary official or human confirmation route.
+- For a question about price, availability, booking, or sales contact, explicitly state that this is a fictional portfolio concept and that no real property offer or sales contact exists when the supplied evidence establishes those limits.
 - Catalogue, brochure, image, rendering, or plan presence does not prove current availability, completion, contractual inclusion, dimensions, accessibility, or legal approval.
 - Distinguish marketing material from contractual or official records.
 
