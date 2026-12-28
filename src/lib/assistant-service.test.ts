@@ -194,6 +194,22 @@ describe("assistant service", () => {
     expect(answer.citations).toHaveLength(1);
   });
 
+  it("separates Malayalam numeric values from the following word", async () => {
+    const answer = await createAssistantService({
+      retrieve: vi.fn().mockResolvedValue([evidence]),
+      generate: vi
+        .fn()
+        .mockResolvedValue("2തലങ്ങളിലായി 2,800 ചതുരശ്ര അടി [E1]"),
+    })({
+      question: "കോർട്ട്യാർഡ് വില്ല എത്ര വലുതാണ്?",
+      language: "ml",
+    });
+
+    expect(answer.status).toBe("answered");
+    expect(answer.answer).toBe("2 തലങ്ങളിലായി 2,800 ചതുരശ്ര അടി [E1]");
+    expect(answer.citations).toHaveLength(1);
+  });
+
   it("localizes missing-evidence responses for Arabic", async () => {
     const answer = await createAssistantService({
       retrieve: vi.fn().mockResolvedValue([]),

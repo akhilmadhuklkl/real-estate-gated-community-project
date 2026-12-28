@@ -200,3 +200,11 @@ export function targetLanguageInstruction(language: AssistantLanguage): string {
     ? "Answer in English."
     : `Answer entirely in ${option.label} (${option.nativeLabel}). Use the native script for ${option.label} prose and do not mix in another language's script. Write all headings, caveats, and common property terms in ${option.label}. Keep only proper names, canonical names of listed entities from the evidence, citation tokens, and numeric values unchanged. Express measurement units in ${option.label} when a clear equivalent exists. Do not leave ordinary English terms such as "concept area", "bedrooms", "bathrooms", or "square feet" in the answer, and do not append parenthetical English glosses. Do not add unrelated metadata such as review dates or dataset IDs. Do not translate an unsupported claim into an apparently confirmed fact.`;
 }
+
+export function normalizeAssistantTypography(
+  value: string,
+  language: AssistantLanguage,
+): string {
+  if (language !== "ml") return value;
+  return value.replace(/(\d)(?=[\u0d00-\u0d7f])/gu, "$1 ");
+}

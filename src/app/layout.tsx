@@ -72,7 +72,10 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body className={`${manrope.className} ${cormorantGaramond.variable}`}>
+      <body
+        className={`${manrope.className} ${cormorantGaramond.variable}`}
+        suppressHydrationWarning
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   agentRules: false,
   allowedDevOrigins: ["127.0.0.1"],
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
+  devIndicators: false,
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2048],
     formats: ["image/avif", "image/webp"],
